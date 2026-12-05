@@ -8,7 +8,7 @@ Protótipo de aplicativo para o diário e o checklist das máquinas da fazenda. 
 
 **Operador (celular)**
 - Início com "Olá", leitura de QR code e lista de máquinas.
-- **Diário**: horímetro, nível do óleo do motor, nível do óleo hidráulico e água do radiador.
+- **Diário**: horímetro e a lista diária de cada máquina (óleo, água, pneus, graxa e o resto do arquivo).
 - **Checklist pré-safra** da colheitadeira: revisão completa 30 dias antes da colheita.
 - **Revisões** de 250, 500 e 1000 h (no caminhão, por km), cada uma com o seu checklist, mais óleo e filtros usados.
 - Alerta de revisão pelo horímetro: avisa quantas horas faltam para a próxima troca.
@@ -31,7 +31,7 @@ Protótipo de aplicativo para o diário e o checklist das máquinas da fazenda. 
 
 ## Etiquetas QR
 
-Cada etiqueta abre o app direto na máquina, por exemplo `https://joaopavila120.github.io/diario-de-bordo/#plt-01`. Baixe as etiquetas no painel do dono, em **Etiquetas QR** ou na tela de cada máquina.
+Cada etiqueta abre o app direto na máquina, por exemplo `https://joaopavila120.github.io/diario-de-bordo/#tra-01`. Baixe as etiquetas no painel do dono, em **Etiquetas QR** ou na tela de cada máquina.
 
 ## Limitações do protótipo
 
