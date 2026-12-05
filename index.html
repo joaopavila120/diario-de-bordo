@@ -203,6 +203,11 @@ button.o-cell:hover{background:var(--sunk)}
 .o-q{padding:14px;display:flex;flex-direction:column;gap:12px;border-width:1.5px}
 .o-q p{margin:0;font-weight:600;font-size:15px;line-height:1.35}
 .o-q[data-s="warn"]{border-color:var(--warn-fill)} .o-q[data-s="bad"]{border-color:var(--bad)}
+.o-multi > p{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15.5px;font-weight:750}
+.o-multi > p span{font-size:12.5px;font-weight:650;color:var(--ink-2);font-variant-numeric:tabular-nums;flex:none}
+.o-sub{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.o-sub b{font-weight:600;font-size:14.5px}
+.o-sub[data-s="warn"] > b{color:var(--warn)} .o-sub[data-s="bad"] > b{color:var(--bad)}
 .o-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .o-seg button{display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 4px;font-weight:650;font-size:13.5px;color:var(--ink-2)}
 .o-seg button .ico{width:16px;height:16px;stroke-width:2.6}
@@ -384,6 +389,12 @@ button.pd-tr:hover{background:var(--sunk)}
 .pd-grp{padding:12px 18px 4px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
 .pd-item{display:flex;align-items:center;gap:12px;padding:9px 18px}
 .pd-item + .pd-item{border-top:1px solid var(--line)}
+.pd-par{padding:10px 18px 2px;font-weight:700;font-size:14px;border-top:1px solid var(--line)}
+.pd-grp + .pd-par{border-top:0}
+.pd-item.child{padding-left:32px}
+.svc-par{font-weight:700;font-size:14px;padding:8px 2px 0}
+.svc label.child{margin-left:18px}
+.pd-sub ul ul{margin-top:2px;padding-left:16px}
 .pd-item .sev{width:26px;height:26px;border-radius:7px}
 .pd-item .sev svg{width:15px;height:15px}
 .sev.none{background:var(--sunk);color:var(--ink-2);font-weight:700}
@@ -596,175 +607,175 @@ const TYPES = {
   cam:{label:"Caminhão", daily:"cam-d"},
   emp:{label:"Empilhadeira", daily:"emp-d"}
 };
-/* Conteúdo de "Checklists de Revisão – Máquinas da Fazenda" */
-const mkTpl = (title, group, labels) => ({title, mode:"tri", groups:[[group, labels.map((t, i) => ["i" + (i + 1), t])]]});
+/* Conteúdo de "Checklists de Revisão – Máquinas da Fazenda", com cada item separado em campos */
+const flatItems = entries => entries.flatMap(e => Array.isArray(e) ? e[1].map(c => ({label:c, parent:e[0]})) : [{label:e, parent:""}]);
+const mkTpl = (title, group, entries) => ({title, mode:"tri", groups:[[group, flatItems(entries).map((t, i) => ["i" + (i + 1), t.label, "", undefined, undefined, t.parent])]]});
+const COLMEIA = ["Colmeia limpa", ["Radiador", "Intercooler"]];
+const FREIOS = ["Freios", ["Freio de serviço", "Freio de estacionamento"]];
 const TEMPLATES = {
   "tra-d": mkTpl("Diário", "Diária", [
     "Nível do óleo do motor na vareta, com o trator no plano e o motor frio",
     "Nível de água no reservatório",
-    "Colmeia do radiador e do intercooler limpas",
+    COLMEIA,
     "Nível do óleo hidráulico",
     "Conferência dos pneus (calibragem)",
     "Engraxar os pontos diários",
-    "Freios, direção, luzes, buzina e painel sem alarme aceso"]),
+    ["Funcionando", ["Freios", "Direção", "Luzes", "Buzina", "Painel sem alarme aceso"]]]),
   "ret-d": mkTpl("Diário", "Diária", [
-    "Engraxar todos os pinos: lança, braço, caçamba, giro, estabilizadores e carregadeira. A graxa velha tem que sair pela folga",
+    ["Engraxar os pinos (a graxa velha tem que sair pela folga)", ["Lança", "Braço", "Caçamba", "Giro", "Estabilizadores", "Carregadeira"]],
     "Nível do óleo hidráulico (com a caçamba e a pá no chão)",
     "Nível do óleo do motor",
     "Conferência dos pneus (calibragem)",
-    "Cilindros: haste sem risco e sem vazamento no retentor",
+    ["Cilindros", ["Haste sem risco", "Sem vazamento no retentor"]],
     "Nível de água no reservatório",
-    "Colmeia do radiador e do intercooler limpas",
-    "Freio de serviço e de estacionamento"]),
+    COLMEIA,
+    FREIOS]),
   "col-d": mkTpl("Diário", "Diária na safra", [
-    "Soprar com ar a palha e o pó do motor, do escapamento e dos coletores (risco de incêndio)",
+    ["Soprar com ar a palha e o pó (risco de incêndio)", ["Motor", "Escapamento", "Coletores"]],
     "Tela rotativa do radiador limpa",
     "Engraxar os pontos de 10 h",
-    "Correntes: lubrificar e conferir tensão",
-    "Navalhas e dedos da plataforma",
+    ["Correntes", ["Lubrificar", "Conferir tensão"]],
+    ["Plataforma", ["Navalhas", "Dedos"]],
     "Perdas atrás da máquina: contar grãos no chão em 1 m² e regular se precisar",
-    "Grão no tanque: quebrado ou com impureza indica regulagem errada de rotação ou de côncavo",
-    "Ruído ou cheiro de queimado em rolamentos e correias",
-    "Conferência do óleo do motor",
-    "Conferência do óleo hidráulico",
-    "Conferência da água do radiador",
-    "Conferência dos pneus"]),
+    ["Grão no tanque (quebrado ou com impureza indica regulagem errada de rotação ou de côncavo)", ["Sem grão quebrado", "Sem impureza"]],
+    ["Sem ruído ou cheiro de queimado", ["Rolamentos", "Correias"]],
+    ["Conferência", ["Óleo do motor", "Óleo hidráulico", "Água do radiador", "Pneus"]]]),
   "col-pre": mkTpl("Checklist pré-safra", "30 dias antes da colheita", [
-    "Motor: óleo, filtros e líquido de arrefecimento",
-    "Plataforma: navalhas, dedos duplos, placas de desgaste e guias da faca",
-    "Caixa de navalha: óleo e folga",
-    "Molinete: dentes plásticos quebrados, varetas tortas e regulagem de altura",
-    "Caracol da plataforma: dedos retráteis e chapa sem furo",
-    "Esteira do alimentador: correntes, tensão, rasgos",
+    ["Motor", ["Óleo", "Filtros", "Líquido de arrefecimento"]],
+    ["Plataforma", ["Navalhas", "Dedos duplos", "Placas de desgaste", "Guias da faca"]],
+    ["Caixa de navalha", ["Óleo", "Folga"]],
+    ["Molinete", ["Dentes plásticos quebrados", "Varetas tortas", "Regulagem de altura"]],
+    ["Caracol da plataforma", ["Dedos retráteis", "Chapa sem furo"]],
+    ["Esteira do alimentador", ["Correntes", "Tensão", "Rasgos"]],
     "Cilindro ou rotor: barras/gengivas batedoras gastas ou tortas",
-    "Côncavo: barras, arames e regulagem de abertura",
-    "Peneiras e bandejão: furos, regulagem e ventilador",
-    "Elevadores de grão e de retrilha: correntes e tensão",
-    "Caracol do tanque e tubo de descarga",
-    "Picador e espalhador de palha: facas e contrafacas",
-    "Todas as correias e polias: trincas, desgaste e tensão",
-    "Rolamentos: girar à mão, sem ruído nem folga",
-    "Sensores de perda, rotação e monitor de produtividade calibrados",
-    "Extintores carregados e dentro da validade",
+    ["Côncavo", ["Barras", "Arames", "Regulagem de abertura"]],
+    ["Peneiras e bandejão", ["Furos", "Regulagem", "Ventilador"]],
+    ["Elevadores de grão e de retrilha", ["Correntes", "Tensão"]],
+    ["Descarga", ["Caracol do tanque", "Tubo de descarga"]],
+    ["Picador e espalhador de palha", ["Facas", "Contrafacas"]],
+    ["Todas as correias e polias", ["Trincas", "Desgaste", "Tensão"]],
+    ["Rolamentos (girar à mão)", ["Sem ruído", "Sem folga"]],
+    ["Calibrados", ["Sensor de perda", "Sensor de rotação", "Monitor de produtividade"]],
+    ["Extintores", ["Carregados", "Dentro da validade"]],
     "Engraxar toda a máquina",
-    "Trocar óleo hidráulico (1000 horas)",
-    "Trocar óleo do motor (250 horas)",
-    "Trocar filtros do diesel (500 horas)",
-    "Trocar filtro de ar do motor (250 horas)"]),
+    ["Trocas", ["Óleo hidráulico (1000 horas)", "Óleo do motor (250 horas)", "Filtros do diesel (500 horas)", "Filtro de ar do motor (250 horas)"]]]),
   "pul-d": mkTpl("Diário", "Diário", [
-    "Bicos: jato uniforme, sem gotejar depois de fechar",
-    "Manômetro funcionando e pressão estável",
-    "Mangueiras, conexões e engates rápidos sem vazamento",
-    "Bomba: nível do óleo e óleo sem cor de leite (leite indica diafragma furado)",
-    "Barra: articulações, molas e altura igual dos dois lados",
+    ["Bicos", ["Jato uniforme", "Sem gotejar depois de fechar"]],
+    ["Manômetro", ["Funcionando", "Pressão estável"]],
+    ["Sem vazamento", ["Mangueiras", "Conexões", "Engates rápidos"]],
+    ["Bomba", ["Nível do óleo", "Óleo sem cor de leite (leite indica diafragma furado)"]],
+    ["Barra", ["Articulações", "Molas", "Altura igual dos dois lados"]],
     "Agitador do tanque funcionando",
     "Tanque de água limpa para lavar as mãos cheio",
-    "Conferência do óleo do motor",
-    "Conferência do óleo hidráulico",
-    "Conferência da água do radiador"]),
+    ["Conferência", ["Óleo do motor", "Óleo hidráulico", "Água do radiador"]]]),
   "cam-d": mkTpl("Diário", "Diária", [
-    "Nível do óleo do motor",
-    "Nível de água do radiador",
-    "Pneus: calibragem, cortes, bolhas e pedras entre os pneus duplos",
+    ["Níveis", ["Óleo do motor", "Água do radiador"]],
+    ["Pneus", ["Calibragem", "Cortes", "Bolhas", "Pedras entre os pneus duplos"]],
     "Drenar a água dos reservatórios de ar do freio",
-    "Freio de serviço e freio de estacionamento",
-    "Luzes, setas, luz de freio e buzina",
-    "Extintor, triângulo e documentos",
-    "Bateria: terminais limpos e apertados"]),
+    FREIOS,
+    ["Luzes e buzina", ["Luzes", "Setas", "Luz de freio", "Buzina"]],
+    ["Obrigatórios", ["Extintor", "Triângulo", "Documentos"]],
+    ["Bateria", ["Terminais limpos", "Terminais apertados"]]]),
   "emp-d": mkTpl("Diário", "Diária", [
-    "Nível do óleo do motor",
-    "Nível de água do radiador",
-    "Nível do óleo hidráulico, com os garfos no chão",
-    "Garfos: trincas, empenamento e travas dos garfos",
-    "Correntes da torre: lubrificação, elos travados ou esticados",
+    ["Níveis", ["Óleo do motor", "Água do radiador", "Óleo hidráulico (com os garfos no chão)"]],
+    ["Garfos", ["Trincas", "Empenamento", "Travas dos garfos"]],
+    ["Correntes da torre", ["Lubrificação", "Elos travados ou esticados"]],
     "Mangueiras hidráulicas da torre",
-    "Pneus: desgaste, cortes, calibragem",
-    "Freio de serviço e freio de estacionamento",
-    "Buzina, luzes, sinal sonoro de ré e giroflex",
-    "Cinto de segurança e protetor do operador",
-    "GLP: cilindro bem preso, mangueira e engate sem cheiro de gás",
+    ["Pneus", ["Desgaste", "Cortes", "Calibragem"]],
+    FREIOS,
+    ["Sinalização", ["Buzina", "Luzes", "Sinal sonoro de ré", "Giroflex"]],
+    ["Proteção do operador", ["Cinto de segurança", "Protetor do operador"]],
+    ["GLP", ["Cilindro bem preso", "Mangueira sem cheiro de gás", "Engate sem cheiro de gás"]],
     "Limpar o radiador"])
 };
 /* Revisões por horas (ou km): cada uma com o seu checklist. warn = a partir de quanto falta avisar; months = prazo máximo */
+const TORQUE = ["Torque dos parafusos", ["Rodas", "Contrapesos"]];
+const CUBOS_CONF = ["Conferir o nível do óleo", ["Cubos da tração", "Diferencial"]];
+const CUBOS_TROCA = ["Trocar o nível do óleo", ["Cubos da tração", "Diferencial"]];
+const MANG_TURBO = ["Mangueiras do radiador e do turbo", ["Trincas", "Abraçadeiras"]];
+const ARREF = ["Sistema de arrefecimento", ["Mangueiras", "Abraçadeiras"]];
+const COMB2 = ["Combustível", ["Trocar o filtro primário", "Trocar o filtro secundário", "Sangrar o sistema"]];
+const MOTOR_OF = ["Motor", ["Trocar o óleo", "Trocar os filtros"]];
 const R1000 = [
-  "Trocar o óleo da transmissão e do hidráulico e os filtros",
-  "Trocar os filtros de combustível (primário e secundário) e sangrar o sistema",
+  ["Transmissão e hidráulico", ["Trocar o óleo da transmissão", "Trocar o óleo do hidráulico", "Trocar os filtros"]],
+  COMB2,
   "Trocar o elemento do filtro de ar",
-  "Testar o alternador e o motor de partida",
+  ["Testar", ["Alternador", "Motor de partida"]],
   "Trocar o líquido de arrefecimento",
-  "Trocar o nível do óleo dos cubos da tração e do diferencial",
-  "Torque dos parafusos de rodas e contrapesos",
-  "Mangueiras/abraçadeiras do sistema de arrefecimento"];
+  CUBOS_TROCA, TORQUE, ARREF];
 const R500B = [
-  "Revisar os pinos e as buchas com folga",
-  "Trocar os filtros de combustível e sangrar o sistema",
-  "Trocar óleo e filtros do motor",
-  "Torque dos parafusos de rodas e contrapesos",
+  ["Revisar com folga", ["Pinos", "Buchas"]],
+  ["Combustível", ["Trocar os filtros", "Sangrar o sistema"]],
+  MOTOR_OF, TORQUE,
   "Trocar o elemento do filtro de ar",
-  "Trocar o nível do óleo dos cubos da tração e do diferencial",
-  "Mangueiras/abraçadeiras do sistema de arrefecimento"];
+  CUBOS_TROCA, ARREF];
+const R250P = ["Trocar o óleo do motor", "Trocar o filtro de óleo do motor", CUBOS_CONF, MANG_TURBO, TORQUE,
+  ["Rodas e pneus", ["Aperto das rodas", "Pressão dos pneus"]], ["Filtros de ar", ["Filtro de ar", "Pré-filtro"]]];
+const EMP_MOTOR = ["Motor", ["Trocar o óleo", "Trocar o filtro de óleo"]];
+const EMP_COMUM = [
+  "Trocar o filtro de combustível (diesel)", EMP_MOTOR,
+  ["GLP (gás)", ["Trocar o filtro de GLP", "Conferir o vaporizador/regulador"]],
+  "Trocar o elemento do filtro de ar", "Regular os freios",
+  ["Folga na torre", ["Rolamentos", "Roletes"]],
+  ["Motor a gás", ["Velas", "Cabos"]],
+  ["Correntes da torre", ["Lubrificar", "Regular"]],
+  ["Correias", ["Trincas", "Tensão"]],
+  ["Bateria", ["Terminais", "Nível"]],
+  "Reapertar as rodas"];
 const REVS = {
   tra:[
-    {id:"r250", label:"Revisão de 250 h", every:250, items:[
-      "Trocar o óleo do motor", "Trocar o filtro de óleo do motor", "Conferir o nível do óleo dos cubos da tração e do diferencial",
-      "Mangueiras do radiador e do turbo: trincas e abraçadeiras", "Torque dos parafusos de rodas e contrapesos"]},
-    {id:"r500", label:"Revisão de 500 h", every:500, items:[
-      "Trocar os filtros de combustível (primário e secundário) e sangrar o sistema", "Trocar óleo e filtros do motor",
-      "Torque dos parafusos de rodas e contrapesos", "Trocar o elemento do filtro de ar",
-      "Trocar o nível do óleo dos cubos da tração e do diferencial", "Mangueiras/abraçadeiras do sistema de arrefecimento"]},
+    {id:"r250", label:"Revisão de 250 h", every:250, items:["Trocar o óleo do motor", "Trocar o filtro de óleo do motor", CUBOS_CONF, MANG_TURBO, TORQUE]},
+    {id:"r500", label:"Revisão de 500 h", every:500, items:[COMB2, MOTOR_OF, TORQUE, "Trocar o elemento do filtro de ar", CUBOS_TROCA, ARREF]},
     {id:"r1000", label:"Revisão de 1000 h", every:1000, months:12, items:R1000}],
   ret:[
     {id:"r250", label:"Revisão de 250 h", every:250, items:[
-      "Trocar o óleo do motor", "Trocar o filtro de óleo do motor", "Conferir o nível do óleo dos cubos da tração e do diferencial",
-      "Folga nos pinos e nas buchas (balançar o braço com a máquina desligada)", "Mangueiras do radiador e do turbo: trincas e abraçadeiras",
-      "Torque dos parafusos de rodas e contrapesos", "Aperto das rodas e pressão dos pneus", "Filtro de ar e pré-filtro"]},
+      "Trocar o óleo do motor", "Trocar o filtro de óleo do motor", CUBOS_CONF,
+      ["Folga (balançar o braço com a máquina desligada)", ["Pinos", "Buchas"]],
+      MANG_TURBO, TORQUE, ["Rodas e pneus", ["Aperto das rodas", "Pressão dos pneus"]], ["Filtros de ar", ["Filtro de ar", "Pré-filtro"]]]},
     {id:"r500", label:"Revisão de 500 h", every:500, items:R500B},
     {id:"r1000", label:"Revisão de 1000 h", every:1000, months:12, items:R1000}],
   col:[
-    {id:"r250", label:"Óleo do motor e filtro de ar", every:250, items:["Trocar óleo do motor", "Trocar filtro de ar do motor"]},
-    {id:"r500", label:"Filtros do diesel", every:500, items:["Trocar filtros do diesel"]},
-    {id:"r1000", label:"Óleo hidráulico", every:1000, items:["Trocar óleo hidráulico"]}],
+    {id:"r250", label:"Óleo do motor e filtro de ar", every:250, items:["Trocar o óleo do motor", "Trocar o filtro de ar do motor"]},
+    {id:"r500", label:"Filtros do diesel", every:500, items:["Trocar os filtros do diesel"]},
+    {id:"r1000", label:"Óleo hidráulico", every:1000, items:["Trocar o óleo hidráulico"]}],
   pul:[
-    {id:"r250", label:"Revisão de 250 h", every:250, items:[
-      "Trocar o óleo do motor", "Trocar o filtro de óleo do motor", "Conferir o nível do óleo dos cubos da tração e do diferencial",
-      "Mangueiras do radiador e do turbo: trincas e abraçadeiras", "Torque dos parafusos de rodas e contrapesos",
-      "Aperto das rodas e pressão dos pneus", "Filtro de ar e pré-filtro"]},
+    {id:"r250", label:"Revisão de 250 h", every:250, items:R250P},
     {id:"r500", label:"Revisão de 500 h", every:500, items:R500B},
     {id:"r1000", label:"Revisão de 1000 h", every:1000, items:R1000}],
   cam:[
     {id:"k20", label:"Revisão de 10 a 20 mil km", every:20000, warn:10000, items:[
-      "Trocar o óleo do motor e o filtro de óleo",
-      "Engraxar pinos de mola, cruzetas do cardan, terminais de direção e quinta roda (se tiver)",
+      ["Motor", ["Trocar o óleo", "Trocar o filtro de óleo"]],
+      ["Engraxar", ["Pinos de mola", "Cruzetas do cardan", "Terminais de direção", "Quinta roda (se tiver)"]],
       "Trocar o pré-filtro de combustível", "Limpar ou trocar o filtro de ar, conforme o indicador", "Reapertar as porcas das rodas",
-      "Regular os freios, se não tiver catraca automática, e medir as lonas", "Mangueiras de ar e de óleo: ressecamento e atrito",
+      ["Freios", ["Regular (se não tiver catraca automática)", "Medir as lonas"]],
+      ["Mangueiras de ar e de óleo", ["Ressecamento", "Atrito"]],
       "Lubrificação geral do chassi", "Rodízio dos pneus, se estiverem gastando desigual", "Folga do volante da direção"]},
     {id:"k60", label:"Revisão de 40 a 60 mil km", every:60000, warn:20000, months:12, items:[
-      "Trocar os filtros de combustível (principal e separador)", "Trocar o elemento do filtro de ar e o filtro de segurança",
-      "Trocar o filtro do secador de ar", "Revisar lonas, tambores e cuícas", "Revisar amortecedores, molas e grampos",
+      ["Trocar os filtros de combustível", ["Principal", "Separador"]],
+      ["Filtro de ar", ["Trocar o elemento", "Trocar o filtro de segurança"]],
+      "Trocar o filtro do secador de ar",
+      ["Revisar os freios", ["Lonas", "Tambores", "Cuícas"]],
+      ["Revisar a suspensão", ["Amortecedores", "Molas", "Grampos"]],
       "Folga dos rolamentos das rodas", "Trocar o filtro da direção hidráulica"]},
     {id:"k160", label:"Revisão de 80 a 160 mil km", every:160000, warn:80000, months:24, items:[
       "Trocar o óleo da caixa de câmbio", "Trocar o óleo do diferencial", "Trocar o líquido de arrefecimento",
-      "Trocar o fluido da embreagem e do freio hidráulico (se tiver)", "Trocar a graxa dos cubos das rodas",
-      "Revisar a bomba d’água e o termostato"]}],
+      ["Trocar o fluido (se tiver)", ["Embreagem", "Freio hidráulico"]],
+      "Trocar a graxa dos cubos das rodas",
+      ["Revisar", ["Bomba d’água", "Termostato"]]]}],
   emp:[
     {id:"r250", label:"Revisão de 250 h", every:250, items:[
-      "Trocar o óleo do motor e o filtro de óleo", "Limpar o filtro de ar",
-      "Engraxar a torre, os pinos de inclinação, o eixo de direção e os pinos", "Lubrificar e regular as correntes da torre",
-      "Correias: trincas e tensão", "Bateria: terminais e nível", "Reapertar as rodas"]},
-    {id:"r500", label:"Revisão de 500 h", every:500, items:[
-      "Trocar o filtro de combustível (diesel)", "Trocar o óleo do motor e o filtro de óleo",
-      "Trocar o filtro de GLP e conferir o vaporizador/regulador (gás)", "Trocar o elemento do filtro de ar", "Regular os freios",
-      "Folga dos rolamentos e roletes da torre", "Velas e cabos (motor a gás)", "Lubrificar e regular as correntes da torre",
-      "Correias: trincas e tensão", "Bateria: terminais e nível", "Reapertar as rodas"]},
+      EMP_MOTOR, "Limpar o filtro de ar",
+      ["Engraxar", ["Torre", "Pinos de inclinação", "Eixo de direção", "Pinos"]],
+      ["Correntes da torre", ["Lubrificar", "Regular"]],
+      ["Correias", ["Trincas", "Tensão"]], ["Bateria", ["Terminais", "Nível"]], "Reapertar as rodas"]},
+    {id:"r500", label:"Revisão de 500 h", every:500, items:EMP_COMUM},
     {id:"r1000", label:"Revisão de 1000 h", every:1000, items:[
-      "Trocar o óleo e o filtro hidráulico", "Trocar o óleo da transmissão e o filtro", "Trocar o óleo do diferencial",
+      ["Hidráulico", ["Trocar o óleo", "Trocar o filtro"]],
+      ["Transmissão", ["Trocar o óleo", "Trocar o filtro"]],
+      "Trocar o óleo do diferencial",
       "Medir o alongamento das correntes da torre. Trocar com mais de 3% de alongamento",
       "Medir a espessura dos garfos. Trocar o par com 10% de desgaste no calcanhar",
-      "Revisar os cilindros de elevação e inclinação", "Trocar o filtro de combustível (diesel)",
-      "Trocar o óleo do motor e o filtro de óleo", "Trocar o filtro de GLP e conferir o vaporizador/regulador (gás)",
-      "Trocar o elemento do filtro de ar", "Regular os freios", "Folga dos rolamentos e roletes da torre",
-      "Velas e cabos (motor a gás)", "Lubrificar e regular as correntes da torre", "Correias: trincas e tensão",
-      "Bateria: terminais e nível", "Reapertar as rodas"]}]
+      ["Revisar os cilindros", ["Elevação", "Inclinação"]]].concat(EMP_COMUM)}]
 };
 /* nestas máquinas a revisão maior inclui a menor (ex.: a de 500 h já conta como a de 250 h) */
 const COVER = new Set(["tra", "ret", "pul", "emp"]);
@@ -824,7 +835,7 @@ const MACHINES = [
 const planFrom = (type, last) => REVS[type].map(r => ({id:r.id, label:r.label, every:r.every, warn:r.warn != null ? r.warn : Math.round(r.every * .15),
   months:r.months, items:r.items, kind:"check", unit:"", last: last[r.id] || 0}));
 MACHINES.forEach(m => { m.plan = planFrom(m.type, m.last); });
-const SEED_V = 6;
+const SEED_V = 7;
 const BASE_N = MACHINES.length;
 /* plano e peças padrão para um veículo novo cadastrado pelo dono */
 const DEFAULTS = {
@@ -872,7 +883,8 @@ const dayAt = (offset,h,mi) => { const d = new Date(); d.setDate(d.getDate()+off
 const todayAt = (h,mi,k) => { const d = dayAt(0,h,mi), now = new Date(); return d > now ? new Date(now - (k+1)*6*60000) : d; };
 const tplOf = (m, kind) => TEMPLATES[kind === "oper" ? TYPES[m.type].oper : TYPES[m.type].daily];
 const allItems = tpl => tpl.groups.flatMap(g => g[1]);
-const itemLabel = (tpl, id) => (allItems(tpl).find(i => i[0] === id) || [id,id])[1];
+const fullLabel = it => it[5] ? it[5] + " · " + it[1] : it[1];
+const itemLabel = (tpl, id) => { const it = allItems(tpl).find(i => i[0] === id); return it ? fullLabel(it) : id; };
 /* itens que o dono adiciona: [id, nome, "", tipo (check|num|text), unidade] */
 const extraOf = (mid, kind) => ((S.extraItems || {})[mid] || {})[kind] || [];
 const groupsFor = (m, kind) => { const ex = extraOf(m.id, kind); return ex.length ? tplOf(m, kind).groups.concat([["Adicionados pelo dono", ex]]) : tplOf(m, kind).groups; };
@@ -880,7 +892,7 @@ const itemsFor = (m, kind) => groupsFor(m, kind).flatMap(g => g[1]);
 function labelOf(c, id){
   const a = c.answers[id]; if (a && a.label) return a.label;
   const m = mach(c.mid), it = m ? itemsFor(m, c.kind).find(i => i[0] === id) : null;
-  return it ? it[1] : itemLabel(TEMPLATES[c.tpl], id);
+  return it ? fullLabel(it) : itemLabel(TEMPLATES[c.tpl], id);
 }
 
 /* ---------------- dados de exemplo ---------------- */
@@ -902,7 +914,7 @@ function seed(){
       if (COVER.has(m.type)) m.plan.filter(p => p.every < main.every).forEach(p => services.add(p.id));
       const days = Math.max(1, Math.round((m.base - c) / m.perDay * 1.15));
       S.revisions.push({id:uid("r"), mid:m.id, at:dayAt(-days, 14, 0).toISOString(), counter:c, level:main.id, services:[...services],
-        checks:(main.items || []).map(() => true), parts:Object.fromEntries(m.parts.map(p => [p[0], p[2]])), values:{},
+        checks:flatItems(main.items || []).map(() => true), parts:Object.fromEntries(m.parts.map(p => [p[0], p[2]])), values:{},
         by: gi % 2 ? "Concessionária" : "Oficina da fazenda", notes:"", synced:true});
     });
   });
@@ -1073,6 +1085,25 @@ function opCheck(){
   const ck = ui.op.ck, m = mach(ck.mid), tpl = TEMPLATES[ck.tpl], items = itemsFor(m, ck.kind), yn = tpl.mode === "yn";
   const done = items.filter(i => ck.answers[i[0]]).length, cur = current(m, "device");
   const opts = yn ? [["ok", "check", "Sim"], ["bad", "x", "Não"], ["na", "", "N/A"]] : [["ok", "check", "OK"], ["warn", "warn", "Atenção"], ["bad", "x", "Problema"]];
+  const body = it => {
+    const [id, label, , kind, unit] = it, a = ck.answers[id] || {};
+    if (kind === "num" || kind === "text") return `<div class="o-hm-in"><input data-val-ck="${id}" ${kind === "num" ? 'inputmode="decimal"' : ""} placeholder="${kind === "num" ? "Valor medido" : "Anotar"}" value="${esc(a.val || "")}" aria-label="${esc(label)}">${unit ? `<span>${esc(unit)}</span>` : ""}</div>`;
+    return `<div class="o-seg">${opts.map(([v, ic, l]) => `<button type="button" data-act="ans" data-id="${id}" data-v="${v}" aria-pressed="${a.s === v}" aria-label="${esc(fullLabel(it))}: ${l}">${ic ? ico(ic) : ""}${l}</button>`).join("")}</div>
+      ${a.s === "bad" || a.s === "warn" ? `<div class="o-extra"><textarea id="n-${id}" data-note="${id}" rows="2" placeholder="Descreva o que encontrou">${esc(a.note || "")}</textarea>
+        <div class="o-photo">${a.photo ? `<img src="${a.photo}" alt="Foto">` : ""}<label class="o-btn sec sm">${ico("camera")}${a.photo ? "Trocar foto" : "Adicionar foto"}<input type="file" accept="image/*" capture="environment" data-photo="${id}"></label></div></div>` : ""}`;
+  };
+  const cards = its => {
+    let h = "", i = 0;
+    while (i < its.length) {
+      const par = its[i][5];
+      if (!par) { const it = its[i++], a = ck.answers[it[0]] || {}; h += `<div class="o-card o-q" data-s="${a.s || ""}"><p>${esc(it[1])}</p>${body(it)}</div>`; continue; }
+      const kids = []; while (i < its.length && its[i][5] === par) kids.push(its[i++]);
+      const worst = kids.reduce((w, k) => { const s = (ck.answers[k[0]] || {}).s; return sevRank(s) > sevRank(w) ? s : w; }, "");
+      h += `<div class="o-card o-q o-multi" data-s="${worst}"><p>${esc(par)}<span>${kids.filter(k => ck.answers[k[0]]).length}/${kids.length}</span></p>
+        ${kids.map(k => `<div class="o-sub" data-s="${(ck.answers[k[0]] || {}).s || ""}"><b>${esc(k[1])}</b>${body(k)}</div>`).join("")}</div>`;
+    }
+    return h;
+  };
   return `<header class="o-top"><button class="o-icon" data-act="go" data-scr="machine" aria-label="Fechar">${ico("x")}</button>
       <h2>${esc(tpl.title)}<small>${esc(m.name)}</small></h2><span class="o-count">${done}/${items.length}</span></header>
     <div class="o-progress"><i style="width:${Math.round(done / items.length * 100)}%"></i></div>
@@ -1080,13 +1111,7 @@ function opCheck(){
       <div class="o-card o-hm"><label for="ck-counter">${counterName(m)} atual</label>
         <div class="o-hm-in"><input id="ck-counter" inputmode="numeric" autocomplete="off" placeholder="${fmt(cur)}" value="${esc(ck.counter)}"><span>${U(m)}</span></div>
         <small>Última leitura: ${fmt(cur)} ${U(m)}</small>${ui.op.err ? `<div class="err">${esc(ui.op.err)}</div>` : ""}</div>
-      ${groupsFor(m, ck.kind).map(([g, its]) => `<div class="o-sec"><h3>${esc(g)}</h3></div>${its.map(([id, label, , kind, unit]) => {
-        const a = ck.answers[id] || {}, open = a.s === "bad" || a.s === "warn";
-        if (kind === "num" || kind === "text") return `<div class="o-card o-q"><p>${esc(label)}</p><div class="o-hm-in"><input data-val-ck="${id}" ${kind === "num" ? 'inputmode="decimal"' : ""} placeholder="${kind === "num" ? "Valor medido" : "Anotar"}" value="${esc(a.val || "")}" aria-label="${esc(label)}">${unit ? `<span>${esc(unit)}</span>` : ""}</div></div>`;
-        return `<div class="o-card o-q" data-s="${a.s || ""}"><p>${esc(label)}</p>
-          <div class="o-seg">${opts.map(([v, ic, l]) => `<button type="button" data-act="ans" data-id="${id}" data-v="${v}" aria-pressed="${a.s === v}">${ic ? ico(ic) : ""}${l}</button>`).join("")}</div>
-          ${open ? `<div class="o-extra"><textarea id="n-${id}" data-note="${id}" rows="2" placeholder="Descreva o que encontrou">${esc(a.note || "")}</textarea>
-            <div class="o-photo">${a.photo ? `<img src="${a.photo}" alt="Foto">` : ""}<label class="o-btn sec sm">${ico("camera")}${a.photo ? "Trocar foto" : "Adicionar foto"}<input type="file" accept="image/*" capture="environment" data-photo="${id}"></label></div></div>` : ""}</div>`; }).join("")}`).join("")}
+      ${groupsFor(m, ck.kind).map(([g, its]) => `<div class="o-sec"><h3>${esc(g)}</h3></div>${cards(its)}`).join("")}
     </div>
     <div class="o-foot"><button class="o-btn primary" data-act="submit-ck" ${done < items.length ? "disabled" : ""}>Finalizar checklist</button></div>`;
 }
@@ -1278,11 +1303,11 @@ const stickerHtml = m => `<div class="sticker"><div class="band">Checklist antes
 function itemsCard(m, kind){
   const last = lastCheck(m, kind, "server"), gs = groupsFor(m, kind), n = gs.reduce((s, g) => s + g[1].length, 0);
   const title = kind === "diario" ? "Diário" : "Checklist pré-safra";
-  const rows = gs.map(([g, its]) => `<div class="pd-grp">${esc(g)}</div>` + its.map(it => {
-    const a = last && last.answers[it[0]], custom = g === "Adicionados pelo dono";
+  const rows = gs.map(([g, its]) => `<div class="pd-grp">${esc(g)}</div>` + its.map((it, ix) => {
+    const a = last && last.answers[it[0]], custom = g === "Adicionados pelo dono", par = it[5] && it[5] !== (its[ix - 1] || [])[5] ? `<div class="pd-par">${esc(it[5])}</div>` : "";
     const sub = [it[3] === "num" ? "Número" + (it[4] ? " (" + it[4] + ")" : "") : it[3] === "text" ? "Texto" : "",
       a && a.val ? "Último: " + a.val + (it[4] ? " " + it[4] : "") : "", a && a.note ? a.note : ""].filter(Boolean).join(" · ");
-    return `<div class="pd-item"><span class="sev ${a ? a.s : "none"}">${a ? sevIco(a.s) : "–"}</span><span class="o-txt"><b>${esc(it[1])}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span>
+    return par + `<div class="pd-item${it[5] ? " child" : ""}"><span class="sev ${a ? a.s : "none"}">${a ? sevIco(a.s) : "–"}</span><span class="o-txt"><b>${esc(it[1])}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span>
       ${custom ? `<button class="pd-rm" data-act="item-rm" data-mid="${m.id}" data-kind="${kind}" data-id="${it[0]}" aria-label="Remover ${esc(it[1])}">${ico("x")}</button>` : ""}</div>`; }).join("")).join("");
   const status = last ? `${whenLabel(last.at)} · ${esc(last.op)}` : (kind === "diario" ? "Ainda não feito" : "Não feito nesta safra");
   return `<div class="pd-card"><div class="pd-card-h"><h3>${title}</h3><span class="muted">${status}</span></div>
@@ -1303,7 +1328,7 @@ function pdDetail(){
       ${TYPES[m.type].oper ? `<div><small>Checklist pré-safra</small><b>${operLast ? "Feito em " + ddmm(operLast.at) : "Não feito"}</b></div>` : `<div><small>Próxima revisão</small><b>${esc(ps[0].label.replace("Revisão de ", ""))} · ${leftShort(m, ps[0])}</b></div>`}<div><small>Revisões a fazer</small><b class="${todo ? (ps[0].st === "bad" ? "c-bad" : "c-warn") : "c-ok"}">${todo}</b></div></div>
     <div class="pd-detail"><div class="pd-col"><div class="pd-pair">${itemsCard(m, "diario")}${TYPES[m.type].oper ? itemsCard(m, "oper") : ""}</div>
       <div class="pd-card"><div class="pd-card-h"><h3>Plano de revisão</h3></div>
-        <div class="pd-plan">${ps.map(p => `<div><div><b>${esc(p.label)}</b><br><small>a cada ${fmt(p.every)} ${U(m)}${p.months ? " ou " + prazo(p) : ""}${p.kind === "num" ? " · informar " + esc(p.unit || "número") : p.kind === "text" ? " · anotar texto" : ""} · última em ${fmt(p.lastAt)} ${U(m)}</small>${p.items ? `<details class="pd-sub"><summary>Ver os ${p.items.length} itens</summary><ul>${p.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></details>` : ""}</div>
+        <div class="pd-plan">${ps.map(p => `<div><div><b>${esc(p.label)}</b><br><small>a cada ${fmt(p.every)} ${U(m)}${p.months ? " ou " + prazo(p) : ""}${p.kind === "num" ? " · informar " + esc(p.unit || "número") : p.kind === "text" ? " · anotar texto" : ""} · última em ${fmt(p.lastAt)} ${U(m)}</small>${p.items ? `<details class="pd-sub"><summary>Ver os ${flatItems(p.items).length} itens</summary><ul>${p.items.map(t => Array.isArray(t) ? `<li>${esc(t[0])}<ul>${t[1].map(c => `<li>${esc(c)}</li>`).join("")}</ul></li>` : `<li>${esc(t)}</li>`).join("")}</ul></details>` : ""}</div>
           <span class="o-badge ${p.st === "ok" ? "" : p.st}">${p.left < 0 ? "Vencida" : "Faltam " + fmt(p.left) + " " + U(m)}</span><div class="bar ${p.st}"><i style="width:${Math.round(p.pct * 100)}%"></i></div></div>`).join("")}</div>
         <div class="pd-pad"><button class="add-row" data-act="plan-add" data-mid="${m.id}">${ico("plus")}Adicionar revisão</button></div></div>
       <div class="pd-card"><div class="pd-card-h"><h3>Histórico de revisões</h3><span class="muted">${rs.length}</span></div>
@@ -1357,7 +1382,7 @@ function revItemsHtml(m){
   if (p.items && p.items.length) {
     const cov = COVER.has(m.type) ? m.plan.filter(q => q.items && q.every < p.every) : [];
     return `<div class="rf-head"><span class="label">O que foi feito</span><button type="button" class="pd-link" data-act="rf-all">Marcar todos</button></div>
-      <div class="svc">${p.items.map((t, i) => `<label><input type="checkbox" data-rck="${i}">${esc(t)}</label>`).join("")}</div>
+      <div class="svc">${flatItems(p.items).map((t, i, arr) => (t.parent && t.parent !== (arr[i - 1] || {}).parent ? `<div class="svc-par">${esc(t.parent)}</div>` : "") + `<label class="${t.parent ? "child" : ""}"><input type="checkbox" data-rck="${i}">${esc(t.label)}</label>`).join("")}</div>
       ${cov.length ? `<p class="muted" style="margin:0;font-size:13px">Conta também como ${cov.map(q => q.label.toLowerCase()).join(" e ")}.</p>` : ""}`;
   }
   if (p.kind === "num" || p.kind === "text") return `<div class="field"><label for="rf-val">${esc(p.label)}${p.unit ? " (" + esc(p.unit) + ")" : ""}</label><input id="rf-val" ${p.kind === "num" ? 'inputmode="decimal"' : ""} placeholder="${p.kind === "num" ? "Valor medido" : "Anotar"}"></div>`;
@@ -1371,7 +1396,7 @@ function saveRev(mid, from){
   const p = m.plan.find(x => x.id === sel), values = {};
   let checks = null;
   if (p.items && p.items.length) {
-    checks = p.items.map((_, i) => !!document.querySelector(`[data-rck="${i}"]:checked`));
+    checks = flatItems(p.items).map((_, i) => !!document.querySelector(`[data-rck="${i}"]:checked`));
     if (!checks.some(Boolean)) { err.textContent = "Marque o que foi feito nesta revisão."; return; }
   } else if (p.kind === "num" || p.kind === "text") {
     const x = ($("#rf-val") || {value:""}).value.trim();
