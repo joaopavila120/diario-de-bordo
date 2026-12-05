@@ -9,8 +9,8 @@ Protótipo de aplicativo para o diário e o checklist das máquinas da fazenda. 
 **Operador (celular)**
 - Início com "Olá", leitura de QR code e lista de máquinas.
 - **Diário**: horímetro, nível do óleo do motor, nível do óleo hidráulico e água do radiador.
-- **Checklist pré-safra**: conferência completa antes da safra (na plantadeira, a lista de plantabilidade).
-- Registrar revisão (óleo, filtros, valores medidos), histórico, dicas de operação e últimas atividades.
+- **Checklist pré-safra** da colheitadeira: revisão completa 30 dias antes da colheita.
+- **Revisões** de 250, 500 e 1000 h (no caminhão, por km), cada uma com o seu checklist, mais óleo e filtros usados.
 - Alerta de revisão pelo horímetro: avisa quantas horas faltam para a próxima troca.
 
 **Dono (painel)**
@@ -36,7 +36,7 @@ Cada etiqueta abre o app direto na máquina, por exemplo `https://joaopavila120.
 ## Limitações do protótipo
 
 - Os dados ficam no navegador de cada aparelho. O celular do operador e o painel do dono não se sincronizam entre si; para demonstrar, use as abas **Operador** e **Dono** no mesmo aparelho.
-- Máquinas, leituras e revisões são dados de exemplo. O botão **Reiniciar demonstração** volta ao começo do dia.
+- Os checklists vêm do arquivo "Checklists de Revisão – Máquinas da Fazenda": trator, retroescavadeira, colheitadeira, pulverizador, caminhão e empilhadeira. Leituras e histórico de revisões são dados de exemplo. O botão **Reiniciar demonstração** volta ao começo do dia.
 - O aviso no WhatsApp do dono é só indicado na tela, não é enviado.
 
 ## Arquivos
