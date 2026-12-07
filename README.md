@@ -1,6 +1,6 @@
 # Diário de Bordo
 
-Protótipo de aplicativo para o diário e o checklist das máquinas da fazenda. O operador escaneia o QR code da máquina, lança o diário com o horímetro, e o dono acompanha a frota e as revisões num painel.
+Protótipo de aplicativo para o diário e o checklist das máquinas da fazenda. O operador escaneia o QR code da máquina, lança o diário com o horímetro, e o gerente acompanha a frota e as revisões num painel.
 
 **Acesse:** https://joaopavila120.github.io/diario-de-bordo/
 
@@ -13,9 +13,9 @@ Protótipo de aplicativo para o diário e o checklist das máquinas da fazenda. 
 - **Revisões** de 250, 500 e 1000 h (no caminhão, por km), cada uma com o seu checklist, mais óleo e filtros usados.
 - Alerta de revisão pelo horímetro: avisa quantas horas faltam para a próxima troca.
 
-**Dono (painel)**
+**Gerente (painel)**
 - Visão geral, máquinas, diários e checklists recebidos e revisões a fazer.
-- Adicionar veículo e gerar a etiqueta com QR code.
+- Adicionar e excluir veículos e gerar a etiqueta com QR code.
 - Adicionar revisões (só marcar, número ou texto) e itens ao diário e ao checklist de cada máquina.
 
 **Sem internet**
@@ -31,13 +31,13 @@ Protótipo de aplicativo para o diário e o checklist das máquinas da fazenda. 
 
 ## Etiquetas QR
 
-Cada etiqueta abre o app direto na máquina, por exemplo `https://joaopavila120.github.io/diario-de-bordo/#tra-01`. Baixe as etiquetas no painel do dono, em **Etiquetas QR** ou na tela de cada máquina.
+Cada etiqueta abre o app direto na máquina, por exemplo `https://joaopavila120.github.io/diario-de-bordo/#tra-01`. Baixe as etiquetas no painel do gerente, em **Etiquetas QR** ou na tela de cada máquina.
 
 ## Limitações do protótipo
 
-- Os dados ficam no navegador de cada aparelho. O celular do operador e o painel do dono não se sincronizam entre si; para demonstrar, use as abas **Operador** e **Dono** no mesmo aparelho.
+- Os dados ficam no navegador de cada aparelho. O celular do operador e o painel do gerente não se sincronizam entre si; para demonstrar, use as abas **Operador** e **Gerente** no mesmo aparelho.
 - Os checklists vêm do arquivo "Checklists de Revisão – Máquinas da Fazenda": trator, retroescavadeira, colheitadeira, pulverizador, caminhão e empilhadeira. Leituras e histórico de revisões são dados de exemplo. O botão **Reiniciar demonstração** volta ao começo do dia.
-- O aviso no WhatsApp do dono é só indicado na tela, não é enviado.
+- O aviso no WhatsApp do gerente é só indicado na tela, não é enviado.
 
 ## Arquivos
 

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
-/* Layout: uma tela por vez. Operador = celular centralizado; Dono = painel */
+/* Layout: uma tela por vez. Operador = celular centralizado; Gerente = painel */
 :root{
   --paper:#EEF2EC; --surface:#FFFFFF; --sunk:#E3E9E0; --ink:#152016; --ink-2:#56625A; --line:#D3DBCF;
   --brand:#1F5F2A; --brand-ink:#FFFFFF;
@@ -280,7 +280,7 @@ button.o-cell:hover{background:var(--sunk)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px;margin:0}
 .kv dt{color:var(--ink-2)} .kv dd{margin:0;font-family:var(--f-mono);font-size:12.5px;overflow-wrap:anywhere}
 
-/* painel do dono: padrão de sistemas de gestão de frota (menu lateral, indicadores, tabelas) */
+/* painel do gerente: padrão de sistemas de gestão de frota (menu lateral, indicadores, tabelas) */
 .panel{font-family:var(--f-app);font-size:14.5px}
 .panel h2,.panel h3{font-family:var(--f-app);font-stretch:100%}
 .panel .mono{font-family:var(--f-app);font-variant-numeric:tabular-nums}
@@ -315,6 +315,10 @@ button.o-cell:hover{background:var(--sunk)}
 .pd-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 14px;font-weight:650;font-size:14px;white-space:nowrap}
 .pd-btn:hover{border-color:var(--ink-2)}
 .pd-btn.primary{background:var(--accent);border-color:var(--accent-text);color:var(--accent-ink)}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#FFFFFF}
+.pd-btn.danger-ghost{color:var(--bad);justify-content:center}
+.pd-btn.danger-ghost:hover{border-color:var(--bad)}
+.o-group:empty{display:none}
 .pd-btn.sm{padding:6px 10px;font-size:13px}
 .pd-btn .ico{width:18px;height:18px}
 .pd-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;min-width:0}
@@ -540,13 +544,13 @@ tr:last-child td{border-bottom:0}
   </div>
   <div class="tabs" role="group" aria-label="Escolher tela">
     <button type="button" id="tab-op" data-act="view" data-v="op" aria-pressed="true">Operador</button>
-    <button type="button" id="tab-panel" data-act="view" data-v="panel" aria-pressed="false">Dono</button>
+    <button type="button" id="tab-panel" data-act="view" data-v="panel" aria-pressed="false">Gerente</button>
   </div>
 </header>
 
 <main class="stage" id="stage" data-view="op">
   <div class="phone-wrap"><div class="phone"><div class="op" id="op" aria-live="polite"></div></div></div>
-  <section class="panel" id="panel" aria-label="Painel do dono"></section>
+  <section class="panel" id="panel" aria-label="Painel do gerente"></section>
 </main>
 
 <div class="sheet" id="sheet" hidden><div class="sheet-in" id="sheet-in" role="dialog" aria-modal="true"></div></div>
@@ -581,6 +585,7 @@ const I = {
   grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
   truck:'<path d="M2.5 6.5h11v9.5h-11z"/><path d="M13.5 10h4l3 3.2V16h-7"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/>',
   clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h3"/>',
+  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   wifi:'<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5v.01"/>',
@@ -837,15 +842,17 @@ const planFrom = (type, last) => REVS[type].map(r => ({id:r.id, label:r.label, e
 MACHINES.forEach(m => { m.plan = planFrom(m.type, m.last); });
 const SEED_V = 7;
 const BASE_N = MACHINES.length;
-/* plano e peças padrão para um veículo novo cadastrado pelo dono */
+const BASE = MACHINES.slice();
+/* plano e peças padrão para um veículo novo cadastrado pelo gerente */
 const DEFAULTS = {
   tra:{perDay:10, parts:PARTS.motor}, ret:{perDay:6, parts:PARTS.motor}, col:{perDay:12, parts:PARTS.motor},
   pul:{perDay:9, parts:PARTS.motor}, cam:{perDay:300, parts:PARTS.cam}, emp:{perDay:8, parts:PARTS.emp}
 };
 MACHINES.forEach(m => m.basePlan = m.plan);
 function applyCustom(){
-  MACHINES.length = BASE_N;
-  MACHINES.forEach(m => m.plan = m.basePlan.concat((S.extraPlan || {})[m.id] || []));
+  const gone = S.removed || [];
+  MACHINES.length = 0;
+  BASE.filter(m => !gone.includes(m.id)).forEach(m => { m.plan = m.basePlan.concat((S.extraPlan || {})[m.id] || []); MACHINES.push(m); });
   (S.custom || []).forEach(m => MACHINES.push(m));
 }
 function addPlanItem(m, it){
@@ -885,9 +892,9 @@ const tplOf = (m, kind) => TEMPLATES[kind === "oper" ? TYPES[m.type].oper : TYPE
 const allItems = tpl => tpl.groups.flatMap(g => g[1]);
 const fullLabel = it => it[5] ? it[5] + " · " + it[1] : it[1];
 const itemLabel = (tpl, id) => { const it = allItems(tpl).find(i => i[0] === id); return it ? fullLabel(it) : id; };
-/* itens que o dono adiciona: [id, nome, "", tipo (check|num|text), unidade] */
+/* itens que o gerente adiciona: [id, nome, "", tipo (check|num|text), unidade] */
 const extraOf = (mid, kind) => ((S.extraItems || {})[mid] || {})[kind] || [];
-const groupsFor = (m, kind) => { const ex = extraOf(m.id, kind); return ex.length ? tplOf(m, kind).groups.concat([["Adicionados pelo dono", ex]]) : tplOf(m, kind).groups; };
+const groupsFor = (m, kind) => { const ex = extraOf(m.id, kind); return ex.length ? tplOf(m, kind).groups.concat([["Adicionados pelo gerente", ex]]) : tplOf(m, kind).groups; };
 const itemsFor = (m, kind) => groupsFor(m, kind).flatMap(g => g[1]);
 function labelOf(c, id){
   const a = c.answers[id]; if (a && a.label) return a.label;
@@ -902,8 +909,8 @@ function mkCheck(m, kind, date, op, counter, over){
   return {id:uid("c"), mid:m.id, kind, tpl: kind==="oper" ? TYPES[m.type].oper : TYPES[m.type].daily, at:date.toISOString(), op, counter, answers, synced:true};
 }
 function seed(){
-  const S = {v:1, sv:SEED_V, operator:"João", checklists:[], revisions:[], custom:[], extraPlan:{}, extraItems:{}};
-  MACHINES.slice(0, BASE_N).forEach(m => {
+  const S = {v:1, sv:SEED_V, operator:"João", checklists:[], revisions:[], custom:[], extraPlan:{}, extraItems:{}, removed:[]};
+  BASE.forEach(m => {
     const groups = {};
     m.plan.forEach(p => (groups[p.last] = groups[p.last] || []).push(p));
     const older = m.plan[0].last - m.plan[0].every;
@@ -1011,6 +1018,7 @@ function opHome(){
       ${queueBar()}
       <button class="o-scan" data-act="go" data-scr="scan"><span class="o-scan-ico">${ico("qr")}</span><span class="o-txt"><b>Escanear QR code</b><small>Aponte para a etiqueta da máquina</small></span>${ico("chev")}</button>
       <div class="o-sec"><h3>Máquinas</h3><span>Diário de hoje</span></div>
+      ${MACHINES.length ? "" : `<div class="o-empty"><span>${ico("truck")}</span><b>Nenhuma máquina cadastrada</b><small>O gerente cadastra as máquinas no painel.</small></div>`}
       <div class="o-group">${MACHINES.map(m => { const t = todayCheck(m, "device"), p = planState(m, "device")[0];
         return `<button class="o-cell" data-act="open-m" data-mid="${m.id}">${oAv(m.type)}
           <span class="o-txt"><b>${esc(m.name)}</b>${p.st === "ok" ? `<small>${esc(m.model)}</small>` : `<small class="c-${p.st}">${p.st === "bad" ? "Revisão vencida" : "Revisão em " + fmt(p.left) + " " + U(m)}</small>`}</span>
@@ -1125,7 +1133,7 @@ function opDone(){
   return oTop("Resumo") + `<div class="o-body">
     <div class="o-done"><span class="o-done-ico ${w}">${sevIco(w)}</span><h2>${title}</h2>
       ${c.synced ? `<span class="o-badge ok">${ico("check")}Enviado ao painel</span>` : `<span class="o-badge q">${ui.syncing ? "Enviando…" : "Na fila · envia com sinal"}</span>`}
-      ${w !== "ok" && c.synced ? `<small>O dono foi avisado no WhatsApp</small>` : ""}</div>
+      ${w !== "ok" && c.synced ? `<small>O gerente foi avisado no WhatsApp</small>` : ""}</div>
     <div class="o-card o-kv"><div><span>Máquina</span><b>${esc(m.name)}</b></div><div><span>${counterName(m)}</span><b>${fmt(c.counter)} ${U(m)}</b></div>
       <div><span>${yn ? "Sim" : "OK"}</span><b class="c-ok">${n.ok}</b></div>
       ${yn ? `<div><span>Não</span><b class="c-bad">${n.bad}</b></div>` : `<div><span>Atenção</span><b class="c-warn">${n.warn}</b></div><div><span>Problema</span><b class="c-bad">${n.bad}</b></div>`}</div>
@@ -1184,7 +1192,7 @@ function renderOp(){
 }
 </script>
 <script>
-/* ================= PAINEL DO DONO ================= */
+/* ================= PAINEL DO GERENTE ================= */
 const SECS = [["overview", "grid", "Visão geral"], ["machines", "truck", "Máquinas"], ["checks", "list", "Diários e checklists"], ["services", "wrench", "Revisões"]];
 const longToday = () => new Date().toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long"});
 const addBtns = () => `<button class="pd-btn" data-act="qr-all">${ico("qr")}Etiquetas QR</button><button class="pd-btn primary" data-act="add-form">${ico("plus")}Adicionar veículo</button>`;
@@ -1251,6 +1259,7 @@ function pdOverview(st){
 function pdMachines(){
   return pdHead("Máquinas", `${MACHINES.length} cadastradas`, addBtns()) + `<div class="pd-card">
     <div class="pd-th g-m"><span>Máquina</span><span class="c-hm">Horímetro / km</span><span>Diário de hoje</span><span>Próxima revisão</span><span></span></div>
+    ${MACHINES.length ? "" : `<div class="pd-empty"><b>Nenhum veículo cadastrado</b><span>Use “Adicionar veículo” para cadastrar.</span></div>`}
     ${MACHINES.map(m => { const t = todayCheck(m, "server"), p = planState(m, "server")[0];
       return `<button class="pd-tr g-m" data-act="p-open" data-mid="${m.id}">
         <span class="pd-name">${oAv(m.type)}<span class="o-txt"><b>${esc(m.name)}</b><small>${esc(m.model)} · ${esc(m.ident)}</small></span></span>
@@ -1304,7 +1313,7 @@ function itemsCard(m, kind){
   const last = lastCheck(m, kind, "server"), gs = groupsFor(m, kind), n = gs.reduce((s, g) => s + g[1].length, 0);
   const title = kind === "diario" ? "Diário" : "Checklist pré-safra";
   const rows = gs.map(([g, its]) => `<div class="pd-grp">${esc(g)}</div>` + its.map((it, ix) => {
-    const a = last && last.answers[it[0]], custom = g === "Adicionados pelo dono", par = it[5] && it[5] !== (its[ix - 1] || [])[5] ? `<div class="pd-par">${esc(it[5])}</div>` : "";
+    const a = last && last.answers[it[0]], custom = g === "Adicionados pelo gerente", par = it[5] && it[5] !== (its[ix - 1] || [])[5] ? `<div class="pd-par">${esc(it[5])}</div>` : "";
     const sub = [it[3] === "num" ? "Número" + (it[4] ? " (" + it[4] + ")" : "") : it[3] === "text" ? "Texto" : "",
       a && a.val ? "Último: " + a.val + (it[4] ? " " + it[4] : "") : "", a && a.note ? a.note : ""].filter(Boolean).join(" · ");
     return par + `<div class="pd-item${it[5] ? " child" : ""}"><span class="sev ${a ? a.s : "none"}">${a ? sevIco(a.s) : "–"}</span><span class="o-txt"><b>${esc(it[1])}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span>
@@ -1340,7 +1349,7 @@ function pdDetail(){
     </div>
     <aside class="pd-col"><div class="pd-card"><div class="pd-card-h"><h3>Etiqueta QR</h3></div><div class="pd-pad">${stickerHtml(m)}
       <button class="pd-btn" data-act="dl-sticker" data-mid="${m.id}" hidden>${ico("download")}Baixar etiqueta</button>
-      <button class="pd-btn" data-act="copy-link" data-mid="${m.id}">${ico("link")}Copiar link</button></div></div></aside></div>`;
+      <button class="pd-btn" data-act="copy-link" data-mid="${m.id}">${ico("link")}Copiar link</button></div></div><div class="pd-card"><div class="pd-pad"><b>Excluir veículo</b><span class="muted" style="font-size:13px">Apaga a máquina e todo o histórico dela. Só o gerente tem esta opção.</span><button class="pd-btn danger-ghost" data-act="veh-del-ask" data-mid="${m.id}">${ico("trash")}Excluir veículo</button></div></div></aside></div>`;
 }
 
 function renderPanel(){
@@ -1445,7 +1454,7 @@ async function downloadSticker(mid){
   catch(e){ if (e && e.code !== "declined") toast("Não foi possível baixar aqui."); }
 }
 
-/* ---------- adicionar veículo e revisões (dono) ---------- */
+/* ---------- adicionar veículo e revisões (gerente) ---------- */
 const suggestName = t => `${TYPES[t].label} ${pad(nextNum(t))}`;
 const defaultPlan = t => REVS[t].map(r => ({id:r.id, label:r.label, every:r.every, every0:r.every, warn:r.warn, months:r.months, items:r.items, kind:"check", unit:""}));
 const digits = v => parseInt(String(v).replace(/\D/g, ""), 10);
@@ -1553,6 +1562,26 @@ function updateCkProgress(){
   const p = document.querySelector(".o-progress i"); if (p) p.style.width = Math.round(done / items.length * 100) + "%";
   const b = document.querySelector('[data-act="submit-ck"]'); if (b) b.disabled = done < items.length;
 }
+function deleteAsk(mid){
+  const m = mach(mid); if (!m) return;
+  const nC = S.checklists.filter(c => c.mid === mid).length, nR = S.revisions.filter(r => r.mid === mid).length;
+  openSheet("Excluir veículo", `<p style="margin:0;font-size:16px">Excluir <b>${esc(m.name)}</b>?</p>
+    <p class="muted" style="margin:0">Apaga também o histórico dessa máquina: ${nC} ${nC === 1 ? "diário ou checklist" : "diários e checklists"} e ${nR} ${nR === 1 ? "revisão" : "revisões"}. A etiqueta QR dela deixa de abrir no app.${m.custom ? "" : " As máquinas de exemplo voltam ao tocar em “Reiniciar demonstração”."}</p>
+    <div class="acts" style="justify-content:flex-end"><button class="btn" data-act="sheet-close">Cancelar</button><button class="btn danger" data-act="veh-del" data-mid="${m.id}">${ico("trash")}Excluir veículo</button></div>`);
+}
+function deleteVehicle(mid){
+  const m = mach(mid); if (!m) return;
+  if (m.custom) S.custom = S.custom.filter(x => x.id !== mid);
+  else S.removed = [...new Set([...(S.removed || []), mid])];
+  S.checklists = S.checklists.filter(c => c.mid !== mid);
+  S.revisions = S.revisions.filter(r => r.mid !== mid);
+  if (S.extraPlan) delete S.extraPlan[mid];
+  if (S.extraItems) delete S.extraItems[mid];
+  applyCustom(); closeSheet();
+  ui.panel.mid = null; ui.panel.sec = "machines";
+  if (ui.op.mid === mid) Object.assign(ui.op, {mid:null, ck:null, done:null, scr:"home", err:""});
+  save(); renderAll(); window.scrollTo(0, 0); toast(`${m.name} excluído`);
+}
 function copyLink(btn, mid){
   const url = qrText(mach(mid));
   const fallback = () => { btn.outerHTML = `<input class="linkbox" readonly value="${esc(url)}" id="linkbox">`; const i = $("#linkbox"); i.focus(); i.select(); };
@@ -1609,7 +1638,7 @@ function submitCk(){
 function route(){
   const h = decodeURIComponent(location.hash.slice(1)).toLowerCase(), m = mach(h);
   if (m) { Object.assign(ui.op, {mid:m.id, scr:"machine"}); ui.view = "op"; }
-  else if (h === "dono") ui.view = "panel";
+  else if (h === "gerente" || h === "dono") ui.view = "panel";
 }
 
 document.addEventListener("click", e => {
@@ -1638,6 +1667,8 @@ document.addEventListener("click", e => {
     case "svc-filter": ui.panel.filter = d.v; renderPanel(); break;
     case "ck-filter": ui.panel.ckf = d.v; renderPanel(); break;
     case "item-add": itemForm(d.mid, d.kind); break;
+    case "veh-del-ask": deleteAsk(d.mid); break;
+    case "veh-del": deleteVehicle(d.mid); break;
     case "rf-all": document.querySelectorAll("[data-rck]").forEach(x => x.checked = true); break;
     case "item-save": saveItem(d.mid, d.kind); break;
     case "item-rm": { const e = ((S.extraItems || {})[d.mid] || {})[d.kind]; if (e) { S.extraItems[d.mid][d.kind] = e.filter(i => i[0] !== d.id); save(); renderAll(); toast("Item removido"); } break; }
@@ -1688,7 +1719,7 @@ window.addEventListener("hashchange", () => { route(); renderAll(); });
 S = load();
 if (!S || S.seededOn !== new Date().toDateString() || S.sv !== SEED_V) {
   const old = S && S.sv === SEED_V ? S : null, keep = ((old && old.custom) || []).filter(m => TYPES[m.type]), ids = keep.map(m => m.id);
-  S = seed(); S.seededOn = new Date().toDateString(); S.custom = keep; S.extraPlan = (old && old.extraPlan) || {}; S.extraItems = (old && old.extraItems) || {};
+  S = seed(); S.seededOn = new Date().toDateString(); S.removed = (old && old.removed) || []; S.revisions = S.revisions.filter(r => !S.removed.includes(r.mid)); S.custom = keep; S.extraPlan = (old && old.extraPlan) || {}; S.extraItems = (old && old.extraItems) || {};
   if (old) S.revisions.push(...old.revisions.filter(r => ids.includes(r.mid)));
 }
 S.custom = S.custom || [];
