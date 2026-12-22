@@ -478,6 +478,36 @@ tr:last-child td{border-bottom:0}
 .linkbox{width:100%;font-family:var(--f-mono);font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--surface)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:var(--gauge);color:var(--gauge-ink);padding:10px 18px;border-radius:999px;font-weight:650;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:calc(100% - 32px);text-align:center}
 
+/* ===== login, assinatura, agenda, manutenção ===== */
+.o-login{min-height:100%;min-height:max(100%,520px);display:flex;align-items:center;justify-content:center;padding:24px 16px;background:var(--brand)}
+.pd-login{display:flex;justify-content:center;padding:24px 0 40px}
+.lg-card{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.lg-card h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.lg-card p{margin:0;color:var(--ink-2)}
+.lg-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.lg-brand span{width:38px;height:38px;border-radius:11px;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center}
+.lg-demo{background:var(--sunk);border-radius:12px;padding:10px 12px;font-size:13px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.lg-terms{max-height:250px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5;background:var(--paper)}
+.lg-terms ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.sig-decl{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font-size:14.5px;font-weight:600;cursor:pointer}
+.sig-decl input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:none}
+.sig-box{display:flex;gap:12px;padding:12px 14px;border-radius:12px;background:var(--accent-soft);color:var(--ink)}
+.sig-box .ico{color:var(--accent-text);margin-top:2px}
+.sig-box div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sig-box small{color:var(--ink-2);font-size:12.5px;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip-btn{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 12px;font-weight:600;font-size:13.5px;color:var(--ink)}
+.chip-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
+.o-stop{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--bad);color:#FFFFFF;font-size:14px}
+.o-stop .ico{flex:none}
+button.o-me{border:0;cursor:pointer}
+button.o-hist{color:inherit;font:inherit;text-align:left;width:100%}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
+.danger-text{color:var(--bad)!important}
+.pd-user{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 2px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.pd-user button{border:1px solid currentColor;background:none;border-radius:8px;padding:3px 10px;color:inherit;font-size:12.5px;font-weight:650}
+@media (min-width:900px){.pd-user{color:rgba(255,255,255,.88)}}
+
 /* ===== cores sólidas: blocos chapados de verde e amarelo ===== */
 .topbar{background:var(--brand);border-bottom:0;color:var(--brand-ink)}
 .brand h1{color:#FFFFFF}
@@ -586,6 +616,12 @@ const I = {
   truck:'<path d="M2.5 6.5h11v9.5h-11z"/><path d="M13.5 10h4l3 3.2V16h-7"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/>',
   clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h3"/>',
   trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+  tire:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3.5v5M12 15.5v5M3.5 12h5M15.5 12h5"/>',
+  calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  sign:'<path d="M4 20h16"/><path d="M14.5 4.5l3 3L8 17H5v-3z"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+  money:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',
+  logout:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   wifi:'<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5v.01"/>',
@@ -840,7 +876,7 @@ const MACHINES = [
 const planFrom = (type, last) => REVS[type].map(r => ({id:r.id, label:r.label, every:r.every, warn:r.warn != null ? r.warn : Math.round(r.every * .15),
   months:r.months, items:r.items, kind:"check", unit:"", last: last[r.id] || 0}));
 MACHINES.forEach(m => { m.plan = planFrom(m.type, m.last); });
-const SEED_V = 7;
+const SEED_V = 8;
 const BASE_N = MACHINES.length;
 const BASE = MACHINES.slice();
 /* plano e peças padrão para um veículo novo cadastrado pelo gerente */
@@ -909,7 +945,7 @@ function mkCheck(m, kind, date, op, counter, over){
   return {id:uid("c"), mid:m.id, kind, tpl: kind==="oper" ? TYPES[m.type].oper : TYPES[m.type].daily, at:date.toISOString(), op, counter, answers, synced:true};
 }
 function seed(){
-  const S = {v:1, sv:SEED_V, operator:"João", checklists:[], revisions:[], custom:[], extraPlan:{}, extraItems:{}, removed:[]};
+  const S = {v:1, sv:SEED_V, operator:"João", checklists:[], revisions:[], custom:[], extraPlan:{}, extraItems:{}, removed:[], users:seedUsers(), maint:[], sched:[], session:{}};
   BASE.forEach(m => {
     const groups = {};
     m.plan.forEach(p => (groups[p.last] = groups[p.last] || []).push(p));
@@ -925,6 +961,7 @@ function seed(){
         by: gi % 2 ? "Concessionária" : "Oficina da fazenda", notes:"", synced:true});
     });
   });
+  seedExtras(S);
   return S;
 }
 
@@ -941,6 +978,7 @@ function current(m, scope, st=S){
   let c = m.base;
   scoped(st.checklists, scope).forEach(r => { if (r.mid === m.id && r.counter > c) c = r.counter; });
   scoped(st.revisions, scope).forEach(r => { if (r.mid === m.id && r.counter > c) c = r.counter; });
+  scoped(st.maint || [], scope).forEach(r => { if (r.mid === m.id && r.counter > c) c = r.counter; });
   return c || m.base;
 }
 function avgDay(m, scope, st=S){
@@ -987,7 +1025,7 @@ function gauge(m, v){
   const s = fmt(v);
   return `<span class="gauge" aria-label="${counterName(m)} ${s} ${U(m)}">${[...s].map(ch => ch === "." ? `<b class="sep">.</b>` : `<b>${ch}</b>`).join("")}<span class="u">${U(m)}</span></span>`;
 }
-const pending = () => S.checklists.filter(c => !c.synced).length + S.revisions.filter(r => !r.synced).length;
+const pending = () => S.checklists.filter(c => !c.synced).length + S.revisions.filter(r => !r.synced).length + (S.maint || []).filter(r => !r.synced).length;
 const sevIco = s => ico(s === "ok" ? "check" : s === "warn" ? "warn" : s === "bad" ? "x" : "clock");
 const oAv = (type, size="") => `<span class="o-av ${size}" aria-hidden="true"><svg viewBox="0 0 32 32" class="ico">${TICO[type]}</svg></span>`;
 const sigBtn = () => `<button class="o-sig ${ui.online ? "" : "off"}" data-act="net" title="Ligar ou cortar o sinal"><i></i>${ui.online ? "Online" : "Offline"}</button>`;
@@ -1013,10 +1051,11 @@ function revBlock(m){
 /* ---------- início ---------- */
 function opHome(){
   return `<div class="o-hello"><div><p>${new Date().toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long"})}</p><h2>Olá, ${esc(S.operator)}</h2></div>
-      <div class="o-hello-r">${sigBtn()}<span class="o-me" aria-hidden="true">${esc(S.operator[0])}</span></div></div>
+      <div class="o-hello-r">${sigBtn()}<button class="o-me" data-act="account" aria-label="Minha conta">${esc(S.operator[0])}</button></div></div>
     <div class="o-body">
       ${queueBar()}
       <button class="o-scan" data-act="go" data-scr="scan"><span class="o-scan-ico">${ico("qr")}</span><span class="o-txt"><b>Escanear QR code</b><small>Aponte para a etiqueta da máquina</small></span>${ico("chev")}</button>
+      ${opAgendaHome()}
       <div class="o-sec"><h3>Máquinas</h3><span>Diário de hoje</span></div>
       ${MACHINES.length ? "" : `<div class="o-empty"><span>${ico("truck")}</span><b>Nenhuma máquina cadastrada</b><small>O gerente cadastra as máquinas no painel.</small></div>`}
       <div class="o-group">${MACHINES.map(m => { const t = todayCheck(m, "device"), p = planState(m, "device")[0];
@@ -1028,13 +1067,22 @@ function opHome(){
 
 /* ---------- últimas atividades ---------- */
 function activities(mid){
-  const cs = S.checklists.filter(c => !mid || c.mid === mid).map(c => ({at:c.at, c}));
-  const rs = S.revisions.filter(r => r.user && (!mid || r.mid === mid)).map(r => ({at:r.at, r}));
-  return cs.concat(rs).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 30);
+  const f = x => !mid || x.mid === mid;
+  return S.checklists.filter(f).map(c => ({at:c.at, c}))
+    .concat(S.revisions.filter(r => r.user && f(r)).map(r => ({at:r.at, r})))
+    .concat((S.maint || []).filter(x => x.user && f(x)).map(x => ({at:x.at, mt:x})))
+    .concat((S.sched || []).filter(f).map(x => ({at:x.createdAt, sc:x})))
+    .sort((a, b) => b.at.localeCompare(a.at)).slice(0, 30);
 }
 const dayLabel = iso => { const d = new Date(iso), y = new Date(); y.setDate(y.getDate() - 1);
   return isToday(iso) ? "Hoje" : sameDay(d, y) ? "Ontem" : d.toLocaleDateString("pt-BR", {day:"numeric", month:"long"}); };
 function actCell(a){
+  if (a.mt) { const x = a.mt, m = mach(x.mid); if (!m) return "";
+    return `<button class="o-cell" data-act="mt-open" data-id="${x.id}"><span class="o-av">${ico("tire")}</span><span class="o-txt"><b>${esc(m.name)}</b><small>${esc(x.service)} · ${hhmm(x.at)}${x.value ? " · " + brl(x.value) : ""}</small></span>
+      ${x.synced ? `<span class="o-badge">Manutenção</span>` : `<span class="o-badge q">Na fila</span>`}</button>`; }
+  if (a.sc) { const x = a.sc, m = mach(x.mid); if (!m) return "";
+    return `<button class="o-cell" data-act="sc-open" data-sid="${x.id}"><span class="o-av ${x.status === "feito" ? "ok" : "warn"}">${ico("calendar")}</span><span class="o-txt"><b>${esc(schedTitle(x))}</b><small>${esc(m.name)} · ${esc(firstName(x.by))} agendou para ${esc(whenDay(x.date))}</small></span>
+      <span class="o-badge ${x.status === "feito" ? "ok" : !x.seen ? "q" : ""}">${x.status === "feito" ? "Feito" : !x.seen ? "Novo" : "Agendado"}</span></button>`; }
   if (a.c) { const c = a.c, m = mach(c.mid); if (!m) return ""; const w = worstOf(c), n = issues(c).length;
     return `<button class="o-cell" data-act="ck-detail" data-cid="${c.id}"><span class="o-av ${w}">${sevIco(w)}</span>
       <span class="o-txt"><b>${esc(m.name)}</b><small>${esc(TEMPLATES[c.tpl].title)} · ${hhmm(c.at)} · ${fmt(c.counter)} ${U(m)}</small></span>
@@ -1069,6 +1117,7 @@ function opMachine(){
   const cell = (act, icon, label, extra="") => `<button class="o-cell" data-act="${act}" ${extra}><span class="o-av sm">${ico(icon)}</span><span class="o-txt"><b>${label}</b></span>${ico("chev")}</button>`;
   return oTop(m.name, "home") + `<div class="o-body">
     ${queueBar()}
+    ${machAgenda(m)}
     <div class="o-card o-mach">
       <div class="o-mach-h">${oAv(m.type, "lg")}<div class="o-txt"><b>${esc(m.name)}</b><small>${esc(m.model)} · ${esc(m.ident)}</small></div></div>
       <div class="o-stats"><div><small>${counterName(m)}</small><b>${fmt(current(m, "device"))} ${U(m)}</b></div><div><small>Último diário</small><b>${last ? whenLabel(last.at) : "—"}</b></div></div>
@@ -1082,6 +1131,7 @@ function opMachine(){
     </div>
     <div class="o-group">
       ${cell("rev-form", "wrench", "Registrar revisão", `data-mid="${m.id}" data-from="op"`)}
+      ${cell("maint-form", "tire", "Manutenção fora de hora", `data-mid="${m.id}" data-from="op"`)}
       ${cell("go", "clock", "Histórico", 'data-scr="hist"')}
       ${cell("go", "book", "Dicas de operação", 'data-scr="tips"')}
     </div>
@@ -1174,6 +1224,7 @@ function opHist(){
     ${rs.map(r => `<div class="o-card o-hist"><div class="o-hist-h"><b>${ddmmyy(r.at)}</b><span>${fmt(r.counter)} ${U(m)}</span></div>
       <p>${esc(revText(m, r))}</p>
       <dl class="kv">${m.parts.filter(p => r.parts[p[0]]).map(p => `<dt>${esc(p[1])}</dt><dd>${esc(r.parts[p[0]])}</dd>`).join("")}</dl></div>`).join("") || `<p class="muted">Nenhuma revisão registrada.</p>`}
+    ${opHistMaint(m)}
     <div class="o-sec"><h3>Checklists</h3></div>
     ${cs.length ? `<div class="o-group">${cs.map(actCell).join("")}</div>` : `<p class="muted">Nenhum checklist lançado ainda.</p>`}
   </div>`;
@@ -1182,6 +1233,7 @@ function opHist(){
 let lastOpKey = "";
 function renderOp(){
   const el = $("#op"), o = ui.op, key = o.scr + (o.mid || ""), same = key === lastOpKey, top = el.scrollTop, y = window.scrollY;
+  if (!opUser()) { el.innerHTML = loginHtml("op"); lastOpKey = "login"; return; }
   const screens = {home:opHome, acts:opActs, scan:opScan, machine:opMachine, check:opCheck, done:opDone, tips:opTips, hist:opHist};
   const nav = o.scr === "home" || o.scr === "acts" ? navHtml(o.scr) : "";
   el.innerHTML = `<div class="o-wrap"><div class="o-screen">${(screens[o.scr] || opHome)()}</div>${nav}</div>`;
@@ -1193,7 +1245,7 @@ function renderOp(){
 </script>
 <script>
 /* ================= PAINEL DO GERENTE ================= */
-const SECS = [["overview", "grid", "Visão geral"], ["machines", "truck", "Máquinas"], ["checks", "list", "Diários e checklists"], ["services", "wrench", "Revisões"]];
+const SECS = [["overview", "grid", "Visão geral"], ["machines", "truck", "Máquinas"], ["checks", "list", "Diários e checklists"], ["services", "wrench", "Revisões"], ["maint", "tire", "Manutenções"], ["agenda", "calendar", "Agenda"], ["team", "users", "Equipe"]];
 const longToday = () => new Date().toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long"});
 const addBtns = () => `<button class="pd-btn" data-act="qr-all">${ico("qr")}Etiquetas QR</button><button class="pd-btn primary" data-act="add-form">${ico("plus")}Adicionar veículo</button>`;
 const pdHead = (title, sub, acts) => `<div class="pd-head"><div><h2>${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ""}</div>${acts ? `<div class="pd-acts">${acts}</div>` : ""}</div>`;
@@ -1217,8 +1269,10 @@ function pdSide(st){
   const cur = ui.panel.mid ? (ui.panel.from || "machines") : ui.panel.sec, todo = st.pBad + st.pWarn;
   const n = {overview:"", machines:`<span class="n">${MACHINES.length}</span>`,
     checks: st.todays.length ? `<span class="n">${st.todays.length}</span>` : "",
-    services: todo ? `<span class="n ${st.pBad ? "bad" : "warn"}">${todo}</span>` : ""};
-  return `<aside class="pd-side"><nav class="pd-nav" aria-label="Seções do painel">${SECS.map(([k, ic, l]) => `<button data-act="p-nav" data-sec="${k}" aria-current="${cur === k}">${ico(ic)}<span>${l}</span>${n[k]}</button>`).join("")}</nav>
+    services: todo ? `<span class="n ${st.pBad ? "bad" : "warn"}">${todo}</span>` : "",
+    agenda: openSched().length ? `<span class="n warn">${openSched().length}</span>` : ""};
+  return `<aside class="pd-side"><nav class="pd-nav" aria-label="Seções do painel">${SECS.map(([k, ic, l]) => `<button data-act="p-nav" data-sec="${k}" aria-current="${cur === k}">${ico(ic)}<span>${l}</span>${n[k] || ""}</button>`).join("")}</nav>
+    <div class="pd-user"><span>${esc((gerUser() || {}).name || "")}</span><button data-act="logout" data-who="ger">Sair</button></div>
     <button class="pd-reset" data-act="reset">${ui.resetArm ? "Toque de novo para confirmar" : "Reiniciar demonstração"}</button></aside>`;
 }
 const kpi = (sec, ic, cls, label, val, sub) => `<button class="pd-card pd-kpi" data-act="p-nav" data-sec="${sec}"><span class="pd-kpi-ico ${cls}">${ico(ic)}</span><span><small>${label}</small><b>${val}</b><em>${sub}</em></span></button>`;
@@ -1252,7 +1306,7 @@ function pdOverview(st){
           : `<div class="pd-empty"><b>Tudo em dia</b><span>Nenhum problema ou revisão pendente.</span></div>`}</div>
       <div class="pd-card"><div class="pd-card-h"><h3>Últimos lançamentos</h3><button class="pd-link" data-act="p-nav" data-sec="checks">Ver todos</button></div>
         ${recent.length ? recent.map(ckRow).join("") : `<div class="pd-empty"><b>Nada recebido ainda</b><span>Diários e checklists dos operadores aparecem aqui.</span></div>`}</div>
-    </div>`;
+    </div>${ovAgenda()}`;
 }
 
 /* ---------- máquinas ---------- */
@@ -1332,10 +1386,11 @@ function pdDetail(){
   const from = SECS.find(s => s[0] === (ui.panel.from || "machines")) || SECS[1];
   return `<button class="pd-crumb" data-act="p-back">${ico("back")}${from[2]}</button>
     <div class="pd-head"><div class="pd-title">${oAv(m.type, "lg")}<div><h2>${esc(m.name)}</h2><p>${esc(m.model)} · ${esc(m.ident)}</p></div></div>
-      <div class="pd-acts"><button class="pd-btn" data-act="open-op" data-mid="${m.id}">${ico("phone")}Abrir no celular</button><button class="pd-btn primary" data-act="rev-form" data-mid="${m.id}" data-from="panel">${ico("wrench")}Registrar revisão</button></div></div>
+      <div class="pd-acts"><button class="pd-btn" data-act="sched-form" data-mid="${m.id}">${ico("calendar")}Agendar</button><button class="pd-btn" data-act="open-op" data-mid="${m.id}">${ico("phone")}Abrir no celular</button><button class="pd-btn primary" data-act="rev-form" data-mid="${m.id}" data-from="panel">${ico("wrench")}Registrar revisão</button></div></div>
     <div class="pd-card pd-stats"><div><small>${counterName(m)}</small><b>${fmt(current(m, "server"))} ${U(m)}</b></div><div><small>Último diário</small><b>${last ? whenLabel(last.at) : "—"}</b></div>
       ${TYPES[m.type].oper ? `<div><small>Checklist pré-safra</small><b>${operLast ? "Feito em " + ddmm(operLast.at) : "Não feito"}</b></div>` : `<div><small>Próxima revisão</small><b>${esc(ps[0].label.replace("Revisão de ", ""))} · ${leftShort(m, ps[0])}</b></div>`}<div><small>Revisões a fazer</small><b class="${todo ? (ps[0].st === "bad" ? "c-bad" : "c-warn") : "c-ok"}">${todo}</b></div></div>
     <div class="pd-detail"><div class="pd-col"><div class="pd-pair">${itemsCard(m, "diario")}${TYPES[m.type].oper ? itemsCard(m, "oper") : ""}</div>
+      ${detAgenda(m)}
       <div class="pd-card"><div class="pd-card-h"><h3>Plano de revisão</h3></div>
         <div class="pd-plan">${ps.map(p => `<div><div><b>${esc(p.label)}</b><br><small>a cada ${fmt(p.every)} ${U(m)}${p.months ? " ou " + prazo(p) : ""}${p.kind === "num" ? " · informar " + esc(p.unit || "número") : p.kind === "text" ? " · anotar texto" : ""} · última em ${fmt(p.lastAt)} ${U(m)}</small>${p.items ? `<details class="pd-sub"><summary>Ver os ${flatItems(p.items).length} itens</summary><ul>${p.items.map(t => Array.isArray(t) ? `<li>${esc(t[0])}<ul>${t[1].map(c => `<li>${esc(c)}</li>`).join("")}</ul></li>` : `<li>${esc(t)}</li>`).join("")}</ul></details>` : ""}</div>
           <span class="o-badge ${p.st === "ok" ? "" : p.st}">${p.left < 0 ? "Vencida" : "Faltam " + fmt(p.left) + " " + U(m)}</span><div class="bar ${p.st}"><i style="width:${Math.round(p.pct * 100)}%"></i></div></div>`).join("")}</div>
@@ -1344,6 +1399,7 @@ function pdDetail(){
         <div class="tbl"><table><thead><tr><th>Data</th><th class="r">${counterName(m)}</th><th>Serviço</th>${m.parts.map(p => `<th>${esc(p[1])}</th>`).join("")}</tr></thead><tbody>
         ${rs.length ? "" : `<tr><td colspan="${3 + m.parts.length}" class="muted">Nenhuma revisão registrada ainda.</td></tr>`}${rs.map(r => `<tr><td>${ddmmyy(r.at)}</td><td class="r mono">${fmt(r.counter)}</td><td>${esc(revText(m, r))}</td>${m.parts.map(p => `<td>${esc(r.parts[p[0]] || "—")}</td>`).join("")}</tr>`).join("")}
         </tbody></table></div></div>
+      ${detMaint(m)}
       <div class="pd-card"><div class="pd-card-h"><h3>Diários e checklists</h3><span class="muted">${cs.length}</span></div>
         ${cs.length ? cs.map(ckRow).join("") : `<div class="pd-empty"><span>Nada recebido desta máquina ainda.</span></div>`}</div>
     </div>
@@ -1353,12 +1409,430 @@ function pdDetail(){
 }
 
 function renderPanel(){
+  if (!gerUser()) { $("#panel").innerHTML = loginHtml("panel"); return; }
   ui.panel.sec = ui.panel.sec || "overview";
   const st = fleetStats();
-  const main = ui.panel.mid ? pdDetail() : ({overview:pdOverview, machines:pdMachines, checks:pdChecks, services:pdServices}[ui.panel.sec] || pdOverview)(st);
+  const main = ui.panel.mid ? pdDetail() : ({overview:pdOverview, machines:pdMachines, checks:pdChecks, services:pdServices, maint:pdMaint, agenda:pdAgenda, team:pdTeam}[ui.panel.sec] || pdOverview)(st);
   $("#panel").innerHTML = `<div class="pd">${pdSide(st)}<div class="pd-main">${main}<button class="pd-reset" data-act="reset">${ui.resetArm ? "Toque de novo para confirmar" : "Reiniciar demonstração"}</button></div></div>`;
   if (downloadsApi || !window.claude) document.querySelectorAll('#panel [data-act="dl-sticker"]').forEach(b => b.hidden = false);
 }
+</script>
+<script>
+/* ================= LOGIN (CPF), ASSINATURA, MANUTENÇÃO FORA DE HORA, AGENDA E EQUIPE ================= */
+const ROLES = {operador:"Operador", mecanico:"Mecânico", gerente:"Gerente"};
+const seedUsers = () => [
+  {id:"u1", name:"João Silva", cpf:"52998224725", role:"operador", pass:null, termsAt:null},
+  {id:"u2", name:"Ana Souza", cpf:"11144477735", role:"gerente", pass:null, termsAt:null}];
+const TERMS = [
+  "O Diário de Bordo registra os diários, checklists, revisões e manutenções das máquinas da empresa.",
+  "O seu acesso é pessoal: CPF e senha. Não empreste a sua senha e não use a de outra pessoa.",
+  "Ao assinar um diário ou checklist com a sua senha, você confirma que conferiu a máquina pessoalmente e que as informações são verdadeiras.",
+  "Cada assinatura fica registrada com nome, CPF, data, hora, aparelho e um código de verificação, e vale como a sua confirmação daquelas informações.",
+  "Problemas que você apontar vão para o gerente, que agenda o conserto. Não opere uma máquina com problema de segurança nem marcada como parada.",
+  "Nome, CPF e fotos são usados só para esses registros, conforme a LGPD (Lei 13.709/2018)."];
+const onlyDigits = v => String(v || "").replace(/\D/g, "");
+const fmtCpf = v => onlyDigits(v).slice(0, 11).replace(/^(\d{3})(\d)/, "$1.$2").replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3").replace(/\.(\d{3})(\d{1,2})$/, ".$1-$2");
+const maskCpf = d => `***.${d.slice(3, 6)}.${d.slice(6, 9)}-**`;
+function cpfValid(v){
+  const c = onlyDigits(v);
+  if (c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false;
+  const dv = n => { let s = 0; for (let i = 0; i < n; i++) s += +c[i] * (n + 1 - i); const r = s * 10 % 11; return r === 10 ? 0 : r; };
+  return dv(9) === +c[9] && dv(10) === +c[10];
+}
+async function sha(t){
+  try { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+  catch(e){ let h = 0; for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) | 0; return "x" + (h >>> 0).toString(16); }
+}
+const firstName = n => String(n || "").split(" ")[0];
+const userById = id => (S.users || []).find(u => u.id === id);
+const opUser = () => userById((S.session || {}).op);
+const gerUser = () => { const u = userById((S.session || {}).ger); return u && u.role === "gerente" ? u : null; };
+const isoDate = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const money = v => { let t = String(v || "").trim().replace(/[^\d,.-]/g, ""); if (t.includes(",")) t = t.replace(/\./g, "").replace(",", "."); const n = parseFloat(t); return isNaN(n) ? 0 : n; };
+const brl = n => (n || 0).toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+const deviceName = () => { const a = navigator.userAgent;
+  const os = /Android/.test(a) ? "Android" : /iPhone|iPad/.test(a) ? "iPhone" : /Windows/.test(a) ? "Windows" : /Mac/.test(a) ? "Mac" : "navegador";
+  const br = /Edg\//.test(a) ? "Edge" : /Chrome\//.test(a) ? "Chrome" : /Safari\//.test(a) ? "Safari" : /Firefox\//.test(a) ? "Firefox" : "";
+  return [br, os].filter(Boolean).join(" · "); };
+ui.login = {op:{step:"cpf", cpf:"", err:"", uid:null}, panel:{step:"cpf", cpf:"", err:"", uid:null}};
+const rerender = who => who === "op" ? renderOp() : renderPanel();
+
+/* ---------- exemplos: manutenções e agenda ---------- */
+function seedExtras(S){
+  const mt = (mid, days, counter, service, part, code, qty, supplier, value) => ({id:uid("m"), mid, at:dayAt(-days, 10, 30).toISOString(), counter, service, part, code, qty, supplier, value, notes:"", by:"Oficina da fazenda", user:false, synced:true, sched:[]});
+  S.maint = [
+    mt("cam-01", 12, 182800, "Troca de pneu", "Pneu 275/80 R22.5", "PN-27580", 2, "Pneus do Vale (exemplo)", 4200),
+    mt("tra-01", 5, 3860, "Mangueira hidráulica", "Mangueira 3/8\" R2 do levante", "MH-38R2", 1, "Hidráulica Central (exemplo)", 380),
+    mt("emp-01", 20, 7080, "Bateria", "Bateria 150 Ah", "BT-150", 1, "Auto Elétrica Silva (exemplo)", 1250)];
+  const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return isoDate(d); };
+  S.sched = [
+    {id:uid("s"), mid:"emp-01", date:day(1), time:"07:00", tasks:["Revisão programada"], detail:"Revisão de 250 h vencida", msg:"Deixe a empilhadeira na oficina amanhã às 7h.",
+     stop:false, by:"Ana Souza", createdAt:new Date(Date.now() - 36e5).toISOString(), status:"agendado", seen:false, fromIssue:null},
+    {id:uid("s"), mid:"tra-01", date:day(3), time:"", tasks:["Lavar", "Engraxar"], detail:"", msg:"Lavar e engraxar antes de ir para a lavoura.",
+     stop:false, by:"Ana Souza", createdAt:new Date(Date.now() - 864e5).toISOString(), status:"agendado", seen:true, seenAt:new Date(Date.now() - 80e6).toISOString(), fromIssue:null}];
+}
+
+/* ---------- login ---------- */
+function loginHtml(who){
+  const L = ui.login[who], u = L.uid ? userById(L.uid) : null, k = who;
+  const brand = `<div class="lg-brand"><span>${ico("check")}</span>Diário de Bordo</div>`;
+  const err = L.err ? `<div class="err">${esc(L.err)}</div>` : "";
+  let body;
+  if (L.step === "first" && u) body = `${brand}<h2>Primeiro acesso</h2>
+    <p>Olá, ${esc(firstName(u.name))}. Crie a sua senha. Ela também é a sua assinatura nos diários e checklists.</p>
+    <div class="field"><label for="lg-p1-${k}">Nova senha</label><input id="lg-p1-${k}" type="password" autocomplete="new-password"></div>
+    <div class="field"><label for="lg-p2-${k}">Repita a senha</label><input id="lg-p2-${k}" type="password" autocomplete="new-password"></div>
+    <small class="muted">Mínimo de 4 caracteres.</small>${err}
+    <button class="btn primary big" data-act="lg-create" data-who="${k}">Criar senha</button>
+    <button class="btn ghost" data-act="lg-back" data-who="${k}">Voltar</button>`;
+  else if (L.step === "terms" && u) body = `${brand}<h2>Termos de uso</h2>
+    <div class="lg-terms"><ol>${TERMS.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
+      <p class="muted" style="margin:10px 0 0">Texto de exemplo para o protótipo. A versão final deve ser revisada por um advogado.</p></div>
+    <label class="sig-decl"><input type="checkbox" id="lg-ok-${k}"><span>Li e aceito os termos. Entendo que a minha senha vale como a minha assinatura.</span></label>${err}
+    <button class="btn primary big" data-act="lg-terms" data-who="${k}">Aceitar e entrar</button>`;
+  else body = `${brand}<h2>Entrar</h2><p>${who === "panel" ? "Painel do gerente." : "Use o seu CPF e a sua senha."}</p>
+    <div class="field"><label for="lg-cpf-${k}">CPF</label><input id="lg-cpf-${k}" data-cpf="${k}" inputmode="numeric" autocomplete="username" placeholder="000.000.000-00" value="${esc(fmtCpf(L.cpf))}"></div>
+    <div class="field"><label for="lg-pass-${k}">Senha</label><input id="lg-pass-${k}" type="password" autocomplete="current-password"></div>
+    <small class="muted">Primeiro acesso? Digite só o CPF e toque em Entrar.</small>${err}
+    <button class="btn primary big" data-act="lg-enter" data-who="${k}">Entrar</button>
+    <div class="lg-demo"><b>Para testar</b>${(S.users || []).filter(x => who === "op" || x.role === "gerente").slice(0, 4).map(x =>
+      `<button type="button" class="chip-btn" data-act="lg-fill" data-who="${k}" data-cpf="${x.cpf}">${esc(ROLES[x.role])} · ${fmtCpf(x.cpf)}</button>`).join("")}</div>`;
+  return `<div class="${who === "op" ? "o-login" : "pd-login"}"><div class="lg-card">${body}</div></div>`;
+}
+async function loginEnter(who){
+  const L = ui.login[who], cpf = onlyDigits($("#lg-cpf-" + who).value), pass = $("#lg-pass-" + who).value;
+  const u = (S.users || []).find(x => x.cpf === cpf);
+  L.cpf = cpf; L.err = "";
+  if (!cpfValid(cpf)) L.err = "CPF inválido. Confira os números.";
+  else if (!u) L.err = "CPF não cadastrado. Peça ao gerente para cadastrar você em Equipe.";
+  else if (who === "panel" && u.role !== "gerente") L.err = "Este acesso é só para gerentes. Use o celular do operador.";
+  else if (!u.pass) Object.assign(L, {step:"first", uid:u.id});
+  else if (!pass) L.err = "Digite a sua senha.";
+  else if (await sha(pass + u.cpf) !== u.pass) L.err = "Senha incorreta.";
+  else if (!u.termsAt) Object.assign(L, {step:"terms", uid:u.id});
+  else return loginDone(who, u);
+  rerender(who);
+}
+async function loginCreate(who){
+  const L = ui.login[who], u = userById(L.uid), p1 = $("#lg-p1-" + who).value, p2 = $("#lg-p2-" + who).value;
+  if (p1.length < 4) L.err = "A senha precisa ter pelo menos 4 caracteres.";
+  else if (p1 !== p2) L.err = "As duas senhas não são iguais.";
+  else { u.pass = await sha(p1 + u.cpf); save(); L.err = ""; if (u.termsAt) return loginDone(who, u); L.step = "terms"; }
+  rerender(who);
+}
+function loginTerms(who){
+  const L = ui.login[who], u = userById(L.uid);
+  if (!$("#lg-ok-" + who).checked) { L.err = "Marque que você leu e aceita os termos."; return rerender(who); }
+  u.termsAt = new Date().toISOString(); save(); loginDone(who, u);
+}
+function loginDone(who, u){
+  S.session = S.session || {};
+  S.session[who === "op" ? "op" : "ger"] = u.id;
+  if (who === "op") S.operator = firstName(u.name);
+  ui.login[who] = {step:"cpf", cpf:"", err:"", uid:null};
+  save(); renderAll(); toast(`Olá, ${firstName(u.name)}`);
+}
+function logout(who){ S.session = S.session || {}; S.session[who === "op" ? "op" : "ger"] = null; save(); closeSheet(); renderAll(); }
+function accountSheet(){
+  const u = opUser(); if (!u) return;
+  openSheet("Minha conta", `<div class="list">
+      <div class="row"><span class="t"><b>${esc(u.name)}</b><small>${ROLES[u.role]} · CPF ${maskCpf(u.cpf)}</small></span></div>
+      <div class="row"><span class="t"><b>Termos de uso</b><small>Aceitos em ${u.termsAt ? ddmmyy(u.termsAt) + " às " + hhmm(u.termsAt) : "—"}</small></span></div></div>
+    <button class="btn big" data-act="logout" data-who="op">${ico("logout")}Sair</button>`);
+}
+
+/* ---------- assinatura do diário/checklist ---------- */
+function signSheet(v){
+  const ck = ui.op.ck, m = mach(ck.mid), u = opUser(), n = {ok:0, warn:0, bad:0, na:0};
+  Object.values(ck.answers).forEach(a => n[a.s] = (n[a.s] || 0) + 1);
+  const ok = !n.bad && !n.warn;
+  ui.sign = {v};
+  openSheet("Assinar e enviar", `
+    <div class="list"><div class="row"><span class="t"><b>${esc(TEMPLATES[ck.tpl].title)} · ${esc(m.name)}</b>
+      <small>${counterName(m)} ${fmt(v)} ${U(m)} · ${n.ok} OK${n.warn ? " · " + n.warn + " atenção" : ""}${n.bad ? " · " + n.bad + " problema" + (n.bad > 1 ? "s" : "") : ""}</small></span></div></div>
+    <label class="sig-decl"><input type="checkbox" id="sg-ok"><span id="sg-txt">${ok
+      ? `Declaro que conferi pessoalmente a ${esc(m.name)} e que ela está 100% para operar.`
+      : `Declaro que conferi pessoalmente a ${esc(m.name)} e que os problemas apontados são verdadeiros.`}</span></label>
+    <div class="field"><label for="sg-pass">Sua senha (assinatura)</label><input type="password" id="sg-pass" autocomplete="current-password"></div>
+    <div class="err" id="sg-err"></div>
+    <button class="btn primary big" data-act="sign-ck">${ico("sign")}Assinar e enviar</button>
+    <small class="muted">Assinando como ${esc(u.name)} · CPF ${maskCpf(u.cpf)}. Ficam registrados data, hora e aparelho.</small>`);
+}
+async function signCk(){
+  const u = opUser(), err = $("#sg-err"), ck = ui.op.ck;
+  if (!u || !ck) return;
+  if (!$("#sg-ok").checked) { err.textContent = "Marque a declaração para assinar."; return; }
+  const p = $("#sg-pass").value;
+  if (!p) { err.textContent = "Digite a sua senha."; return; }
+  if (await sha(p + u.cpf) !== u.pass) { err.textContent = "Senha incorreta."; return; }
+  const at = new Date().toISOString();
+  const code = (await sha(JSON.stringify({m:ck.mid, a:ck.answers, v:ui.sign.v, at, c:u.cpf}))).slice(0, 10).toUpperCase();
+  finalizeCk(ui.sign.v, {uid:u.id, name:u.name, cpf:u.cpf, at, code, device:deviceName(), decl:$("#sg-txt").textContent});
+}
+const sigHtml = c => c.sig ? `<div class="sig-box">${ico("sign")}<div><b>Assinado por ${esc(c.sig.name)}</b>
+  <small>CPF ${maskCpf(c.sig.cpf)} · ${ddmmyy(c.sig.at)} às ${hhmm(c.sig.at)} · ${esc(c.sig.device)}</small>
+  <small>“${esc(c.sig.decl)}”</small><small>Código de verificação <span class="mono">${c.sig.code}</span></small></div></div>` : "";
+function issueSchedHtml(c){
+  const is = issues(c); if (!is.length || ui.view !== "panel") return "";
+  return `<div class="label">Agendar conserto</div><div class="list">${is.map(i => `<button class="row" data-act="sched-issue" data-cid="${c.id}" data-iid="${i.id}">${ico("calendar")}
+    <span class="t"><b>${esc(i.label)}</b><small>Agendar o conserto e avisar o operador</small></span>${ico("chev")}</button>`).join("")}</div>`;
+}
+
+/* ---------- manutenção fora de hora ---------- */
+const MT_QUICK = ["Troca de pneu", "Mangueira hidráulica", "Bateria", "Correia", "Elétrica", "Solda", "Outro"];
+const suppliers = () => [...new Set((S.maint || []).map(x => x.supplier).filter(Boolean))];
+function maintForm(mid, from, preset){
+  const m = mid ? mach(mid) : MACHINES[0]; if (!m) return;
+  const scope = from === "op" ? "device" : "server", open = openSched(m.id);
+  ui.mt = {mid:m.id, from};
+  openSheet("Manutenção fora de hora", `
+    ${mid ? `<p class="muted" style="margin:0">${esc(m.name)}</p>` : `<div class="field"><label for="mt-m">Máquina</label><select id="mt-m">${MACHINES.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select></div>`}
+    <div class="label">O que foi feito</div>
+    <div class="chips">${MT_QUICK.map(q => `<button type="button" class="chip-btn" data-act="mt-quick" data-v="${q}">${q}</button>`).join("")}</div>
+    <div class="field"><label for="mt-svc">Serviço</label><input id="mt-svc" value="${esc(preset || "")}" placeholder="Ex.: Troca do pneu dianteiro esquerdo"></div>
+    <div class="form-grid">
+      <div class="field"><label for="mt-part">Peça ou produto (modelo)</label><input id="mt-part" placeholder="Ex.: Pneu 18.4-34"></div>
+      <div class="field"><label for="mt-code">Código da peça</label><input id="mt-code" placeholder="Código do fabricante"></div>
+      <div class="field"><label for="mt-qty">Quantidade</label><input id="mt-qty" inputmode="numeric" value="1"></div>
+      <div class="field"><label for="mt-sup">Fornecedor</label><input id="mt-sup" list="mt-sups" placeholder="Onde comprou"><datalist id="mt-sups">${suppliers().map(s => `<option value="${esc(s)}">`).join("")}</datalist></div>
+      <div class="field"><label for="mt-val">Valor total (R$)</label><input id="mt-val" inputmode="decimal" placeholder="0,00"></div>
+      <div class="field"><label for="mt-ctr" id="mt-ctr-l">${counterName(m)} (${U(m)})</label><input id="mt-ctr" inputmode="numeric" value="${current(m, scope)}"></div>
+      <div class="field"><label for="mt-date">Data</label><input id="mt-date" type="date" value="${isoDate(new Date())}"></div>
+    </div>
+    <div class="field"><label for="mt-note">Observação</label><textarea id="mt-note" rows="2" placeholder="Opcional"></textarea></div>
+    <div id="mt-open">${mtOpenHtml(open, preset)}</div>
+    <div class="err" id="mt-err"></div>
+    <button class="btn primary big" data-act="mt-save">Salvar manutenção</button>`);
+}
+const mtOpenHtml = (open, preset) => open.length ? `<div class="label">Isso conclui um agendamento?</div><div class="svc">${open.map(s =>
+  `<label><input type="checkbox" data-mt-sc="${s.id}" ${preset && s.id === ui.mtSched ? "checked" : ""}>${esc(schedTitle(s))}<small>${esc(whenDay(s.date))}</small></label>`).join("")}</div>` : "";
+function saveMaint(){
+  const {mid, from} = ui.mt, m = mach(mid), err = $("#mt-err"), svc = $("#mt-svc").value.trim(), ctr = digits($("#mt-ctr").value);
+  if (!svc) { err.textContent = "Diga o que foi feito."; return; }
+  if (isNaN(ctr)) { err.textContent = `Informe o ${counterName(m).toLowerCase()}.`; return; }
+  const dv = $("#mt-date").value, d = dv ? new Date(dv + "T12:00:00") : new Date(), at = sameDay(d, new Date()) ? new Date() : d;
+  const done = [...document.querySelectorAll("[data-mt-sc]:checked")].map(x => x.dataset.mtSc);
+  const by = from === "op" ? S.operator : (gerUser() || {}).name || "Gerente";
+  S.maint.push({id:uid("m"), mid, at:at.toISOString(), counter:ctr, service:svc, part:$("#mt-part").value.trim(), code:$("#mt-code").value.trim(),
+    qty:digits($("#mt-qty").value) || 1, supplier:$("#mt-sup").value.trim(), value:money($("#mt-val").value), notes:$("#mt-note").value.trim(),
+    by, user:true, synced: from === "panel", sched:done});
+  done.forEach(id => { const s = S.sched.find(x => x.id === id); if (s) Object.assign(s, {status:"feito", doneAt:new Date().toISOString(), doneBy:by}); });
+  ui.mtSched = null; closeSheet(); save(); renderAll(); toast("Manutenção salva");
+  if (from === "op" && ui.online) sync();
+}
+function maintDetail(id){
+  const x = (S.maint || []).find(y => y.id === id); if (!x) return; const m = mach(x.mid);
+  const row = (k, v) => v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : "";
+  openSheet("Manutenção · " + (m ? m.name : ""), `<div class="list"><div class="row"><span class="o-av sm">${ico("tire")}</span><span class="t"><b>${esc(x.service)}</b>
+      <small>${ddmmyy(x.at)} · ${fmt(x.counter)} ${m ? U(m) : ""} · por ${esc(x.by)}${x.synced ? "" : " · ainda no aparelho"}</small></span></div></div>
+    <dl class="kv" style="font-size:14px">${row("Peça", x.part)}${row("Código", x.code)}${row("Quantidade", x.qty > 1 ? String(x.qty) : "")}${row("Fornecedor", x.supplier)}${row("Valor", x.value ? brl(x.value) : "")}${row("Observação", x.notes)}</dl>`);
+}
+function opHistMaint(m){
+  const list = (S.maint || []).filter(x => x.mid === m.id).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 5);
+  return `<div class="o-sec"><h3>Manutenções fora de hora</h3></div>` + (list.length ? list.map(x => `<button class="o-card o-hist" data-act="mt-open" data-id="${x.id}">
+    <div class="o-hist-h"><b>${ddmmyy(x.at)}</b><span>${fmt(x.counter)} ${U(m)}</span></div><p>${esc(x.service)}${x.part ? " · " + esc(x.part) : ""}</p>
+    <dl class="kv">${x.code ? `<dt>Código</dt><dd>${esc(x.code)}</dd>` : ""}${x.supplier ? `<dt>Fornecedor</dt><dd>${esc(x.supplier)}</dd>` : ""}${x.value ? `<dt>Valor</dt><dd>${brl(x.value)}</dd>` : ""}</dl></button>`).join("")
+    : `<p class="muted">Nenhuma manutenção registrada.</p>`);
+}
+
+/* ---------- agenda do gerente ---------- */
+const SC_QUICK = ["Lavar", "Engraxar", "Revisar peça", "Trocar peça", "Consertar", "Revisão programada"];
+const openSched = mid => (S.sched || []).filter(s => s.status !== "feito" && mach(s.mid) && (!mid || s.mid === mid)).sort(byDate);
+const byDate = (a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || ""));
+const schedTitle = s => s.detail || s.tasks.join(", ");
+const daysTo = date => Math.round((new Date(date + "T12:00:00") - new Date(isoDate(new Date()) + "T12:00:00")) / 864e5);
+const whenDay = date => { const n = daysTo(date);
+  return n === 0 ? "hoje" : n === 1 ? "amanhã" : n === -1 ? "ontem (atrasado)" : n < 0 ? `atrasado ${-n} dias` : new Date(date + "T12:00").toLocaleDateString("pt-BR", {weekday:"short", day:"2-digit", month:"2-digit"}); };
+function schedForm(mid, preset){
+  const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+  ui.sc = {mid: mid || (MACHINES[0] || {}).id, tasks: preset ? ["Consertar"] : [], fromIssue: preset ? preset.from : null};
+  if (!ui.sc.mid) return;
+  openSheet("Agendar manutenção", `
+    ${mid ? `<p class="muted" style="margin:0">${esc(mach(mid).name)}</p>` : `<div class="field"><label for="sc-m">Máquina</label><select id="sc-m">${MACHINES.map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join("")}</select></div>`}
+    <div class="form-grid"><div class="field"><label for="sc-date">Dia</label><input id="sc-date" type="date" value="${isoDate(tomorrow)}"></div>
+      <div class="field"><label for="sc-time">Hora (opcional)</label><input id="sc-time" type="time"></div></div>
+    <div class="label">O que vai ser feito</div>
+    <div class="chips">${SC_QUICK.map(q => `<button type="button" class="chip-btn" data-act="sc-task" data-v="${q}" aria-pressed="${ui.sc.tasks.includes(q)}">${q}</button>`).join("")}</div>
+    <div class="field"><label for="sc-detail">Detalhe</label><input id="sc-detail" value="${esc(preset ? preset.detail : "")}" placeholder="Ex.: Trocar a mangueira hidráulica do levante"></div>
+    <div class="field"><label for="sc-msg">Recado para o operador</label><textarea id="sc-msg" rows="2" placeholder="Ex.: Deixe a máquina na oficina às 7h."></textarea></div>
+    <label class="sig-decl"><input type="checkbox" id="sc-stop" ${preset && preset.stop ? "checked" : ""}><span>Máquina parada até o conserto. O operador é avisado para não usar.</span></label>
+    <div class="err" id="sc-err"></div>
+    <button class="btn primary big" data-act="sc-save">${ico("calendar")}Agendar e avisar o operador</button>`);
+}
+function saveSched(){
+  const mid = $("#sc-m") ? $("#sc-m").value : ui.sc.mid, date = $("#sc-date").value, detail = $("#sc-detail").value.trim(), err = $("#sc-err");
+  if (!date) { err.textContent = "Escolha o dia."; return; }
+  if (!ui.sc.tasks.length && !detail) { err.textContent = "Diga o que vai ser feito."; return; }
+  S.sched.push({id:uid("s"), mid, date, time:$("#sc-time").value, tasks:[...ui.sc.tasks], detail, msg:$("#sc-msg").value.trim(), stop:$("#sc-stop").checked,
+    by:(gerUser() || {}).name || "Gerente", createdAt:new Date().toISOString(), status:"agendado", seen:false, fromIssue:ui.sc.fromIssue});
+  closeSheet(); save(); renderAll(); toast("Agendado. O operador já vê no celular.");
+}
+function schedRow(s){
+  const m = mach(s.mid); if (!m) return "";
+  const late = s.status !== "feito" && daysTo(s.date) < 0, st = s.status === "feito" ? "ok" : late || s.stop ? "bad" : "warn";
+  return `<button class="pd-r" data-act="sc-open" data-sid="${s.id}"><span class="sev ${st}">${ico("calendar")}</span>
+    <span class="o-txt"><b>${esc(schedTitle(s))}</b><small>${esc(m.name)} · ${esc(whenDay(s.date))}${s.time ? " às " + s.time : ""}${s.detail && s.tasks.length ? " · " + esc(s.tasks.join(", ")) : ""}${s.msg ? " · “" + esc(s.msg) + "”" : ""}</small></span>
+    ${s.status === "feito" ? `<span class="o-badge ok">Feito</span>` : s.stop ? `<span class="o-badge bad">Parada</span>` : s.seen ? `<span class="o-badge">Visto</span>` : `<span class="o-badge q">Não visto</span>`}</button>`;
+}
+function opSchedCell(s){
+  const m = mach(s.mid); if (!m) return "";
+  return `<button class="o-cell" data-act="sc-open" data-sid="${s.id}"><span class="o-av ${s.stop || daysTo(s.date) < 0 ? "bad" : "warn"}">${ico("calendar")}</span>
+    <span class="o-txt"><b>${esc(schedTitle(s))}</b><small>${esc(m.name)} · ${esc(whenDay(s.date))}${s.time ? " às " + s.time : ""}</small></span>
+    ${!s.seen ? `<span class="o-badge q">Novo</span>` : s.stop ? `<span class="o-badge bad">Parada</span>` : ""}</button>`;
+}
+function opAgendaHome(){
+  const list = openSched(); if (!list.length) return "";
+  return `<div class="o-sec"><h3>Agenda do gerente</h3><span>${list.length}</span></div><div class="o-group">${list.slice(0, 3).map(opSchedCell).join("")}</div>`;
+}
+function machAgenda(m){
+  const list = openSched(m.id); if (!list.length) return "";
+  const stop = list.find(s => s.stop);
+  return (stop ? `<div class="o-stop">${ico("warn")}<span><b>Máquina parada</b> · ${esc(schedTitle(stop))}. Não use até o conserto.</span></div>` : "") +
+    `<div class="o-group">${list.map(opSchedCell).join("")}</div>`;
+}
+function schedDetail(sid){
+  const s = (S.sched || []).find(x => x.id === sid); if (!s) return; const m = mach(s.mid);
+  if (ui.view === "op" && !s.seen) { s.seen = true; s.seenAt = new Date().toISOString(); save(); renderOp(); }
+  openSheet("Agendamento · " + m.name, `
+    ${s.stop && s.status !== "feito" ? `<div class="o-stop">${ico("warn")}<span><b>Máquina parada</b> até o conserto.</span></div>` : ""}
+    <div class="list">
+      <div class="row"><span class="o-av sm">${ico("calendar")}</span><span class="t"><b>${esc(schedTitle(s))}</b><small>${esc(s.tasks.join(", "))}</small></span></div>
+      <div class="row"><span class="t"><b>${esc(whenDay(s.date))}${s.time ? " às " + s.time : ""}</b><small>${new Date(s.date + "T12:00").toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long"})}</small></span></div>
+      ${s.msg ? `<div class="row"><span class="t"><b>Recado do gerente</b><small style="white-space:normal">“${esc(s.msg)}”</small></span></div>` : ""}
+      <div class="row"><span class="t"><b>Agendado por ${esc(s.by)}</b><small>${ddmmyy(s.createdAt)} às ${hhmm(s.createdAt)}${s.seenAt ? " · operador viu em " + ddmm(s.seenAt) + " às " + hhmm(s.seenAt) : " · operador ainda não viu"}</small></span></div>
+      ${s.status === "feito" ? `<div class="row"><span class="sev ok">${sevIco("ok")}</span><span class="t"><b>Feito</b><small>${esc(s.doneBy || "")}${s.doneAt ? " · " + ddmmyy(s.doneAt) + " às " + hhmm(s.doneAt) : ""}</small></span></div>` : ""}
+    </div>
+    ${s.status !== "feito" ? `<button class="btn primary big" data-act="sc-maint" data-sid="${s.id}">${ico("tire")}Registrar a manutenção feita</button>
+      <button class="btn big" data-act="sc-done" data-sid="${s.id}">${ico("check")}Marcar como feito</button>` : ""}
+    ${ui.view === "panel" ? `<button class="btn ghost danger-text" data-act="sc-del" data-sid="${s.id}">${ico("trash")}Excluir agendamento</button>` : ""}`);
+}
+function schedDone(sid){
+  const s = S.sched.find(x => x.id === sid); if (!s) return;
+  Object.assign(s, {status:"feito", doneAt:new Date().toISOString(), doneBy: ui.view === "op" ? S.operator : (gerUser() || {}).name || "Gerente"});
+  closeSheet(); save(); renderAll(); toast("Agendamento concluído");
+}
+function schedDel(sid){ S.sched = S.sched.filter(x => x.id !== sid); closeSheet(); save(); renderAll(); toast("Agendamento excluído"); }
+
+/* ---------- painel: agenda, manutenções e equipe ---------- */
+function ovAgenda(){
+  const list = openSched().slice(0, 5);
+  return `<div class="pd-card"><div class="pd-card-h"><h3>Agenda</h3><button class="pd-link" data-act="p-nav" data-sec="agenda">Ver tudo</button></div>
+    ${list.length ? list.map(schedRow).join("") : `<div class="pd-empty"><span>Nada agendado.</span></div>`}
+    <div class="pd-pad"><button class="add-row" data-act="sched-form">${ico("plus")}Agendar manutenção</button></div></div>`;
+}
+function pdAgenda(){
+  const all = (S.sched || []).filter(s => mach(s.mid));
+  const late = all.filter(s => s.status !== "feito" && daysTo(s.date) < 0).sort(byDate), next = all.filter(s => s.status !== "feito" && daysTo(s.date) >= 0).sort(byDate);
+  const done = all.filter(s => s.status === "feito").sort((a, b) => (b.doneAt || "").localeCompare(a.doneAt || "")).slice(0, 10);
+  const sec = (title, list) => list.length ? `<div class="pd-card"><div class="pd-card-h"><h3>${title}</h3><span class="muted">${list.length}</span></div>${list.map(schedRow).join("")}</div>` : "";
+  return pdHead("Agenda", "O que o gerente programou. O operador vê no celular.", `<button class="pd-btn primary" data-act="sched-form">${ico("calendar")}Agendar manutenção</button>`) +
+    ((sec("Atrasados", late) + sec("Próximos", next) + sec("Feitos", done)) || `<div class="pd-card"><div class="pd-empty"><b>Nada agendado</b><span>Use “Agendar manutenção” para programar um serviço e avisar o operador.</span></div></div>`);
+}
+function detAgenda(m){
+  const list = (S.sched || []).filter(s => s.mid === m.id).sort((a, b) => (a.status === "feito") - (b.status === "feito") || byDate(a, b)).slice(0, 6);
+  return `<div class="pd-card"><div class="pd-card-h"><h3>Agenda</h3><span class="muted">${openSched(m.id).length} em aberto</span></div>
+    ${list.map(schedRow).join("") || `<div class="pd-empty"><span>Nada agendado para esta máquina.</span></div>`}
+    <div class="pd-pad"><button class="add-row" data-act="sched-form" data-mid="${m.id}">${ico("plus")}Agendar manutenção</button></div></div>`;
+}
+const maintRows = (list, withMachine) => list.map(x => `<tr class="click" data-act="mt-open" data-id="${x.id}"><td>${ddmmyy(x.at)}</td>${withMachine ? `<td>${esc(mach(x.mid).name)}</td>` : `<td class="r mono">${fmt(x.counter)}</td>`}
+  <td>${esc(x.service)}</td><td>${esc([x.part, x.code].filter(Boolean).join(" · ") || "—")}</td><td>${esc(x.supplier || "—")}</td><td class="r mono">${x.value ? brl(x.value) : "—"}</td></tr>`).join("");
+function detMaint(m){
+  const list = (S.maint || []).filter(x => x.mid === m.id && x.synced).sort((a, b) => b.at.localeCompare(a.at)), total = list.reduce((s, x) => s + (x.value || 0), 0);
+  return `<div class="pd-card"><div class="pd-card-h"><h3>Manutenções fora de hora</h3><span class="muted">${brl(total)}</span></div>
+    ${list.length ? `<div class="tbl"><table><thead><tr><th>Data</th><th class="r">${counterName(m)}</th><th>Serviço</th><th>Peça · código</th><th>Fornecedor</th><th class="r">Valor</th></tr></thead><tbody>${maintRows(list, false)}</tbody></table></div>`
+      : `<div class="pd-empty"><span>Nenhuma manutenção fora de hora.</span></div>`}
+    <div class="pd-pad"><button class="add-row" data-act="maint-form" data-mid="${m.id}" data-from="panel">${ico("plus")}Registrar manutenção fora de hora</button></div></div>`;
+}
+function pdMaint(){
+  const list = (S.maint || []).filter(x => x.synced && mach(x.mid)).sort((a, b) => b.at.localeCompare(a.at)), total = list.reduce((s, x) => s + (x.value || 0), 0);
+  const byM = {}, byS = {};
+  list.forEach(x => {
+    byM[x.mid] = (byM[x.mid] || 0) + (x.value || 0);
+    const o = byS[x.supplier || "Sem fornecedor"] = byS[x.supplier || "Sem fornecedor"] || {v:0, items:new Set(), ms:new Set()};
+    o.v += x.value || 0; if (x.part) o.items.add(x.part + (x.code ? " (" + x.code + ")" : "")); o.ms.add(mach(x.mid).name);
+  });
+  const empty = `<div class="pd-empty"><span>Nada ainda.</span></div>`;
+  return pdHead("Manutenções fora de hora", `${list.length} registro${list.length === 1 ? "" : "s"} · ${brl(total)} no total`, `<button class="pd-btn primary" data-act="maint-form" data-from="panel">${ico("plus")}Registrar manutenção</button>`) +
+    `<div class="pd-card">${list.length ? `<div class="tbl"><table><thead><tr><th>Data</th><th>Máquina</th><th>Serviço</th><th>Peça · código</th><th>Fornecedor</th><th class="r">Valor</th></tr></thead><tbody>${maintRows(list, true)}</tbody></table></div>`
+      : `<div class="pd-empty"><b>Nenhuma manutenção fora de hora</b><span>Troca de pneu, mangueira, bateria… tudo o que não é revisão programada.</span></div>`}</div>
+    <div class="pd-two">
+      <div class="pd-card"><div class="pd-card-h"><h3>Gasto por máquina</h3></div>${Object.entries(byM).sort((a, b) => b[1] - a[1]).map(([mid, v]) =>
+        `<button class="pd-r" data-act="p-open" data-mid="${mid}">${oAv(mach(mid).type, "sm")}<span class="o-txt"><b>${esc(mach(mid).name)}</b></span><b class="mono">${brl(v)}</b></button>`).join("") || empty}</div>
+      <div class="pd-card"><div class="pd-card-h"><h3>Fornecedores e peças</h3></div>${Object.entries(byS).sort((a, b) => b[1].v - a[1].v).map(([k, o]) =>
+        `<div class="pd-r"><span class="o-av sm">${ico("truck")}</span><span class="o-txt"><b>${esc(k)}</b><small style="white-space:normal">${esc([...o.items].join(", ") || "—")} · ${esc([...o.ms].join(", "))}</small></span><b class="mono">${brl(o.v)}</b></div>`).join("") || empty}</div>
+    </div>`;
+}
+function pdTeam(){
+  const me = gerUser();
+  return pdHead("Equipe", "Cada pessoa entra com o próprio CPF e cria a senha no primeiro acesso.", `<button class="pd-btn primary" data-act="team-add">${ico("plus")}Adicionar pessoa</button>`) +
+  `<div class="pd-card"><div class="tbl"><table><thead><tr><th>Nome</th><th>CPF</th><th>Função</th><th>Situação</th><th>Termos aceitos</th><th></th></tr></thead><tbody>
+  ${(S.users || []).map(u => `<tr><td><b>${esc(u.name)}</b>${me && u.id === me.id ? ' <span class="muted">(você)</span>' : ""}</td><td class="mono">${fmtCpf(u.cpf)}</td><td>${ROLES[u.role]}</td>
+    <td>${u.pass ? '<span class="o-badge ok">Ativo</span>' : '<span class="o-badge">Aguardando 1º acesso</span>'}</td><td>${u.termsAt ? ddmmyy(u.termsAt) : "—"}</td>
+    <td class="r" style="white-space:nowrap">${u.pass ? `<button class="pd-btn sm" data-act="team-reset" data-uid="${u.id}">Nova senha</button> ` : ""}${me && u.id !== me.id ? `<button class="pd-btn sm danger-ghost" data-act="team-rm" data-uid="${u.id}" aria-label="Remover ${esc(u.name)}">${ico("trash")}</button>` : ""}</td></tr>`).join("")}
+  </tbody></table></div></div>`;
+}
+function teamForm(){
+  openSheet("Adicionar pessoa", `
+    <div class="field"><label for="tm-name">Nome completo</label><input id="tm-name" autocomplete="off"></div>
+    <div class="form-grid"><div class="field"><label for="tm-cpf">CPF</label><input id="tm-cpf" data-cpf="team" inputmode="numeric" placeholder="000.000.000-00"></div>
+      <div class="field"><label for="tm-role">Função</label><select id="tm-role">${Object.entries(ROLES).map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select></div></div>
+    <small class="muted">No primeiro acesso a pessoa cria a senha e aceita os termos de uso.</small>
+    <div class="err" id="tm-err"></div>
+    <button class="btn primary big" data-act="team-save">${ico("plus")}Adicionar</button>`);
+}
+function saveTeam(){
+  const name = $("#tm-name").value.trim(), cpf = onlyDigits($("#tm-cpf").value), role = $("#tm-role").value, err = $("#tm-err");
+  if (name.split(" ").filter(Boolean).length < 2) { err.textContent = "Escreva nome e sobrenome."; return; }
+  if (!cpfValid(cpf)) { err.textContent = "CPF inválido. Confira os números."; return; }
+  if ((S.users || []).some(u => u.cpf === cpf)) { err.textContent = "Já existe uma pessoa com esse CPF."; return; }
+  S.users.push({id:uid("u"), name, cpf, role, pass:null, termsAt:null});
+  closeSheet(); save(); renderAll(); toast(`${firstName(name)} adicionado. No primeiro acesso, cria a senha.`);
+}
+function teamReset(id){ const u = userById(id); if (!u) return; u.pass = null; save(); renderPanel(); toast(`Senha de ${firstName(u.name)} apagada. No próximo acesso, cria uma nova.`); }
+function teamRm(id){ const u = userById(id); if (!u) return; S.users = S.users.filter(x => x.id !== id); if ((S.session || {}).op === id) S.session.op = null; save(); renderAll(); toast(`${firstName(u.name)} removido da equipe`); }
+
+/* ---------- eventos ---------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-act]"); if (!t) return;
+  const d = t.dataset;
+  const H = {
+    "lg-fill": () => { Object.assign(ui.login[d.who], {cpf:d.cpf, err:""}); rerender(d.who); setTimeout(() => { const p = $("#lg-pass-" + d.who); if (p) p.focus(); }, 30); },
+    "lg-enter": () => loginEnter(d.who),
+    "lg-create": () => loginCreate(d.who),
+    "lg-terms": () => loginTerms(d.who),
+    "lg-back": () => { Object.assign(ui.login[d.who], {step:"cpf", uid:null, err:""}); rerender(d.who); },
+    "account": accountSheet,
+    "logout": () => logout(d.who),
+    "sign-ck": signCk,
+    "maint-form": () => maintForm(d.mid || null, d.from || (ui.view === "panel" ? "panel" : "op")),
+    "mt-quick": () => { const i = $("#mt-svc"); i.value = d.v === "Outro" ? "" : d.v; i.focus();
+      document.querySelectorAll('[data-act="mt-quick"]').forEach(b => b.setAttribute("aria-pressed", b === t)); },
+    "mt-save": saveMaint,
+    "mt-open": () => maintDetail(d.id),
+    "sched-form": () => schedForm(d.mid || null),
+    "sc-task": () => { const i = ui.sc.tasks.indexOf(d.v); if (i < 0) ui.sc.tasks.push(d.v); else ui.sc.tasks.splice(i, 1); t.setAttribute("aria-pressed", i < 0); },
+    "sc-save": saveSched,
+    "sc-open": () => schedDetail(d.sid),
+    "sc-done": () => schedDone(d.sid),
+    "sc-del": () => schedDel(d.sid),
+    "sc-maint": () => { const s = S.sched.find(x => x.id === d.sid); if (!s) return; ui.mtSched = s.id; maintForm(s.mid, ui.view === "panel" ? "panel" : "op", schedTitle(s)); },
+    "sched-issue": () => { const c = S.checklists.find(x => x.id === d.cid), i = c && issues(c).find(x => x.id === d.iid); if (!i) return;
+      schedForm(c.mid, {detail:`Consertar: ${i.label}${i.note ? " (" + i.note + ")" : ""}`, stop: i.s === "bad", from:{cid:c.id, iid:i.id}}); },
+    "team-add": teamForm, "team-save": saveTeam, "team-reset": () => teamReset(d.uid), "team-rm": () => teamRm(d.uid)
+  };
+  if (H[d.act]) H[d.act]();
+});
+document.addEventListener("input", e => { const t = e.target; if (t.dataset && t.dataset.cpf !== undefined) t.value = fmtCpf(t.value); });
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.id === "mt-m" && ui.mt) { const m = mach(t.value); ui.mt.mid = m.id; $("#mt-ctr").value = current(m, ui.mt.from === "op" ? "device" : "server");
+    $("#mt-ctr-l").textContent = `${counterName(m)} (${U(m)})`; $("#mt-open").innerHTML = mtOpenHtml(openSched(m.id)); }
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter" || !e.target.closest) return;
+  const card = e.target.closest(".lg-card"); if (!card) return;
+  const b = card.querySelector(".btn.primary"); if (b) { e.preventDefault(); b.click(); }
+});
 </script>
 <script>
 /* ================= FOLHAS, ENVIO, EVENTOS ================= */
@@ -1426,7 +1900,8 @@ function ckDetail(cid){
     <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">${whenLabel(c.at)}</span><span class="chip">${esc(c.op)}</span><span class="chip mono">${fmt(c.counter)} ${U(m)}</span></div>
     <div class="list">${is.map(i => `<div class="row"><span class="sev ${i.s}">${sevIco(i.s)}</span><span class="t"><b>${esc(i.label)}</b>${i.note ? `<small style="white-space:normal">${esc(i.note)}</small>` : ""}</span>${i.photo ? `<img src="${i.photo}" alt="Foto" style="width:64px;height:64px;object-fit:cover;border-radius:8px">` : ""}</div>`).join("")}
       ${Object.entries(c.answers).filter(([, a]) => a.val).map(([id, a]) => `<div class="row"><span class="sev ok">${sevIco("ok")}</span><span class="t"><b>${esc(labelOf(c, id))}</b><small>${esc(a.val)}${a.unit ? " " + esc(a.unit) : ""}</small></span></div>`).join("")}
-      <div class="row"><span class="sev ok">${sevIco("ok")}</span><span class="t"><b>${n.ok} itens OK</b></span></div></div>`);
+      <div class="row"><span class="sev ok">${sevIco("ok")}</span><span class="t"><b>${n.ok} itens OK</b></span></div></div>
+    ${sigHtml(c)}${issueSchedHtml(c)}`);
 }
 function qrAll(){
   openSheet("Etiquetas QR", `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px">${MACHINES.map(m => `<div style="display:flex;flex-direction:column;gap:8px">${stickerHtml(m)}<button class="btn" data-act="dl-sticker" data-mid="${m.id}" hidden>${ico("download")}Baixar</button></div>`).join("")}</div>`);
@@ -1575,6 +2050,8 @@ function deleteVehicle(mid){
   else S.removed = [...new Set([...(S.removed || []), mid])];
   S.checklists = S.checklists.filter(c => c.mid !== mid);
   S.revisions = S.revisions.filter(r => r.mid !== mid);
+  S.maint = (S.maint || []).filter(x => x.mid !== mid);
+  S.sched = (S.sched || []).filter(x => x.mid !== mid);
   if (S.extraPlan) delete S.extraPlan[mid];
   if (S.extraItems) delete S.extraItems[mid];
   applyCustom(); closeSheet();
@@ -1591,13 +2068,14 @@ function copyLink(btn, mid){
 /* ---------- sinal e envio ---------- */
 function sync(){
   if (!ui.online || ui.syncing) return;
-  const pend = [...S.checklists, ...S.revisions].filter(r => !r.synced);
+  const pend = [...S.checklists, ...S.revisions, ...(S.maint || [])].filter(r => !r.synced);
   if (!pend.length) return;
   ui.syncing = true; renderAll();
   setTimeout(() => {
     ui.syncing = false;
     if (ui.online) { pend.forEach(r => r.synced = true); save(); toast(pend.length > 1 ? `${pend.length} registros enviados` : "Enviado"); }
     renderAll();
+    if (ui.online && pending()) setTimeout(sync, 200);
   }, 1200);
 }
 function setOnline(on, quiet){
@@ -1628,9 +2106,14 @@ function submitCk(){
   else if (v < cur) err = `Menor que a última leitura (${fmt(cur)} ${U(m)}).`;
   else if (v > cur + m.perDay * 30) err = `Muito acima da última leitura (${fmt(cur)} ${U(m)}).`;
   if (err) { ui.op.err = err; renderOp(); $("#op").scrollTop = 0; window.scrollTo(0, 0); setTimeout(() => $("#ck-counter") && $("#ck-counter").focus(), 50); return; }
-  const rec = {id:uid("c"), mid:m.id, kind:ck.kind, tpl:ck.tpl, at:new Date().toISOString(), op:S.operator, counter:v, answers:JSON.parse(JSON.stringify(ck.answers)), synced:false};
+  signSheet(v);
+}
+function finalizeCk(v, sig){
+  const ck = ui.op.ck, m = mach(ck.mid);
+  const rec = {id:uid("c"), mid:m.id, kind:ck.kind, tpl:ck.tpl, at:sig.at, op:S.operator, uid:sig.uid, counter:v, answers:JSON.parse(JSON.stringify(ck.answers)), sig, synced:false};
   extraOf(m.id, ck.kind).forEach(it => { const a = rec.answers[it[0]]; if (a) { a.label = it[1]; if (it[4]) a.unit = it[4]; } });
   S.checklists.push(rec);
+  closeSheet();
   Object.assign(ui.op, {done:rec.id, ck:null, scr:"done", err:""});
   save(); renderAll();
   if (ui.online) sync();
@@ -1717,12 +2200,13 @@ window.addEventListener("hashchange", () => { route(); renderAll(); });
 
 /* ---------- início ---------- */
 S = load();
-if (!S || S.seededOn !== new Date().toDateString() || S.sv !== SEED_V) {
+if (!S || S.sv !== SEED_V) {
   const old = S && S.sv === SEED_V ? S : null, keep = ((old && old.custom) || []).filter(m => TYPES[m.type]), ids = keep.map(m => m.id);
   S = seed(); S.seededOn = new Date().toDateString(); S.removed = (old && old.removed) || []; S.revisions = S.revisions.filter(r => !S.removed.includes(r.mid)); S.custom = keep; S.extraPlan = (old && old.extraPlan) || {}; S.extraItems = (old && old.extraItems) || {};
   if (old) S.revisions.push(...old.revisions.filter(r => ids.includes(r.mid)));
 }
 S.custom = S.custom || [];
+S.users = S.users || seedUsers(); S.maint = S.maint || []; S.sched = S.sched || []; S.session = S.session || {};
 applyCustom();
 ui.online = navigator.onLine !== false;
 route(); renderAll(); save();
