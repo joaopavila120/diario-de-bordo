@@ -8,7 +8,7 @@ Protótipo de aplicativo para o diário e o checklist das máquinas da fazenda. 
 
 **Login**
 - Cada pessoa entra com o próprio CPF. No primeiro acesso cria a senha e aceita os termos de uso.
-- Para testar: operador 529.982.247-25 e gerente 111.444.777-35 (dados de exemplo).
+- Para testar: operador 529.982.247-25 e gerente 111.444.777-35 (dados de exemplo). A senha é de 4 números.
 
 **Operador (celular)**
 - Início com "Olá", leitura de QR code e lista de máquinas.
@@ -31,6 +31,16 @@ Protótipo de aplicativo para o diário e o checklist das máquinas da fazenda. 
 **Sem internet**
 - Depois do primeiro acesso, o app abre e salva sem sinal. O que for lançado offline fica na fila e é enviado quando o sinal volta.
 - No celular, dá para instalar na tela inicial: no Chrome, menu ⋮ → "Instalar app"; no iPhone, Compartilhar → "Adicionar à Tela de Início".
+
+## Design acessível (celular do operador)
+
+Feito para quem lê pouco, usa luva e trabalha no sol:
+- **Uma pergunta por tela**, com três botões grandes: ✓ Está bom, ! Precisa olhar, ✕ Com problema.
+- **Ícone + palavra em todo botão**; a cor nunca aparece sozinha. Cada pergunta tem um desenho do que conferir.
+- **Botão "Ouvir"** lê a pergunta em voz alta e **"Falar"** escreve o problema pelo microfone.
+- **Teclado de números grande** para CPF, horímetro e senha. Senha de 4 números, como a do cartão do banco.
+- **Botões com 64 a 96 px** (a regra WCAG 2.2 pede no mínimo 24 px), fonte Atkinson Hyperlegible e tema claro de alto contraste.
+- Frases curtas do dia a dia ("sinal", "relógio de horas") e sempre um botão **Voltar**.
 
 ## Como publicar no GitHub Pages
 

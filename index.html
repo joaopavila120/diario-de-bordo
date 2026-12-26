@@ -13,43 +13,28 @@
 <meta name="apple-mobile-web-app-title" content="Diário de Bordo">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Diário de Bordo das Máquinas</title>
+<meta name="claude:search" content="Protótipo de aplicativo de checklist de máquinas agrícolas. O operador entra com CPF, faz o diário da máquina uma pergunta por vez, com botões grandes, desenhos e leitura em voz alta, e assina com uma senha de 4 números. O gerente vê um painel com revisões, agenda e manutenções. Parecido com apps de inspeção de frota.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@500;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 /* Layout: uma tela por vez. Operador = celular centralizado; Gerente = painel */
 :root{
-  --paper:#EEF2EC; --surface:#FFFFFF; --sunk:#E3E9E0; --ink:#152016; --ink-2:#56625A; --line:#D3DBCF;
-  --brand:#1F5F2A; --brand-ink:#FFFFFF;
-  --accent:#2E7D32; --accent-ink:#FFFFFF; --accent-soft:#E2EFE3; --accent-text:#256B2A;
+  --paper:#F1F4EF; --surface:#FFFFFF; --sunk:#E6EBE3; --ink:#0F1A11; --ink-2:#3E4B40; --line:#C9D3C6;
+  --brand:#1B5E2A; --brand-ink:#FFFFFF;
+  --accent:#1F6F31; --accent-ink:#FFFFFF; --accent-soft:#E2F0E4; --accent-text:#185C28;
   --gold:#FFC20E; --gold-ink:#1E1600; --on-warn:#1E1600;
-  --ok:#2E8B3E; --ok-soft:#DDF0E0; --warn:#8A5A00; --warn-fill:#F5B400; --warn-soft:#FFF1C9;
-  --bad:#D32F2F; --bad-soft:#FBE2E0; --na:#6B7568; --na-soft:#E3E8E1;
-  --gauge:#152016; --gauge-ink:#EEF2EC; --bezel:#152016;
-  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
-  --f-body:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ok:#1B7A33; --ok-soft:#DFF1E3; --warn:#7A4F00; --warn-fill:#F5B400; --warn-soft:#FFF2CC;
+  --bad:#C62828; --bad-soft:#FDE4E2; --na:#5B665D; --na-soft:#E3E8E1;
+  --gauge:#0F1A11; --gauge-ink:#F1F4EF; --bezel:#0F1A11;
+  --f-display:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
-  --f-app:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --r:12px; --shadow:0 1px 2px rgba(21,32,22,.07),0 4px 14px rgba(21,32,22,.08);
+  --f-app:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:12px; --shadow:0 1px 2px rgba(15,26,17,.08),0 4px 14px rgba(15,26,17,.08);
+  color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#0E1310; --surface:#18201A; --sunk:#222C24; --ink:#E8EFE6; --ink-2:#9CA99B; --line:#2C392E;
-  --brand:#1B4D24; --brand-ink:#FFFFFF;
-  --accent:#2E7D32; --accent-ink:#FFFFFF; --accent-soft:#1A3A20; --accent-text:#7CC47F;
-  --gold:#FFC20E; --gold-ink:#1E1600; --on-warn:#1E1600;
-  --ok:#3E9B4F; --ok-soft:#14321C; --warn:#F5B400; --warn-fill:#F5B400; --warn-soft:#332709;
-  --bad:#E5483B; --bad-soft:#3B1613; --na:#6F7B70; --na-soft:#253027;
-  --gauge:#050805; --gauge-ink:#EEF2EC; --bezel:#050805;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25); color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#0E1310; --surface:#18201A; --sunk:#222C24; --ink:#E8EFE6; --ink-2:#9CA99B; --line:#2C392E;
-  --brand:#1B4D24; --brand-ink:#FFFFFF;
-  --accent:#2E7D32; --accent-ink:#FFFFFF; --accent-soft:#1A3A20; --accent-text:#7CC47F;
-  --gold:#FFC20E; --gold-ink:#1E1600; --on-warn:#1E1600;
-  --ok:#3E9B4F; --ok-soft:#14321C; --warn:#F5B400; --warn-fill:#F5B400; --warn-soft:#332709;
-  --bad:#E5483B; --bad-soft:#3B1613; --na:#6F7B70; --na-soft:#253027;
-  --gauge:#050805; --gauge-ink:#EEF2EC; --bezel:#050805;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25); color-scheme:dark}
+/* Tema único, claro: no sol o tema escuro fica difícil de ler. */
 
 *{box-sizing:border-box}
 html,body{background:var(--paper)}
@@ -508,6 +493,210 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
 .pd-user button{border:1px solid currentColor;background:none;border-radius:8px;padding:3px 10px;color:inherit;font-size:12.5px;font-weight:650}
 @media (min-width:900px){.pd-user{color:rgba(255,255,255,.88)}}
 
+/* ===== celular do operador: design acessível (uma pergunta por tela, botões grandes, ícone + palavra) ===== */
+.a-app{min-height:100%;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:var(--f-app);font-size:18px;line-height:1.4}
+@media (max-width:699px){.a-app{min-height:calc(100vh - 100px)}}
+.a-app h1,.a-app h2,.a-app h3{font-family:var(--f-app);font-stretch:100%;letter-spacing:0}
+.a-app .ico{width:24px;height:24px;stroke-width:2.2}
+.a-ic{display:grid;place-items:center;flex:none}
+.a-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.a-txt b{font-size:19px;line-height:1.25}
+.a-txt > span{font-size:16px;color:var(--ink-2)}
+.a-main{flex:1;padding:16px;display:flex;flex-direction:column;gap:14px}
+.a-stack{display:flex;flex-direction:column;gap:10px}
+.a-h3{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);margin:8px 4px -4px}
+
+/* topo */
+.a-top{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:8px;min-height:68px;padding:8px 12px;background:var(--brand);color:#FFFFFF}
+.a-top h2{flex:1;min-width:0;font-size:20px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a-back{display:inline-flex;align-items:center;gap:4px;min-height:52px;padding:0 14px 0 8px;border:2px solid rgba(255,255,255,.75);border-radius:14px;background:transparent;color:#FFFFFF;font-weight:700;font-size:17px;flex:none}
+.a-back.light{padding:0 12px;border-color:rgba(255,255,255,.45)}
+.a-net{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;border-radius:99px;background:rgba(255,255,255,.18);color:#FFFFFF;font-size:15px;font-weight:700;flex:none}
+.a-net .ico{width:20px;height:20px}
+.a-net.off{background:var(--bad);color:#FFFFFF}
+
+/* início */
+.a-hello{background:var(--brand);color:#FFFFFF;padding:16px 18px 78px}
+.a-hello-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:16px}
+.a-hello-top > span::first-letter{text-transform:uppercase}
+.a-hello-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.a-hello h1{font-size:34px;font-weight:700;line-height:1.1}
+.a-me{width:56px;height:56px;border-radius:50%;border:0;background:var(--gold);color:var(--gold-ink);font-size:24px;font-weight:700;flex:none}
+.a-hello + .a-main{margin-top:-62px;position:relative}
+.a-qr{display:flex;align-items:center;gap:16px;width:100%;min-height:104px;padding:18px;border:0;border-radius:22px;background:var(--gold);color:var(--gold-ink);text-align:left;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.a-qr .a-ic{width:68px;height:68px;border-radius:18px;background:var(--gold-ink);color:var(--gold)}
+.a-qr .a-ic .ico{width:40px;height:40px}
+.a-qr b{display:block;font-size:23px;line-height:1.2}
+.a-qr small{display:block;font-size:16px;margin-top:2px}
+
+/* cartões e listas */
+.a-card{display:flex;align-items:center;gap:14px;width:100%;min-height:92px;padding:14px;border:2px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);text-align:left}
+.a-card.slim{min-height:76px}
+.a-card .a-ic{width:62px;height:62px;border-radius:16px;background:var(--accent);color:#FFFFFF}
+.a-card .a-ic .ico{width:40px;height:40px;stroke-width:1.9}
+.a-card > .ico,.a-row > .ico{color:var(--ink-2);width:26px;height:26px}
+.a-st{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:700}
+.a-st .ico{width:20px;height:20px;stroke-width:2.6}
+.a-st.ok{color:var(--ok)} .a-st.warn{color:var(--warn)} .a-st.bad{color:var(--bad)} .a-st.none{color:var(--ink-2)}
+.a-list{display:flex;flex-direction:column;background:var(--surface);border:2px solid var(--line);border-radius:20px;overflow:hidden}
+.a-row{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:12px 14px;border:0;background:none;text-align:left;color:var(--ink)}
+.a-row + .a-row{border-top:2px solid var(--line)}
+.a-row .a-ic{width:46px;height:46px;border-radius:13px;background:var(--accent-soft);color:var(--accent-text);font-weight:700}
+.a-row .a-ic.ok{background:var(--ok);color:#FFFFFF} .a-row .a-ic.warn{background:var(--warn-fill);color:var(--on-warn)} .a-row .a-ic.bad{background:var(--bad);color:#FFFFFF} .a-row .a-ic.none{background:var(--sunk);color:var(--ink-2)}
+.a-row.static{cursor:default}
+.a-change{font-size:16px;font-weight:700;color:var(--accent-text);text-decoration:underline;flex:none}
+.a-none{margin:0;padding:0 4px;color:var(--ink-2)}
+.a-new{flex:none;font-size:14px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--accent);color:#FFFFFF}
+
+/* recados e avisos */
+.a-note{display:flex;align-items:center;gap:14px;width:100%;padding:14px;border:2px solid var(--warn-fill);border-radius:20px;background:var(--warn-soft);color:var(--ink);text-align:left}
+.a-note .a-ic{width:50px;height:50px;border-radius:50%;background:var(--warn-fill);color:var(--on-warn)}
+.a-note.bad{border-color:var(--bad);background:var(--bad-soft)} .a-note.bad .a-ic{background:var(--bad);color:#FFFFFF}
+.a-msg{font-style:italic;color:var(--ink)!important}
+.a-alert{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:18px;border:2px solid var(--line);background:var(--surface);font-size:17px}
+.a-alert .a-ic{width:44px;height:44px;border-radius:50%}
+.a-alert > div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.a-alert b{font-size:18px}
+.a-alert.bad{background:var(--bad-soft);border-color:var(--bad)} .a-alert.bad .a-ic{background:var(--bad);color:#FFFFFF}
+.a-alert.warn{background:var(--warn-soft);border-color:var(--warn-fill)} .a-alert.warn .a-ic{background:var(--warn-fill);color:var(--on-warn)}
+.a-alert.info{background:var(--accent-soft);border-color:var(--accent)} .a-alert.info .a-ic{background:var(--accent);color:#FFFFFF}
+.a-err{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--bad-soft);border:2px solid var(--bad);color:var(--bad);font-weight:700;font-size:17px}
+.a-err .ico{flex:none}
+
+/* máquina */
+.a-mach{display:flex;gap:14px;align-items:center;padding:16px;border-radius:20px;background:var(--surface);border:2px solid var(--line)}
+.a-mach .a-ic{width:72px;height:72px;border-radius:18px;background:var(--accent);color:#FFFFFF}
+.a-mach .a-ic .ico{width:46px;height:46px;stroke-width:1.9}
+.a-mach .a-txt b{font-size:22px}
+.a-big{display:flex;align-items:center;gap:16px;width:100%;min-height:96px;padding:16px 18px;border:0;border-radius:22px;background:var(--accent);color:#FFFFFF;text-align:left;font-size:23px;font-weight:700;line-height:1.2}
+.a-big small{display:block;font-size:16px;font-weight:400;margin-top:4px}
+.a-big .a-ic{width:60px;height:60px;border-radius:16px;background:rgba(255,255,255,.22)}
+.a-big .a-ic .ico{width:36px;height:36px;stroke-width:2.6}
+.a-big.done{background:var(--ok)}
+.a-big.sec{background:var(--surface);color:var(--ink);border:3px solid var(--accent)}
+.a-big.sec .a-ic{background:var(--accent);color:#FFFFFF}
+
+/* pergunta */
+.a-prog{padding:12px 16px 2px;background:var(--surface);border-bottom:2px solid var(--line)}
+.a-prog-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:17px}
+.a-prog-t span{color:var(--ink-2);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a-bar{height:12px;border-radius:99px;background:var(--sunk);overflow:hidden;margin:8px 0 10px}
+.a-bar i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .25s}
+.a-q{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:6px 4px}
+.a-pic{width:116px;height:116px;border-radius:50%;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center}
+.a-pic .ico{width:64px!important;height:64px!important;stroke-width:1.7!important}
+.a-pic.ok{background:var(--ok);color:#FFFFFF} .a-pic.warn{background:var(--warn-fill);color:var(--on-warn)} .a-pic.bad{background:var(--bad);color:#FFFFFF}
+.a-ctx{font-size:16px;font-weight:700;color:var(--ink);background:var(--sunk);padding:6px 14px;border-radius:99px}
+.a-q h2{font-size:27px;font-weight:700;line-height:1.25;text-wrap:balance}
+.a-hint{margin:0;font-size:17px;color:var(--ink-2);max-width:32ch}
+.a-say{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 18px;border:2px solid var(--accent);border-radius:99px;background:var(--surface);color:var(--accent-text);font-weight:700;font-size:17px;align-self:center}
+.a-say.on{background:var(--bad);border-color:var(--bad);color:#FFFFFF}
+.a-ans{display:flex;flex-direction:column;gap:12px}
+.a-q.compact{gap:8px;padding:0}
+.a-q.compact .a-pic{width:72px;height:72px}
+.a-q.compact .a-pic .ico{width:40px!important;height:40px!important}
+.a-q.compact h2{font-size:23px}
+.a-q.compact .a-say{min-height:46px}
+.a-opt{display:flex;align-items:center;gap:16px;width:100%;min-height:84px;padding:12px 18px;border:3px solid;border-radius:20px;background:var(--surface);font-size:23px;font-weight:700;text-align:left}
+.a-opt .a-ic{width:54px;height:54px;border-radius:50%}
+.a-opt .a-ic .ico{width:32px;height:32px;stroke-width:3}
+.a-opt.ok{border-color:var(--ok);color:var(--ok)} .a-opt.ok .a-ic{background:var(--ok);color:#FFFFFF}
+.a-opt.warn{border-color:var(--warn-fill);color:var(--warn)} .a-opt.warn .a-ic{background:var(--warn-fill);color:var(--on-warn)}
+.a-opt.bad{border-color:var(--bad);color:var(--bad)} .a-opt.bad .a-ic{background:var(--bad);color:#FFFFFF}
+.a-opt.na{border-color:var(--na);color:var(--na)} .a-opt.na .a-ic{background:var(--na);color:#FFFFFF}
+.a-opt.ok[aria-pressed="true"]{background:var(--ok);color:#FFFFFF} .a-opt.ok[aria-pressed="true"] .a-ic{background:#FFFFFF;color:var(--ok)}
+.a-opt.warn[aria-pressed="true"]{background:var(--warn-fill);color:var(--on-warn)} .a-opt.warn[aria-pressed="true"] .a-ic{background:#FFFFFF;color:var(--warn)}
+.a-opt.bad[aria-pressed="true"]{background:var(--bad);color:#FFFFFF} .a-opt.bad[aria-pressed="true"] .a-ic{background:#FFFFFF;color:var(--bad)}
+.a-opt.na[aria-pressed="true"]{background:var(--na);color:#FFFFFF} .a-opt.na[aria-pressed="true"] .a-ic{background:#FFFFFF;color:var(--na)}
+.a-photo{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;min-height:88px;padding:12px;border:3px dashed var(--accent);border-radius:20px;background:var(--surface);color:var(--accent-text);font-size:21px;font-weight:700;cursor:pointer}
+.a-photo .a-ic{width:54px;height:54px;border-radius:50%;background:var(--accent);color:#FFFFFF}
+.a-photo img{width:80px;height:80px;object-fit:cover;border-radius:12px}
+.a-photo input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.a-field{display:flex;flex-direction:column;gap:8px}
+.a-field label{font-size:17px;font-weight:700}
+.a-field textarea{width:100%;min-height:96px;padding:12px 14px;border:2px solid var(--ink-2);border-radius:14px;background:var(--surface);font-size:18px;resize:vertical}
+.a-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.a-sum div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:16px;border:2px solid;text-align:center;font-size:15px;font-weight:700}
+.a-sum b{font-size:30px;line-height:1.1}
+.a-sum .ok{border-color:var(--ok);color:var(--ok)} .a-sum .warn{border-color:var(--warn-fill);color:var(--warn)} .a-sum .bad{border-color:var(--bad);color:var(--bad)}
+.a-all summary{min-height:52px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent-text);cursor:pointer;text-decoration:underline}
+.a-all[open] summary{margin-bottom:8px}
+.a-decl{padding:18px;border-radius:18px;background:var(--surface);border:3px solid var(--ink);font-size:21px;font-weight:700;line-height:1.35;text-align:center}
+.a-okline{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:14px;background:var(--ok);color:#FFFFFF;font-size:19px;font-weight:700}
+.a-h2c{font-size:22px;font-weight:700;text-align:center}
+
+/* números e senha */
+.a-disp{font-size:34px;font-weight:700;text-align:center;padding:14px;border:3px solid var(--ink-2);border-radius:18px;background:var(--surface);min-height:76px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.a-disp.empty{color:var(--ink-2);font-weight:400;font-size:24px;display:grid;place-items:center}
+.a-dots{display:flex;justify-content:center;gap:20px;padding:8px 0}
+.a-dots i{width:26px;height:26px;border-radius:50%;border:3px solid var(--ink)}
+.a-dots i.on{background:var(--ink)}
+.a-kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.a-kp button{min-height:66px;border:2px solid var(--line);border-radius:18px;background:var(--surface);font-size:30px;font-weight:700;color:var(--ink);box-shadow:0 2px 0 var(--line)}
+.a-kp button:active{background:var(--sunk);transform:translateY(1px)}
+.a-kp .k-del{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:15px}
+.a-kp .k-ok{background:var(--accent);border-color:var(--accent);color:#FFFFFF;font-size:24px}
+.a-kp .k-ok[disabled]{background:var(--sunk);border-color:var(--line);color:var(--ink-2)}
+
+/* entrar */
+.a-login{background:var(--paper)}
+.a-logo{display:flex;align-items:center;gap:12px;padding:18px 18px 0;font-size:20px}
+.a-logo .a-ic{width:48px;height:48px;border-radius:14px;background:var(--brand);color:var(--gold)}
+.a-h1{font-size:30px;font-weight:700;line-height:1.15}
+.a-lead{margin:0;font-size:18px;color:var(--ink-2)}
+.a-link{align-self:center;min-height:48px;border:0;background:none;color:var(--accent-text);font-size:17px;font-weight:700;text-decoration:underline}
+.a-terms{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.a-terms li{display:flex;gap:14px;align-items:center;padding:14px;border-radius:18px;background:var(--surface);border:2px solid var(--line);font-size:18px}
+.a-terms .a-ic{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#FFFFFF}
+.a-terms-full{margin:0;padding:14px 14px 14px 32px;border-radius:16px;background:var(--surface);border:2px solid var(--line);font-size:16px;display:flex;flex-direction:column;gap:8px}
+
+/* pronto, dicas, ler QR */
+.a-done{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:20px 8px 6px}
+.a-done > .a-ic{width:128px;height:128px;border-radius:50%}
+.a-done > .a-ic .ico{width:72px;height:72px;stroke-width:3}
+.a-done > .a-ic.ok{background:var(--ok);color:#FFFFFF} .a-done > .a-ic.warn{background:var(--warn-fill);color:var(--on-warn)} .a-done > .a-ic.bad{background:var(--bad);color:#FFFFFF}
+.a-done h2{font-size:38px;font-weight:700}
+.a-done p{margin:0;font-size:19px}
+.a-big-t{font-weight:700}
+.a-tip{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:20px;background:var(--surface);border:2px solid var(--line)}
+.a-tip b{font-size:20px}
+.a-tip p{margin:0;font-size:18px}
+.a-tip .a-say{align-self:flex-start}
+.a-scan-t{position:absolute;bottom:14px;left:0;right:0;margin:0;text-align:center;color:#FFFFFF;font-size:17px;font-weight:700}
+
+/* rodapé e menu */
+.a-foot{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:2px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.a-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:66px;padding:0 16px;border:0;border-radius:18px;background:var(--accent);color:#FFFFFF;font-size:21px;font-weight:700}
+.a-btn .ico{width:26px;height:26px;stroke-width:2.6}
+.a-btn.sec{background:var(--surface);color:var(--ink);border:3px solid var(--ink-2)}
+.a-btn[disabled]{opacity:.45}
+.a-nav{position:sticky;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;margin-top:auto;padding:4px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:2px solid var(--line)}
+.a-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:68px;border:0;background:none;color:var(--ink-2);font-size:15px;font-weight:700}
+.a-nav button .ico{width:30px;height:30px}
+.a-nav button[aria-current="true"]{color:var(--accent-text)}
+.a-nav button[aria-current="true"]:not(.a-fab) span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.a-fab-ic{width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center;margin-top:-30px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.a-fab-ic .ico{width:34px!important;height:34px!important}
+.a-nav .a-fab{color:var(--ink)}
+
+/* janelas (formulários) maiores e mais fáceis de tocar */
+.sheet-in{font-size:17px}
+.sheet-head{min-height:64px}
+.sheet-head h3{font-size:20px}
+.sheet-head .x{width:48px;height:48px}
+.sheet .field label,.sheet .label,.sheet .flabel{font-size:16px;color:var(--ink)}
+.sheet .field input,.sheet .field select,.sheet .field textarea{min-height:54px;font-size:18px;border-width:2px}
+.sheet .btn{min-height:54px;font-size:17px}
+.sheet .btn.big{min-height:64px;font-size:20px}
+.sheet .svc label{min-height:58px;font-size:17px;border-width:2px}
+.sheet .svc input{width:26px;height:26px}
+.sheet .chip-btn{min-height:50px;font-size:17px;padding:8px 16px}
+.sheet .row{min-height:60px}
+.sheet .row .t b{font-size:17px}
+.sheet .sig-decl{font-size:17px}
+.sheet .sig-decl input{width:26px;height:26px}
+.tabs button{padding:10px 20px;font-size:16px}
+
 /* ===== cores sólidas: blocos chapados de verde e amarelo ===== */
 .topbar{background:var(--brand);border-bottom:0;color:var(--brand-ink)}
 .brand h1{color:#FFFFFF}
@@ -622,6 +811,10 @@ const I = {
   users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
   money:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',
   logout:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
+  sound:'<path d="M3 10v4h4l6 5V5L7 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/>',
+  minus:'<path d="M5 12h14"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   wifi:'<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5v.01"/>',
@@ -876,7 +1069,7 @@ const MACHINES = [
 const planFrom = (type, last) => REVS[type].map(r => ({id:r.id, label:r.label, every:r.every, warn:r.warn != null ? r.warn : Math.round(r.every * .15),
   months:r.months, items:r.items, kind:"check", unit:"", last: last[r.id] || 0}));
 MACHINES.forEach(m => { m.plan = planFrom(m.type, m.last); });
-const SEED_V = 8;
+const SEED_V = 9;
 const BASE_N = MACHINES.length;
 const BASE = MACHINES.slice();
 /* plano e peças padrão para um veículo novo cadastrado pelo gerente */
@@ -1020,52 +1213,395 @@ function leftText(m, p){
 const leftShort = (m, p) => p.st === "bad" ? "vencida" : p.byTime ? `${p.tdays} dias` : `${fmt(p.left)} ${U(m)}`;
 </script>
 <script>
-/* ================= CELULAR DO OPERADOR ================= */
-function gauge(m, v){
-  const s = fmt(v);
-  return `<span class="gauge" aria-label="${counterName(m)} ${s} ${U(m)}">${[...s].map(ch => ch === "." ? `<b class="sep">.</b>` : `<b>${ch}</b>`).join("")}<span class="u">${U(m)}</span></span>`;
-}
+/* ================= CELULAR DO OPERADOR · design acessível =================
+   Regras deste design (pesquisa de acessibilidade para quem lê pouco e trabalha no campo):
+   - uma pergunta por tela, com 2 ou 3 botões bem grandes (mínimo 64 px, bom para luva);
+   - todo botão tem ícone + palavra; a cor nunca aparece sozinha;
+   - frases curtas, palavras do dia a dia ("sinal", "relógio de horas", "com problema");
+   - botão "Ouvir" lê a pergunta em voz alta; "Falar" escreve pelo microfone;
+   - números pelo teclado grande da tela; senha de 4 números, como a do cartão do banco;
+   - sempre dá para voltar; tema claro e contraste alto para ler no sol. */
+
+/* --- usados também pelo painel e pela fila de envio --- */
 const pending = () => S.checklists.filter(c => !c.synced).length + S.revisions.filter(r => !r.synced).length + (S.maint || []).filter(r => !r.synced).length;
 const sevIco = s => ico(s === "ok" ? "check" : s === "warn" ? "warn" : s === "bad" ? "x" : "clock");
 const oAv = (type, size="") => `<span class="o-av ${size}" aria-hidden="true"><svg viewBox="0 0 32 32" class="ico">${TICO[type]}</svg></span>`;
-const sigBtn = () => `<button class="o-sig ${ui.online ? "" : "off"}" data-act="net" title="Ligar ou cortar o sinal"><i></i>${ui.online ? "Online" : "Offline"}</button>`;
-function oTop(title, back, sub){
-  return `<header class="o-top">${back ? `<button class="o-icon" data-act="go" data-scr="${back}" aria-label="Voltar">${ico("back")}</button>` : `<span class="o-gap"></span>`}
-    <h2>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ""}</h2>${sigBtn()}</header>`;
+function updateCalc(){}
+
+/* --- desenhos das perguntas (pictogramas) --- */
+const PIC = {
+  oil:'<path d="M12 3c3 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.5 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
+  grease:'<rect x="2.5" y="9" width="12" height="6" rx="1.5"/><path d="M14.5 12h4l3-2.5M6 15v4M10 15v4"/>',
+  water:'<path d="M10 13.5V5a2 2 0 0 1 4 0v8.5a4 4 0 1 1-4 0z"/><path d="M12 9v7"/>',
+  tire:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3.5v5M12 15.5v5M3.5 12h5M15.5 12h5"/>',
+  brake:'<circle cx="12" cy="12" r="5"/><path d="M12 10v2.5M12 14.5v.01"/><path d="M5.5 5.5a9 9 0 0 0 0 13M18.5 5.5a9 9 0 0 1 0 13"/>',
+  light:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  horn:'<path d="M3 10v4h3l8 5V5L6 10z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/>',
+  battery:'<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 4v3M17 4v3M6.5 13h3.5M14 13h3.5M15.75 11.25v3.5"/>',
+  hose:'<path d="M4 6h4a4 4 0 0 1 4 4v4a4 4 0 0 0 4 4h4"/><path d="M4 3.5v5M20 15.5v5"/>',
+  filter:'<path d="M4 5h16l-6 7v6l-4 2v-8z"/>',
+  chain:'<rect x="2.5" y="9" width="10" height="6" rx="3"/><rect x="11.5" y="9" width="10" height="6" rx="3"/>',
+  fork:'<path d="M6 3v15h15M6 13h13"/><path d="M3 21h4"/>',
+  belt:'<circle cx="12" cy="5" r="2.5"/><path d="M8 21v-9a4 4 0 0 1 8 0v9M7.5 10l9 8"/>',
+  ext:'<path d="M9 8h6v12a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z"/><path d="M12 8V5h4l3-1.5M10 5h2"/>',
+  doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+  spray:'<path d="M12 3v6M8 9h8l-1 4H9z"/><path d="M7 17l-2 3M12 17v4M17 17l2 3"/>',
+  wind:'<path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8"/>',
+  gas:'<rect x="7" y="6" width="10" height="15" rx="4"/><path d="M10 6V3h4v3"/>',
+  blade:'<path d="M3 16l4-8 4 8 4-8 4 8"/><path d="M2 19h20"/>',
+  wheel:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 14v7M10 12H3M14 12h7"/>',
+  grain:'<path d="M12 21V9"/><path d="M12 9c-3 0-4-3-4-6 3 0 4 3 4 6zM12 9c3 0 4-3 4-6-3 0-4 3-4 6zM12 14.5c-3 0-4-2.5-4-5 3 0 4 2.5 4 5zM12 14.5c3 0 4-2.5 4-5-3 0-4 2.5-4 5z"/>',
+  bolt:'<path d="M12 2.5l7.5 4.3v8.6L12 19.7l-7.5-4.3V6.8z"/><circle cx="12" cy="11" r="3"/>',
+  pin:'<circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M9.2 9.2l5.6 5.6"/>',
+  sensor:'<rect x="4" y="4" width="16" height="12" rx="2"/><path d="M8 20h8M12 16v4M7.5 12l3-3.5 2 2 3.5-4"/>',
+  bearing:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="5.5" r="1"/><circle cx="18.5" cy="12" r="1"/><circle cx="12" cy="18.5" r="1"/><circle cx="5.5" cy="12" r="1"/>',
+  hour:'<circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M12 5V3M9 3h6"/>',
+  clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h3"/>'
+};
+const pic = k => `<svg viewBox="0 0 24 24" class="ico" aria-hidden="true">${PIC[k] || PIC.clip}</svg>`;
+const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const PIC_RULES = [
+  [/graxa|engrax|lubrif/, "grease"], [/oleo/, "oil"], [/agua|radiador|arrefec|colmeia|intercooler/, "water"],
+  [/pneu|calibragem/, "tire"], [/freio|lona|tambor/, "brake"], [/buzina|sonoro/, "horn"], [/luz|luzes|seta|giroflex|painel/, "light"],
+  [/bateria|alternador|partida/, "battery"], [/glp|gas/, "gas"], [/mangueira|vazament|retentor|conex|engate/, "hose"],
+  [/filtro/, "filter"], [/corrente|correia|polia/, "chain"], [/garfo|torre/, "fork"], [/cinto|protetor/, "belt"],
+  [/extintor/, "ext"], [/documento|triangulo/, "doc"], [/bico|barra|bomba|agitador|manometro/, "spray"],
+  [/soprar|palha|tela rotativa/, "wind"], [/sensor|monitor/, "sensor"],
+  [/navalha|dedo|plataforma|molinete|faca|picador|caracol|concavo|peneira|rotor|elevador|esteira|descarga/, "blade"],
+  [/direcao|volante/, "wheel"], [/grao|perda/, "grain"], [/parafuso|torque|aperto|porca/, "bolt"],
+  [/pino|bucha|lanca|braco|cacamba|giro|estabiliz|carregadeira|haste|cilindro/, "pin"], [/rolamento|ruido/, "bearing"]
+];
+function picOf(it){
+  for (const t of [norm(it[5]), norm(it[1])]) { if (!t) continue; for (const [re, k] of PIC_RULES) if (re.test(t)) return k; }
+  return "clip";
 }
-function queueBar(){
-  const n = pending(); if (!n) return "";
-  return `<div class="o-queue">${ico(ui.syncing ? "cloudup" : "cloudoff")}<span>${ui.syncing ? "Enviando…" : `${n} ${n > 1 ? "registros" : "registro"} na fila · envia quando tiver sinal`}</span></div>`;
+const splitHint = t => { const m = String(t).match(/^(.*?)\s*\(([^)]*)\)\s*$/); return m ? [m[1], m[2]] : [t, ""]; };
+
+/* --- voz, vibração e pequenos pedaços de tela --- */
+function speak(text){
+  const s = window.speechSynthesis;
+  if (!s || !window.SpeechSynthesisUtterance) return toast("Este celular não consegue ler em voz alta.");
+  try { s.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "pt-BR"; u.rate = .95;
+    const v = s.getVoices().find(x => /^pt[-_]BR/i.test(x.lang)); if (v) u.voice = v; s.speak(u); } catch(e){}
 }
-const navHtml = tab => `<nav class="o-nav" aria-label="Navegação">
+const buzz = () => { try { navigator.vibrate && navigator.vibrate(30); } catch(e){} };
+const hasMic = () => !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+const sayBtn = t => `<button type="button" class="a-say" data-act="a-say" data-say="${esc(t)}">${ico("sound")}Ouvir</button>`;
+const tsvg = type => `<svg viewBox="0 0 32 32" class="ico" aria-hidden="true">${TICO[type]}</svg>`;
+const unitW = m => m.unit === "h" ? "horas" : "km";
+const artigo = m => ({ret:"a", col:"a", emp:"a"})[m.type] || "o";
+const unitA = m => m.unit === "h" ? "h" : "km";
+const revPlain = (m, p) => p.st === "bad" ? "Revisão atrasada" : p.byTime ? `Revisão vence em ${p.tdays} dias` : `Revisão em ${fmt(p.left)} ${unitW(m)}`;
+const errBox = t => t ? `<div class="a-err" role="alert">${ico("warn")}<span>${esc(t)}</span></div>` : "";
+const stLine = (cls, icon, text) => `<span class="a-st ${cls}">${ico(icon)}${esc(text)}</span>`;
+const netPill = () => `<button class="a-net ${ui.online ? "" : "off"}" data-act="net" aria-label="${ui.online ? "Com sinal de internet" : "Sem sinal de internet"}">${ico(ui.online ? "wifi" : "wifioff")}${ui.online ? "Com sinal" : "Sem sinal"}</button>`;
+const aTop = (title, back) => `<header class="a-top">${back ? `<button class="a-back" data-act="go" data-scr="${back}">${ico("back")}Voltar</button>` : ""}<h2>${esc(title)}</h2>${netPill()}</header>`;
+const aNav = tab => `<nav class="a-nav" aria-label="Menu">
   <button data-act="go" data-scr="home" aria-current="${tab === "home"}">${ico("home")}<span>Início</span></button>
-  <button class="o-fab" data-act="go" data-scr="scan" aria-label="Escanear QR code">${ico("qr")}</button>
-  <button data-act="go" data-scr="acts" aria-current="${tab === "acts"}">${ico("clock")}<span>Atividades</span></button></nav>`;
-function revBlock(m){
-  const p = planState(m, "device")[0];
-  return `<div class="o-card o-rev"><div class="o-rev-h"><small>Próxima revisão</small><span class="o-badge ${p.st === "ok" ? "" : p.st}">${p.left < 0 ? "Vencida" : fmt(p.left) + " " + U(m)}</span></div>
-    <b>${esc(p.label)}</b><div class="bar ${p.st}"><i style="width:${Math.round(p.pct * 100)}%"></i></div>
-    <small class="c-${p.st === "ok" ? "ok" : p.st}">${leftText(m, p)}</small></div>`;
+  <button data-act="go" data-scr="scan" aria-current="${tab === "scan"}" class="a-fab"><span class="a-fab-ic">${ico("qr")}</span><span>Ler QR</span></button>
+  <button data-act="go" data-scr="acts" aria-current="${tab === "acts"}">${ico("clock")}<span>O que fiz</span></button></nav>`;
+function keypad(ok){
+  const k = n => `<button type="button" data-act="a-key" data-k="${n}">${n}</button>`;
+  return `<div class="a-kp" role="group" aria-label="Teclado de números">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(k).join("")}
+    <button type="button" class="k-del" data-act="a-key" data-k="del" aria-label="Apagar">${ico("back")}<span>Apagar</span></button>${k(0)}
+    ${ok === undefined ? "<span></span>" : `<button type="button" class="k-ok" data-act="a-key" data-k="ok" ${ok ? "" : "disabled"}>OK</button>`}</div>`;
+}
+const dots = n => `<div class="a-dots" aria-label="${n} de 4 números digitados">${[0, 1, 2, 3].map(i => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</div>`;
+function offlineBar(){
+  const n = pending();
+  if (!ui.online) return `<div class="a-alert info" role="status"><span class="a-ic">${ico("wifioff")}</span><div><b>Sem sinal</b><span>Pode continuar usando. Tudo fica guardado e vai sozinho quando o sinal voltar.${n ? ` ${n} ${n > 1 ? "registros esperando" : "registro esperando"}.` : ""}</span></div></div>`;
+  if (n) return `<div class="a-alert info" role="status"><span class="a-ic">${ico("cloudup")}</span><div><b>${ui.syncing ? "Enviando…" : `${n} ${n > 1 ? "registros esperando" : "registro esperando"} para enviar`}</b></div></div>`;
+  return "";
+}
+
+/* ---------- entrar (CPF + senha de 4 números) ---------- */
+const DEMO_OP = "52998224725";
+ui.al = {step:"cpf", cpf:"", pin:"", pin1:"", err:"", info:"", uid:null, full:false};
+const resetLogin = () => { ui.al = {step:"cpf", cpf:"", pin:"", pin1:"", err:"", info:"", uid:null, full:false}; };
+const TERMS_SHORT = [
+  ["lock", "A sua senha é só sua. Não empreste e não use a de outra pessoa."],
+  ["sign", "Quando você assina o diário, confirma que conferiu a máquina de verdade."],
+  ["warn", "Máquina com problema de segurança não deve ser usada. O gerente é avisado."],
+  ["users", "Seu nome, CPF e fotos ficam guardados só para estes registros."]];
+function aLogin(){
+  const A = ui.al, u = A.uid ? userById(A.uid) : null, fn = u ? firstName(u.name) : "";
+  const logo = `<div class="a-logo"><span class="a-ic">${ico("check")}</span><b>Diário de Bordo</b></div>`;
+  const info = A.info ? `<div class="a-alert info"><span class="a-ic">${ico("users")}</span><div><span>${esc(A.info)}</span></div></div>` : "";
+  let body, foot = "";
+  if (A.step === "terms" && u) {
+    body = `<h1 class="a-h1">Antes de começar, ${esc(fn)}</h1>
+      <ul class="a-terms">${TERMS_SHORT.map(([i, t]) => `<li><span class="a-ic">${ico(i)}</span><span>${esc(t)}</span></li>`).join("")}</ul>
+      ${sayBtn(TERMS_SHORT.map(x => x[1]).join(" "))}
+      <button class="a-link" data-act="a-terms-full">${A.full ? "Esconder o texto completo" : "Ler o texto completo"}</button>
+      ${A.full ? `<ol class="a-terms-full">${TERMS.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}`;
+    foot = `<div class="a-foot"><button class="a-btn" data-act="a-terms-ok">${ico("check")}Eu li e aceito</button></div>`;
+  } else if ((A.step === "pin" || A.step === "new1" || A.step === "new2") && u) {
+    const t = A.step === "pin" ? [`Olá, ${fn}!`, "Digite a sua senha de 4 números."]
+      : A.step === "new1" ? ["Crie a sua senha", "Escolha 4 números fáceis de lembrar. Essa senha vai ser a sua assinatura."]
+      : ["Digite a senha de novo", "É só para ter certeza."];
+    body = `<h1 class="a-h1">${esc(t[0])}</h1><p class="a-lead">${esc(t[1])}</p>${dots(A.pin.length)}${errBox(A.err)}${info}${keypad()}
+      ${A.step === "pin" ? `<button class="a-link" data-act="a-forgot">Esqueci a senha</button>` : ""}
+      <button class="a-link" data-act="a-relogin">Não sou ${esc(fn)}</button>`;
+  } else {
+    body = `<h1 class="a-h1">Digite o seu CPF</h1>
+      <div class="a-disp ${A.cpf ? "" : "empty"}" aria-live="polite">${A.cpf ? fmtCpf(A.cpf) : "000.000.000-00"}</div>
+      ${errBox(A.err)}${keypad(A.cpf.length === 11)}
+      <button class="a-link" data-act="a-demo">Para testar: usar o CPF do João</button>`;
+  }
+  return `<div class="a-app a-login">${logo}<main class="a-main">${body}</main>${foot}</div>`;
+}
+const weakPin = p => /^(\d)\1{3}$/.test(p) || ["1234", "4321", "0123", "9876"].includes(p);
+function loginKey(k){
+  const A = ui.al; A.err = ""; A.info = "";
+  if (A.step === "cpf") {
+    if (k === "ok") return loginCpfOk();
+    if (k === "del") A.cpf = A.cpf.slice(0, -1); else if (A.cpf.length < 11) A.cpf += k;
+    buzz(); return renderOp();
+  }
+  if (k === "ok") return;
+  if (k === "del") A.pin = A.pin.slice(0, -1); else if (A.pin.length < 4) A.pin += k;
+  buzz(); renderOp();
+  if (A.pin.length === 4) setTimeout(loginPinFull, 150);
+}
+function loginCpfOk(){
+  const A = ui.al, u = (S.users || []).find(x => x.cpf === A.cpf);
+  if (!cpfValid(A.cpf)) A.err = "Esse CPF não está certo. Confira os números.";
+  else if (!u) A.err = "Seu CPF ainda não foi cadastrado. Fale com o gerente.";
+  else Object.assign(A, {uid:u.id, step: u.pass ? "pin" : "new1", pin:""});
+  renderOp();
+}
+async function loginPinFull(){
+  const A = ui.al, u = userById(A.uid); if (!u || A.pin.length !== 4) return;
+  if (A.step === "pin") {
+    if (await sha(A.pin + u.cpf) !== u.pass) { A.err = "Senha errada. Tente de novo."; A.pin = ""; return renderOp(); }
+    if (!u.termsAt) { A.step = "terms"; A.pin = ""; return renderOp(); }
+    resetLogin(); return loginDone("op", u);
+  }
+  if (A.step === "new1") {
+    if (weakPin(A.pin)) { A.err = "Essa senha é fácil de adivinhar. Escolha outros números."; A.pin = ""; return renderOp(); }
+    A.pin1 = A.pin; A.pin = ""; A.step = "new2"; return renderOp();
+  }
+  if (A.pin !== A.pin1) { A.err = "As duas senhas ficaram diferentes. Vamos começar de novo."; Object.assign(A, {pin:"", pin1:"", step:"new1"}); return renderOp(); }
+  u.pass = await sha(A.pin + u.cpf); save(); A.pin = A.pin1 = "";
+  if (u.termsAt) { resetLogin(); return loginDone("op", u); }
+  A.step = "terms"; renderOp();
 }
 
 /* ---------- início ---------- */
-function opHome(){
-  return `<div class="o-hello"><div><p>${new Date().toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long"})}</p><h2>Olá, ${esc(S.operator)}</h2></div>
-      <div class="o-hello-r">${sigBtn()}<button class="o-me" data-act="account" aria-label="Minha conta">${esc(S.operator[0])}</button></div></div>
-    <div class="o-body">
-      ${queueBar()}
-      <button class="o-scan" data-act="go" data-scr="scan"><span class="o-scan-ico">${ico("qr")}</span><span class="o-txt"><b>Escanear QR code</b><small>Aponte para a etiqueta da máquina</small></span>${ico("chev")}</button>
-      ${opAgendaHome()}
-      <div class="o-sec"><h3>Máquinas</h3><span>Diário de hoje</span></div>
-      ${MACHINES.length ? "" : `<div class="o-empty"><span>${ico("truck")}</span><b>Nenhuma máquina cadastrada</b><small>O gerente cadastra as máquinas no painel.</small></div>`}
-      <div class="o-group">${MACHINES.map(m => { const t = todayCheck(m, "device"), p = planState(m, "device")[0];
-        return `<button class="o-cell" data-act="open-m" data-mid="${m.id}">${oAv(m.type)}
-          <span class="o-txt"><b>${esc(m.name)}</b>${p.st === "ok" ? `<small>${esc(m.model)}</small>` : `<small class="c-${p.st}">${p.st === "bad" ? "Revisão vencida" : "Revisão em " + fmt(p.left) + " " + U(m)}</small>`}</span>
-          ${t ? `<span class="o-badge ok">${ico("check")}Feito</span>` : `<span class="o-badge">Pendente</span>`}</button>`; }).join("")}</div>
-    </div>`;
+const machState = m => ({done: todayCheck(m, "device"), stop: openSched(m.id).find(s => s.stop), p: planState(m, "device")[0]});
+function aMachCard(m){
+  const {done, stop, p} = machState(m);
+  const l1 = stop ? stLine("bad", "x", "Parada: não use") : done ? stLine("ok", "check", `Diário feito às ${hhmm(done.at)}`) : stLine("none", "clock", "Falta fazer o diário de hoje");
+  const l2 = p && p.st !== "ok" ? stLine(p.st, "wrench", revPlain(m, p)) : "";
+  return `<button class="a-card" data-act="open-m" data-mid="${m.id}"><span class="a-ic">${tsvg(m.type)}</span><span class="a-txt"><b>${esc(m.name)}</b>${l1}${l2}</span>${ico("chev")}</button>`;
+}
+function aRecados(mid){
+  const list = openSched(mid); if (!list.length) return "";
+  return `<h2 class="a-h3">${list.length > 1 ? "Recados do gerente" : "Recado do gerente"}</h2><div class="a-stack">${list.slice(0, mid ? 5 : 3).map(s => {
+    const m = mach(s.mid);
+    return `<button class="a-note ${s.stop ? "bad" : ""}" data-act="sc-open" data-sid="${s.id}"><span class="a-ic">${ico(s.stop ? "x" : "calendar")}</span><span class="a-txt"><b>${esc(schedTitle(s))}</b>
+      <span>${esc(m.name)} · ${esc(whenDay(s.date))}${s.time ? " às " + s.time : ""}${s.stop ? " · máquina parada" : ""}</span>${s.msg ? `<span class="a-msg">“${esc(s.msg)}”</span>` : ""}</span>${!s.seen ? `<span class="a-new">Novo</span>` : ""}</button>`; }).join("")}</div>`;
+}
+function aHome(){
+  const u = opUser();
+  return `<div class="a-app"><header class="a-hello"><div class="a-hello-top"><span>${new Date().toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long"})}</span>${netPill()}</div>
+      <div class="a-hello-row"><h1>Olá, ${esc(S.operator)}</h1><button class="a-me" data-act="account" aria-label="Minha conta: ${esc(u.name)}">${esc(S.operator[0])}</button></div></header>
+    <main class="a-main">
+      <button class="a-qr" data-act="go" data-scr="scan"><span class="a-ic">${ico("qr")}</span><span><b>Ler o QR da máquina</b><small>Aponte o celular para a etiqueta</small></span></button>
+      ${offlineBar()}
+      <h2 class="a-h3">Suas máquinas</h2>
+      ${MACHINES.length ? `<div class="a-stack">${MACHINES.map(aMachCard).join("")}</div>` : `<div class="a-alert info"><span class="a-ic">${ico("truck")}</span><div><b>Nenhuma máquina cadastrada</b><span>O gerente cadastra as máquinas no painel.</span></div></div>`}
+      ${aRecados()}
+    </main>${aNav("home")}</div>`;
 }
 
-/* ---------- últimas atividades ---------- */
+/* ---------- máquina ---------- */
+function aMachine(){
+  const m = mach(ui.op.mid); if (!m) { ui.op.scr = "home"; return aHome(); }
+  const {done, stop, p} = machState(m), oper = TYPES[m.type].oper ? lastCheck(m, "oper", "device") : null;
+  const row = (act, icon, label, extra) => `<button class="a-row" data-act="${act}" ${extra}><span class="a-ic">${ico(icon)}</span><span class="a-txt"><b>${label}</b></span>${ico("chev")}</button>`;
+  return `<div class="a-app">${aTop(m.name, "home")}<main class="a-main">
+    ${offlineBar()}
+    <div class="a-mach"><span class="a-ic">${tsvg(m.type)}</span><div class="a-txt"><b>${esc(m.name)}</b><span>${esc(m.model)} · ${esc(m.ident)}</span>
+      <span>${m.unit === "h" ? "Relógio de horas" : "Quilômetros"}: <b>${fmt(current(m, "device"))} ${unitA(m)}</b></span></div></div>
+    ${stop ? `<div class="a-alert bad" role="alert"><span class="a-ic">${ico("x")}</span><div><b>Não use esta máquina</b><span>${esc(schedTitle(stop))}. Espere o conserto.</span></div></div>` : ""}
+    ${p && p.st !== "ok" ? `<div class="a-alert ${p.st}"><span class="a-ic">${ico("wrench")}</span><div><b>${esc(revPlain(m, p))}</b><span>${esc(p.label)}. ${esc(leftText(m, p))}.</span></div></div>` : ""}
+    ${done ? `<button class="a-big done" data-act="a-start" data-kind="diario"><span class="a-ic">${ico("check")}</span><span>Diário feito hoje às ${hhmm(done.at)}<small>Toque para fazer de novo</small></span></button>`
+      : `<button class="a-big" data-act="a-start" data-kind="diario"><span class="a-ic">${ico("list")}</span><span>Fazer o diário<small>Antes de ligar · ${itemsFor(m, "diario").length} perguntas</small></span></button>`}
+    ${TYPES[m.type].oper ? `<button class="a-big sec" data-act="a-start" data-kind="oper"><span class="a-ic">${ico("clipboard")}</span><span>Checklist pré-safra<small>${oper ? "Feito em " + ddmm(oper.at) : itemsFor(m, "oper").length + " perguntas · antes da colheita"}</small></span></button>` : ""}
+    ${aRecados(m.id)}
+    <h2 class="a-h3">Outras opções</h2>
+    <div class="a-list">
+      ${row("maint-form", "tire", "Troquei uma peça ou consertei", `data-mid="${m.id}" data-from="op"`)}
+      ${row("rev-form", "wrench", "Fiz uma revisão", `data-mid="${m.id}" data-from="op"`)}
+      ${row("go", "clock", "Ver o que já foi feito", 'data-scr="hist"')}
+      ${row("go", "book", "Dicas desta máquina", 'data-scr="tips"')}
+    </div></main></div>`;
+}
+
+/* ---------- diário e checklist: uma pergunta por tela ---------- */
+const ckItems = ck => itemsFor(mach(ck.mid), ck.kind);
+const ckName = ck => ck.kind === "oper" ? "Checklist pré-safra" : "Diário";
+function ckWorst(ck){ const v = Object.values(ck.answers).map(a => a.s); return v.includes("bad") ? "bad" : v.includes("warn") ? "warn" : "ok"; }
+function ckCount(ck){ const n = {ok:0, warn:0, bad:0, na:0}; Object.values(ck.answers).forEach(a => n[a.s] = (n[a.s] || 0) + 1); return n; }
+function aStart(kind){
+  const m = mach(ui.op.mid); if (!m) return;
+  const tpl = kind === "oper" ? TYPES[m.type].oper : TYPES[m.type].daily;
+  ui.op.ck = {mid:m.id, kind, tpl, counter:"", answers:{}, step:"hm", detail:false, ok:false, pin:"", err:"", tmp:"", tmpFor:null, askExit:false, fromReview:false};
+  ui.op.scr = "check"; renderOp();
+}
+function aCheck(){
+  const ck = ui.op.ck, m = mach(ck.mid), items = ckItems(ck), n = items.length, yn = TEMPLATES[ck.tpl].mode === "yn";
+  const answered = items.filter(i => ck.answers[i[0]]).length;
+  const label = ck.step === "hm" ? "Começo" : typeof ck.step === "number" ? `Pergunta ${ck.step + 1} de ${n}` : ck.step === "review" ? "Quase pronto" : "Assinatura";
+  const top = `<header class="a-top">${ck.askExit ? "" : `<button class="a-back" data-act="a-prev">${ico("back")}Voltar</button>`}<h2>${esc(ckName(ck))}</h2>
+    <button class="a-back light" data-act="a-exit">${ico("x")}Sair</button></header>
+    <div class="a-prog"><div class="a-prog-t"><b>${label}</b><span>${esc(m.name)}</span></div>
+      <div class="a-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${answered}"><i style="width:${Math.round(answered / n * 100)}%"></i></div></div>`;
+  let body = "", foot = "";
+  if (ck.askExit) {
+    body = `<div class="a-q"><span class="a-pic warn">${ico("warn")}</span><h2>Quer sair do ${ckName(ck).toLowerCase()}?</h2><p class="a-hint">O que você já marcou vai ser perdido.</p></div>`;
+    foot = `<div class="a-foot"><button class="a-btn" data-act="a-exit-no">Continuar o ${ckName(ck).toLowerCase()}</button><button class="a-btn sec" data-act="a-exit-yes">${ico("x")}Sair sem salvar</button></div>`;
+  } else if (ck.step === "hm") {
+    const cur = current(m, "device");
+    const q = m.unit === "h" ? "Quantas horas o relógio da máquina mostra?" : "Quantos quilômetros o painel mostra?";
+    body = `<div class="a-q compact"><span class="a-pic">${pic("hour")}</span><h2>${q}</h2>
+        <p class="a-hint">${m.unit === "h" ? "É o horímetro, no painel" : "É o hodômetro, no painel"}. Da última vez: ${fmt(cur)} ${unitW(m)}.</p>${sayBtn(q)}</div>
+      <div class="a-disp ${ck.counter ? "" : "empty"}" aria-live="polite">${ck.counter ? fmt(+ck.counter) + " " + unitA(m) : "Digite o número"}</div>
+      ${errBox(ck.err)}${keypad(!!ck.counter)}`;
+  } else if (typeof ck.step === "number") {
+    const it = items[ck.step], a = ck.answers[it[0]] || {}, [q, hint] = splitHint(it[1]), ctx = it[5] ? `<span class="a-ctx">${esc(it[5])}</span>` : "";
+    if (ck.detail) {
+      body = `<div class="a-q"><span class="a-pic ${a.s}">${ico(a.s === "bad" ? "x" : "warn")}</span><h2>${a.s === "bad" ? "Com problema" : "Precisa olhar"}: ${esc(fullLabel(it))}</h2>
+          <p class="a-hint">Mostre o que você viu. Isso ajuda o gerente a resolver rápido.</p></div>
+        <label class="a-photo">${a.photo ? `<img src="${a.photo}" alt="Foto que você tirou">` : `<span class="a-ic">${ico("camera")}</span>`}<span>${a.photo ? "Tirar outra foto" : "Tirar uma foto"}</span>
+          <input type="file" accept="image/*" capture="environment" data-photo="${it[0]}"></label>
+        <div class="a-field"><label for="n-${it[0]}">Escreva o que aconteceu (se quiser)</label>
+          <textarea id="n-${it[0]}" data-note="${it[0]}" rows="3" placeholder="Ex.: vazando óleo embaixo da máquina">${esc(a.note || "")}</textarea>
+          ${hasMic() ? `<button type="button" class="a-say" data-act="a-dictate" data-id="${it[0]}">${ico("mic")}Falar em vez de escrever</button>` : ""}</div>`;
+      foot = `<div class="a-foot"><button class="a-btn" data-act="a-next">Continuar${ico("chev")}</button></div>`;
+    } else if (it[3] === "num") {
+      if (ck.tmpFor !== it[0]) { ck.tmp = a.val || ""; ck.tmpFor = it[0]; }
+      body = `<div class="a-q compact">${ctx}<span class="a-pic">${pic(picOf(it))}</span><h2>${esc(q)}</h2>${hint ? `<p class="a-hint">${esc(hint)}</p>` : ""}${sayBtn(fullLabel(it))}</div>
+        <div class="a-disp ${ck.tmp ? "" : "empty"}">${ck.tmp ? esc(ck.tmp) + (it[4] ? " " + esc(it[4]) : "") : "Digite o valor"}</div>${errBox(ck.err)}${keypad(!!ck.tmp)}`;
+    } else if (it[3] === "text") {
+      body = `<div class="a-q">${ctx}<span class="a-pic">${pic(picOf(it))}</span><h2>${esc(q)}</h2>${sayBtn(fullLabel(it))}</div>
+        <div class="a-field"><label for="v-${it[0]}">Escreva a resposta</label><textarea id="v-${it[0]}" data-val-ck="${it[0]}" rows="3">${esc(a.val || "")}</textarea></div>${errBox(ck.err)}`;
+      foot = `<div class="a-foot"><button class="a-btn" data-act="a-next">Continuar${ico("chev")}</button></div>`;
+    } else {
+      const opts = yn ? [["ok", "check", "Sim"], ["bad", "x", "Não"], ["na", "minus", "Não tem"]] : [["ok", "check", "Está bom"], ["warn", "warn", "Precisa olhar"], ["bad", "x", "Com problema"]];
+      const say = `${it[5] ? it[5] + ". " : ""}${it[1]}. ${opts.map(o => o[2]).join(", ou ")}?`;
+      body = `<div class="a-q">${ctx}<span class="a-pic">${pic(picOf(it))}</span><h2>${esc(q)}</h2>${hint ? `<p class="a-hint">${esc(hint)}</p>` : ""}${sayBtn(say)}</div>
+        <div class="a-ans" role="group" aria-label="Resposta">${opts.map(([v, ic, l]) => `<button class="a-opt ${v}" data-act="a-ans" data-v="${v}" aria-pressed="${a.s === v}"><span class="a-ic">${ico(ic)}</span>${l}</button>`).join("")}</div>`;
+      if (a.s) foot = `<div class="a-foot"><button class="a-btn sec" data-act="a-next">${ck.fromReview ? "Voltar para o resumo" : "Próxima pergunta"}${ico("chev")}</button></div>`;
+    }
+  } else if (ck.step === "review") {
+    const c = ckCount(ck), w = ckWorst(ck), probs = items.map((it, i) => [it, i]).filter(([it]) => ["warn", "bad"].includes((ck.answers[it[0]] || {}).s));
+    const line = ([it, i]) => { const a = ck.answers[it[0]] || {};
+      return `<button class="a-row" data-act="a-goto" data-i="${i}"><span class="a-ic ${a.s || "none"}">${a.s ? sevIco(a.s) : "–"}</span><span class="a-txt"><b>${esc(fullLabel(it))}</b>${a.note ? `<span>${esc(a.note)}</span>` : a.val ? `<span>${esc(a.val)}${it[4] ? " " + esc(it[4]) : ""}</span>` : ""}</span><span class="a-change">Mudar</span></button>`; };
+    body = `<div class="a-q"><span class="a-pic ${w}">${ico(w === "ok" ? "check" : w === "bad" ? "x" : "warn")}</span><h2>${w === "ok" ? "Tudo bom!" : "Confira o que você marcou"}</h2>
+        <p class="a-hint">${m.unit === "h" ? "Relógio de horas" : "Quilômetros"}: ${fmt(+ck.counter)} ${unitA(m)}</p></div>
+      <div class="a-sum"><div class="ok">${ico("check")}<b>${c.ok}</b><span>${yn ? "Sim" : "Está bom"}</span></div>
+        <div class="warn">${ico("warn")}<b>${c.warn}</b><span>Precisa olhar</span></div><div class="bad">${ico("x")}<b>${c.bad}</b><span>${yn ? "Não" : "Com problema"}</span></div></div>
+      ${probs.length ? `<div class="a-list">${probs.map(line).join("")}</div>` : ""}
+      <details class="a-all"><summary>Ver todas as respostas</summary><div class="a-list">${items.map((it, i) => line([it, i])).join("")}</div></details>`;
+    foot = `<div class="a-foot"><button class="a-btn" data-act="a-tosign">${ico("sign")}Continuar para assinar</button></div>`;
+  } else {
+    const u = opUser(), ok = ckWorst(ck) === "ok";
+    const decl = ok ? `Eu, ${u.name}, conferi ${artigo(m)} ${m.name} e está tudo bom para trabalhar.` : `Eu, ${u.name}, conferi ${artigo(m)} ${m.name}. Os problemas que marquei são verdade.`;
+    ck.decl = decl;
+    body = `<div class="a-q${ck.ok ? " compact" : ""}">${ck.ok ? "" : `<span class="a-pic">${ico("sign")}</span>`}<h2>Assinatura</h2></div>
+      <div class="a-decl">${esc(decl)}</div>${sayBtn(decl)}
+      ${!ck.ok ? `<button class="a-btn" data-act="a-confirm">${ico("check")}Sim, eu confirmo</button>`
+        : `<div class="a-okline">${ico("check")}Confirmado</div><h3 class="a-h2c">Agora digite a sua senha</h3>${dots(ck.pin.length)}${errBox(ck.err)}${keypad()}`}`;
+  }
+  return `<div class="a-app">${top}<main class="a-main">${body}</main>${foot}</div>`;
+}
+function aHmNext(){
+  const ck = ui.op.ck, m = mach(ck.mid), cur = current(m, "device"), v = parseInt(ck.counter, 10);
+  if (isNaN(v)) ck.err = "Digite o número do relógio.";
+  else if (v < cur) ck.err = `Esse número é menor que o da última vez (${fmt(cur)}). Olhe o relógio de novo.`;
+  else if (v > cur + m.perDay * 30) ck.err = `Esse número está muito acima do da última vez (${fmt(cur)}). Olhe o relógio de novo.`;
+  else { ck.err = ""; ck.step = 0; ck.detail = false; }
+  renderOp();
+}
+function aAnswer(v){
+  const ck = ui.op.ck, it = ckItems(ck)[ck.step], prev = ck.answers[it[0]] || {};
+  ck.answers[it[0]] = v === "ok" || v === "na" ? {s:v} : {...prev, s:v};
+  buzz();
+  if (v === "ok" || v === "na") { renderOp(); clearTimeout(ui.adv); const at = ck.step; ui.adv = setTimeout(() => { if (ui.op.ck === ck && ck.step === at) aNext(); }, 280); }
+  else { ck.detail = true; renderOp(); }
+}
+function aNext(){
+  const ck = ui.op.ck, items = ckItems(ck), it = typeof ck.step === "number" ? items[ck.step] : null;
+  if (it && it[3] === "text" && !ck.answers[it[0]]) { ck.err = "Escreva a resposta para continuar."; return renderOp(); }
+  ck.err = ""; ck.detail = false;
+  if (ck.fromReview) { ck.fromReview = false; ck.step = "review"; }
+  else ck.step = typeof ck.step === "number" && ck.step + 1 < items.length ? ck.step + 1 : "review";
+  renderOp();
+}
+function aPrev(){
+  const ck = ui.op.ck, n = ckItems(ck).length; ck.err = "";
+  if (ck.step === "hm") ck.askExit = true;
+  else if (typeof ck.step === "number") { if (ck.detail) ck.detail = false; else ck.step = ck.step === 0 ? "hm" : ck.step - 1; }
+  else if (ck.step === "review") ck.step = n - 1;
+  else { ck.step = "review"; ck.ok = false; ck.pin = ""; }
+  renderOp();
+}
+async function aSign(){
+  const ck = ui.op.ck, u = opUser(); if (!ck || !u || ck.pin.length !== 4) return;
+  if (await sha(ck.pin + u.cpf) !== u.pass) { ck.err = "Senha errada. Tente de novo."; ck.pin = ""; return renderOp(); }
+  const at = new Date().toISOString(), v = parseInt(ck.counter, 10);
+  const code = (await sha(JSON.stringify({m:ck.mid, a:ck.answers, v, at, c:u.cpf}))).slice(0, 10).toUpperCase();
+  finalizeCk(v, {uid:u.id, name:u.name, cpf:u.cpf, at, code, device:deviceName(), decl:ck.decl});
+}
+function aKeyPress(k){
+  if (!opUser()) return loginKey(k);
+  const ck = ui.op.ck; if (ui.op.scr !== "check" || !ck || ck.askExit) return;
+  if (ck.step === "hm") {
+    if (k === "ok") return aHmNext();
+    if (k === "del") ck.counter = ck.counter.slice(0, -1); else if (ck.counter.length < 7 && !(ck.counter === "" && k === "0")) ck.counter += k;
+    ck.err = ""; buzz(); return renderOp();
+  }
+  if (ck.step === "sign") {
+    if (!ck.ok || k === "ok") return;
+    if (k === "del") ck.pin = ck.pin.slice(0, -1); else if (ck.pin.length < 4) ck.pin += k;
+    ck.err = ""; buzz(); renderOp();
+    if (ck.pin.length === 4) setTimeout(aSign, 150);
+    return;
+  }
+  const it = typeof ck.step === "number" ? ckItems(ck)[ck.step] : null;
+  if (!it || it[3] !== "num") return;
+  if (k === "ok") { if (!ck.tmp) return; ck.answers[it[0]] = {s:"ok", val:ck.tmp}; return aNext(); }
+  if (k === "del") ck.tmp = ck.tmp.slice(0, -1); else if (ck.tmp.length < 7) ck.tmp += k;
+  ck.err = ""; buzz(); renderOp();
+}
+function aDictate(id, btn){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return;
+  try {
+    const r = new SR(); r.lang = "pt-BR"; r.interimResults = false; r.maxAlternatives = 1;
+    btn.classList.add("on");
+    r.onresult = e => { const ck = ui.op.ck; if (!ck) return; const said = e.results[0][0].transcript, prev = (ck.answers[id] || {}).note || "";
+      const note = (prev ? prev + " " : "") + said; ck.answers[id] = {...(ck.answers[id] || {}), note}; const ta = $("#n-" + id); if (ta) ta.value = note; };
+    r.onerror = () => toast("Não deu para ouvir. Tente de novo ou escreva.");
+    r.onend = () => btn.classList.remove("on");
+    r.start(); toast("Pode falar…");
+  } catch(e){ toast("Este celular não consegue ouvir. Escreva, por favor."); }
+}
+
+/* ---------- pronto ---------- */
+function aDone(){
+  const c = S.checklists.find(x => x.id === ui.op.done); if (!c) { ui.op.scr = "home"; return aHome(); }
+  const m = mach(c.mid), w = worstOf(c), n = issues(c).length, p = m ? planState(m, "device")[0] : null, name = TEMPLATES[c.tpl].title;
+  return `<div class="a-app">${aTop("Pronto", null)}<main class="a-main">
+    <div class="a-done"><span class="a-ic ${w}">${ico(w === "ok" ? "check" : w === "bad" ? "x" : "warn")}</span><h2>Pronto!</h2>
+      <p>${c.synced ? `O ${name.toLowerCase()} foi enviado para o gerente.` : ui.syncing ? "Enviando para o gerente…" : `O ${name.toLowerCase()} ficou guardado no celular. Vai sozinho quando tiver sinal.`}</p>
+      <p class="a-big-t">${w === "ok" ? "Tudo bom para trabalhar." : `${n} ${n > 1 ? "problemas marcados" : "problema marcado"}. ${c.synced ? "O gerente já foi avisado." : "O gerente vai ser avisado."}`}</p></div>
+    ${p && p.st !== "ok" ? `<div class="a-alert ${p.st}"><span class="a-ic">${ico("wrench")}</span><div><b>${esc(revPlain(m, p))}</b><span>${esc(p.label)}</span></div></div>` : ""}
+    </main><div class="a-foot"><button class="a-btn" data-act="go" data-scr="home">${ico("home")}Voltar para o início</button></div></div>`;
+}
+
+/* ---------- o que fiz, histórico, dicas, ler QR ---------- */
 function activities(mid){
   const f = x => !mid || x.mid === mid;
   return S.checklists.filter(f).map(c => ({at:c.at, c}))
@@ -1076,172 +1612,99 @@ function activities(mid){
 }
 const dayLabel = iso => { const d = new Date(iso), y = new Date(); y.setDate(y.getDate() - 1);
   return isToday(iso) ? "Hoje" : sameDay(d, y) ? "Ontem" : d.toLocaleDateString("pt-BR", {day:"numeric", month:"long"}); };
-function actCell(a){
-  if (a.mt) { const x = a.mt, m = mach(x.mid); if (!m) return "";
-    return `<button class="o-cell" data-act="mt-open" data-id="${x.id}"><span class="o-av">${ico("tire")}</span><span class="o-txt"><b>${esc(m.name)}</b><small>${esc(x.service)} · ${hhmm(x.at)}${x.value ? " · " + brl(x.value) : ""}</small></span>
-      ${x.synced ? `<span class="o-badge">Manutenção</span>` : `<span class="o-badge q">Na fila</span>`}</button>`; }
-  if (a.sc) { const x = a.sc, m = mach(x.mid); if (!m) return "";
-    return `<button class="o-cell" data-act="sc-open" data-sid="${x.id}"><span class="o-av ${x.status === "feito" ? "ok" : "warn"}">${ico("calendar")}</span><span class="o-txt"><b>${esc(schedTitle(x))}</b><small>${esc(m.name)} · ${esc(firstName(x.by))} agendou para ${esc(whenDay(x.date))}</small></span>
-      <span class="o-badge ${x.status === "feito" ? "ok" : !x.seen ? "q" : ""}">${x.status === "feito" ? "Feito" : !x.seen ? "Novo" : "Agendado"}</span></button>`; }
+function aActRow(a){
+  const wait = `<span class="a-st none">${ico("cloudoff")}Esperando sinal para enviar</span>`;
   if (a.c) { const c = a.c, m = mach(c.mid); if (!m) return ""; const w = worstOf(c), n = issues(c).length;
-    return `<button class="o-cell" data-act="ck-detail" data-cid="${c.id}"><span class="o-av ${w}">${sevIco(w)}</span>
-      <span class="o-txt"><b>${esc(m.name)}</b><small>${esc(TEMPLATES[c.tpl].title)} · ${hhmm(c.at)} · ${fmt(c.counter)} ${U(m)}</small></span>
-      ${c.synced ? `<span class="o-badge ${w}">${w === "ok" ? "OK" : n + (w === "bad" ? (c.tpl === "plt-op" ? " não" : " problema") : " atenção")}</span>` : `<span class="o-badge q">Na fila</span>`}</button>`; }
-  const r = a.r, m = mach(r.mid); if (!m) return "";
-  return `<button class="o-cell" data-act="open-hist" data-mid="${m.id}"><span class="o-av">${ico("wrench")}</span>
-    <span class="o-txt"><b>${esc(m.name)}</b><small>${esc((m.plan.find(x => x.id === (r.level || r.services[0])) || {label:"Revisão"}).label)} · ${hhmm(r.at)}</small></span>
-    ${r.synced ? `<span class="o-badge">Revisão</span>` : `<span class="o-badge q">Na fila</span>`}</button>`;
+    return `<button class="a-row" data-act="ck-detail" data-cid="${c.id}"><span class="a-ic ${w}">${sevIco(w)}</span><span class="a-txt"><b>${esc(m.name)}</b>
+      <span>${esc(TEMPLATES[c.tpl].title)} · ${hhmm(c.at)}</span>${c.synced ? stLine(w, w === "ok" ? "check" : "warn", w === "ok" ? "Tudo bom" : `${n} ${n > 1 ? "problemas" : "problema"}`) : wait}</span>${ico("chev")}</button>`; }
+  if (a.r) { const r = a.r, m = mach(r.mid); if (!m) return "";
+    return `<button class="a-row" data-act="open-hist" data-mid="${m.id}"><span class="a-ic">${ico("wrench")}</span><span class="a-txt"><b>${esc(m.name)}</b><span>${esc((m.plan.find(x => x.id === (r.level || r.services[0])) || {label:"Revisão"}).label)} · ${hhmm(r.at)}</span>${r.synced ? "" : wait}</span>${ico("chev")}</button>`; }
+  if (a.mt) { const x = a.mt, m = mach(x.mid); if (!m) return "";
+    return `<button class="a-row" data-act="mt-open" data-id="${x.id}"><span class="a-ic">${ico("tire")}</span><span class="a-txt"><b>${esc(m.name)}</b><span>${esc(x.service)} · ${hhmm(x.at)}</span>${x.synced ? "" : wait}</span>${ico("chev")}</button>`; }
+  const x = a.sc, m = mach(x.mid); if (!m) return "";
+  return `<button class="a-row" data-act="sc-open" data-sid="${x.id}"><span class="a-ic ${x.status === "feito" ? "ok" : "warn"}">${ico("calendar")}</span><span class="a-txt"><b>${esc(schedTitle(x))}</b>
+    <span>${esc(m.name)} · ${esc(firstName(x.by))} marcou para ${esc(whenDay(x.date))}</span></span>${!x.seen && x.status !== "feito" ? `<span class="a-new">Novo</span>` : ico("chev")}</button>`;
 }
-function actGroups(list){
+function aActs(){
   let html = "", last = "";
-  list.forEach(a => { const d = dayLabel(a.at); if (d !== last) { html += (last ? "</div>" : "") + `<div class="o-sec"><h3>${d}</h3></div><div class="o-group">`; last = d; } html += actCell(a); });
-  return last ? html + "</div>" : "";
+  activities().forEach(a => { const d = dayLabel(a.at); if (d !== last) { html += (last ? "</div>" : "") + `<h2 class="a-h3">${d}</h2><div class="a-list">`; last = d; } html += aActRow(a); });
+  if (last) html += "</div>";
+  return `<div class="a-app">${aTop("O que você fez", null)}<main class="a-main">${offlineBar()}
+    ${html || `<div class="a-alert info"><span class="a-ic">${ico("clock")}</span><div><b>Nada por aqui ainda</b><span>Quando você fizer um diário, ele aparece aqui.</span></div></div>`}</main>${aNav("acts")}</div>`;
 }
-function opActs(){
-  const html = actGroups(activities());
-  return oTop("Últimas atividades") + `<div class="o-body">${queueBar()}${html || `<div class="o-empty"><span>${ico("clock")}</span><b>Nenhuma atividade ainda</b><small>Os checklists lançados aparecem aqui.</small></div>`}</div>`;
-}
-
-/* ---------- leitura do QR (simulada) ---------- */
-function opScan(){
-  return oTop("Escanear QR code", "home") + `<div class="o-body">
-    <div class="scanner"><div class="frame"><i></i><i></i><i></i><i></i></div><div class="laser"></div></div>
-    <div class="o-sec"><h3>Ou escolha a máquina</h3></div>
-    <div class="o-group">${MACHINES.map(m => `<button class="o-cell" data-act="open-m" data-mid="${m.id}">${oAv(m.type)}<span class="o-txt"><b>${esc(m.name)}</b><small>${m.id.toUpperCase()}</small></span>${ico("chev")}</button>`).join("")}</div>
-  </div>`;
-}
-
-/* ---------- máquina ---------- */
-function opMachine(){
-  const m = mach(ui.op.mid), t = todayCheck(m, "device"), last = lastCheck(m, "diario", "device"), oper = lastCheck(m, "oper", "device");
-  const cell = (act, icon, label, extra="") => `<button class="o-cell" data-act="${act}" ${extra}><span class="o-av sm">${ico(icon)}</span><span class="o-txt"><b>${label}</b></span>${ico("chev")}</button>`;
-  return oTop(m.name, "home") + `<div class="o-body">
-    ${queueBar()}
-    ${machAgenda(m)}
-    <div class="o-card o-mach">
-      <div class="o-mach-h">${oAv(m.type, "lg")}<div class="o-txt"><b>${esc(m.name)}</b><small>${esc(m.model)} · ${esc(m.ident)}</small></div></div>
-      <div class="o-stats"><div><small>${counterName(m)}</small><b>${fmt(current(m, "device"))} ${U(m)}</b></div><div><small>Último diário</small><b>${last ? whenLabel(last.at) : "—"}</b></div></div>
-    </div>
-    ${revBlock(m)}
-    <div class="o-two${TYPES[m.type].oper ? "" : " one"}">
-      <button class="o-tile ${t ? "done" : "primary"}" data-act="start-ck" data-kind="diario"><span class="o-tile-ico">${ico(t ? "check" : "list")}</span>
-        <b>Diário</b><small>${t ? "Feito às " + hhmm(t.at) + " · refazer" : itemsFor(m, "diario").length + " itens · antes de ligar"}</small></button>
-      ${TYPES[m.type].oper ? `<button class="o-tile" data-act="start-ck" data-kind="oper"><span class="o-tile-ico">${ico("clipboard")}</span>
-        <b>Checklist pré-safra</b><small>${oper ? "Feito em " + ddmm(oper.at) : itemsFor(m, "oper").length + " itens · 30 dias antes da colheita"}</small></button>` : ""}
-    </div>
-    <div class="o-group">
-      ${cell("rev-form", "wrench", "Registrar revisão", `data-mid="${m.id}" data-from="op"`)}
-      ${cell("maint-form", "tire", "Manutenção fora de hora", `data-mid="${m.id}" data-from="op"`)}
-      ${cell("go", "clock", "Histórico", 'data-scr="hist"')}
-      ${cell("go", "book", "Dicas de operação", 'data-scr="tips"')}
-    </div>
-  </div>`;
-}
-
-/* ---------- checklist ---------- */
-function opCheck(){
-  const ck = ui.op.ck, m = mach(ck.mid), tpl = TEMPLATES[ck.tpl], items = itemsFor(m, ck.kind), yn = tpl.mode === "yn";
-  const done = items.filter(i => ck.answers[i[0]]).length, cur = current(m, "device");
-  const opts = yn ? [["ok", "check", "Sim"], ["bad", "x", "Não"], ["na", "", "N/A"]] : [["ok", "check", "OK"], ["warn", "warn", "Atenção"], ["bad", "x", "Problema"]];
-  const body = it => {
-    const [id, label, , kind, unit] = it, a = ck.answers[id] || {};
-    if (kind === "num" || kind === "text") return `<div class="o-hm-in"><input data-val-ck="${id}" ${kind === "num" ? 'inputmode="decimal"' : ""} placeholder="${kind === "num" ? "Valor medido" : "Anotar"}" value="${esc(a.val || "")}" aria-label="${esc(label)}">${unit ? `<span>${esc(unit)}</span>` : ""}</div>`;
-    return `<div class="o-seg">${opts.map(([v, ic, l]) => `<button type="button" data-act="ans" data-id="${id}" data-v="${v}" aria-pressed="${a.s === v}" aria-label="${esc(fullLabel(it))}: ${l}">${ic ? ico(ic) : ""}${l}</button>`).join("")}</div>
-      ${a.s === "bad" || a.s === "warn" ? `<div class="o-extra"><textarea id="n-${id}" data-note="${id}" rows="2" placeholder="Descreva o que encontrou">${esc(a.note || "")}</textarea>
-        <div class="o-photo">${a.photo ? `<img src="${a.photo}" alt="Foto">` : ""}<label class="o-btn sec sm">${ico("camera")}${a.photo ? "Trocar foto" : "Adicionar foto"}<input type="file" accept="image/*" capture="environment" data-photo="${id}"></label></div></div>` : ""}`;
-  };
-  const cards = its => {
-    let h = "", i = 0;
-    while (i < its.length) {
-      const par = its[i][5];
-      if (!par) { const it = its[i++], a = ck.answers[it[0]] || {}; h += `<div class="o-card o-q" data-s="${a.s || ""}"><p>${esc(it[1])}</p>${body(it)}</div>`; continue; }
-      const kids = []; while (i < its.length && its[i][5] === par) kids.push(its[i++]);
-      const worst = kids.reduce((w, k) => { const s = (ck.answers[k[0]] || {}).s; return sevRank(s) > sevRank(w) ? s : w; }, "");
-      h += `<div class="o-card o-q o-multi" data-s="${worst}"><p>${esc(par)}<span>${kids.filter(k => ck.answers[k[0]]).length}/${kids.length}</span></p>
-        ${kids.map(k => `<div class="o-sub" data-s="${(ck.answers[k[0]] || {}).s || ""}"><b>${esc(k[1])}</b>${body(k)}</div>`).join("")}</div>`;
-    }
-    return h;
-  };
-  return `<header class="o-top"><button class="o-icon" data-act="go" data-scr="machine" aria-label="Fechar">${ico("x")}</button>
-      <h2>${esc(tpl.title)}<small>${esc(m.name)}</small></h2><span class="o-count">${done}/${items.length}</span></header>
-    <div class="o-progress"><i style="width:${Math.round(done / items.length * 100)}%"></i></div>
-    <div class="o-body">
-      <div class="o-card o-hm"><label for="ck-counter">${counterName(m)} atual</label>
-        <div class="o-hm-in"><input id="ck-counter" inputmode="numeric" autocomplete="off" placeholder="${fmt(cur)}" value="${esc(ck.counter)}"><span>${U(m)}</span></div>
-        <small>Última leitura: ${fmt(cur)} ${U(m)}</small>${ui.op.err ? `<div class="err">${esc(ui.op.err)}</div>` : ""}</div>
-      ${groupsFor(m, ck.kind).map(([g, its]) => `<div class="o-sec"><h3>${esc(g)}</h3></div>${cards(its)}`).join("")}
-    </div>
-    <div class="o-foot"><button class="o-btn primary" data-act="submit-ck" ${done < items.length ? "disabled" : ""}>Finalizar checklist</button></div>`;
-}
-
-/* ---------- resumo ---------- */
-function opDone(){
-  const c = S.checklists.find(x => x.id === ui.op.done), m = mach(c.mid), n = counts(c), w = worstOf(c), yn = c.tpl === "plt-op";
-  const title = w === "ok" ? `${TEMPLATES[c.tpl].title} concluído`
-    : w === "bad" ? (yn ? `${n.bad} ${n.bad > 1 ? "itens não feitos" : "item não feito"}` : `${n.bad} ${n.bad > 1 ? "problemas encontrados" : "problema encontrado"}`)
-    : `${n.warn} ${n.warn > 1 ? "pontos" : "ponto"} de atenção`;
-  return oTop("Resumo") + `<div class="o-body">
-    <div class="o-done"><span class="o-done-ico ${w}">${sevIco(w)}</span><h2>${title}</h2>
-      ${c.synced ? `<span class="o-badge ok">${ico("check")}Enviado ao painel</span>` : `<span class="o-badge q">${ui.syncing ? "Enviando…" : "Na fila · envia com sinal"}</span>`}
-      ${w !== "ok" && c.synced ? `<small>O gerente foi avisado no WhatsApp</small>` : ""}</div>
-    <div class="o-card o-kv"><div><span>Máquina</span><b>${esc(m.name)}</b></div><div><span>${counterName(m)}</span><b>${fmt(c.counter)} ${U(m)}</b></div>
-      <div><span>${yn ? "Sim" : "OK"}</span><b class="c-ok">${n.ok}</b></div>
-      ${yn ? `<div><span>Não</span><b class="c-bad">${n.bad}</b></div>` : `<div><span>Atenção</span><b class="c-warn">${n.warn}</b></div><div><span>Problema</span><b class="c-bad">${n.bad}</b></div>`}</div>
-    ${revBlock(m)}
-    <button class="o-btn primary" data-act="go" data-scr="home">Voltar ao início</button>
-    <button class="o-btn sec" data-act="go" data-scr="machine">Ver máquina</button>
-  </div>`;
-}
-
-/* ---------- dicas ---------- */
-function opTips(){
-  const m = mach(ui.op.mid);
-  return oTop("Dicas de operação", "machine", m.name) + `<div class="o-body">
-    <div class="o-group">${TIPS[m.type].map(([t, d], i) => `<div class="o-tip"><span class="n">${i + 1}</span><div><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join("")}</div>
-    ${m.type === "plt" ? `<div class="o-sec"><h3>Sementes por metro</h3></div><div class="o-card o-calc">
-      <div class="field"><label for="c-pop">Plantas/ha</label><input id="c-pop" data-calc inputmode="numeric" value="300000"></div>
-      <div class="field"><label for="c-esp">Espaç. (cm)</label><input id="c-esp" data-calc inputmode="decimal" value="45"></div>
-      <div class="field"><label for="c-ger">Germ. (%)</label><input id="c-ger" data-calc inputmode="numeric" value="90"></div>
-      <div class="res" id="c-res"></div></div>` : ""}
-    <div class="o-group"><div class="o-cell"><span class="o-av sm">${ico("play")}</span><span class="o-txt"><b>Vídeos explicativos</b><small>Em breve</small></span></div></div>
-  </div>`;
-}
-function updateCalc(){
-  const r = $("#c-res"); if (!r) return;
-  const num = id => parseFloat(String($(id).value).replace(/\./g, "").replace(",", ".")) || 0;
-  const base = num("#c-pop") * num("#c-esp") / 100 / 10000, ger = Math.min(100, num("#c-ger"));
-  const adj = base * (1 + (100 - ger) / 100);
-  r.innerHTML = `<span>sementes/metro</span><b>${adj.toLocaleString("pt-BR", {maximumFractionDigits:1})}</b>`;
-}
-
-/* ---------- histórico ---------- */
-function opHist(){
-  const m = mach(ui.op.mid);
+function aHist(){
+  const m = mach(ui.op.mid); if (!m) { ui.op.scr = "home"; return aHome(); }
+  const cs = S.checklists.filter(c => c.mid === m.id).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 8);
   const rs = scoped(S.revisions, "device").filter(r => r.mid === m.id).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 4);
-  const cs = S.checklists.filter(c => c.mid === m.id).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 8).map(c => ({at:c.at, c}));
-  return oTop("Histórico", "machine", m.name) + `<div class="o-body">
-    <div class="o-sec"><h3>Revisões</h3></div>
-    ${rs.map(r => `<div class="o-card o-hist"><div class="o-hist-h"><b>${ddmmyy(r.at)}</b><span>${fmt(r.counter)} ${U(m)}</span></div>
-      <p>${esc(revText(m, r))}</p>
-      <dl class="kv">${m.parts.filter(p => r.parts[p[0]]).map(p => `<dt>${esc(p[1])}</dt><dd>${esc(r.parts[p[0]])}</dd>`).join("")}</dl></div>`).join("") || `<p class="muted">Nenhuma revisão registrada.</p>`}
-    ${opHistMaint(m)}
-    <div class="o-sec"><h3>Checklists</h3></div>
-    ${cs.length ? `<div class="o-group">${cs.map(actCell).join("")}</div>` : `<p class="muted">Nenhum checklist lançado ainda.</p>`}
-  </div>`;
+  const ms = (S.maint || []).filter(x => x.mid === m.id).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 5);
+  const none = t => `<p class="a-none">${t}</p>`;
+  return `<div class="a-app">${aTop("O que já foi feito", "machine")}<main class="a-main">
+    <h2 class="a-h3">Diários e checklists</h2>${cs.length ? `<div class="a-list">${cs.map(c => aActRow({c})).join("")}</div>` : none("Nenhum ainda.")}
+    <h2 class="a-h3">Revisões</h2>${rs.length ? `<div class="a-list">${rs.map(r => `<div class="a-row static"><span class="a-ic">${ico("wrench")}</span><span class="a-txt"><b>${ddmmyy(r.at)} · ${fmt(r.counter)} ${unitA(m)}</b><span>${esc(revText(m, r))}</span></span></div>`).join("")}</div>` : none("Nenhuma ainda.")}
+    <h2 class="a-h3">Consertos e trocas de peça</h2>${ms.length ? `<div class="a-list">${ms.map(x => `<button class="a-row" data-act="mt-open" data-id="${x.id}"><span class="a-ic">${ico("tire")}</span><span class="a-txt"><b>${esc(x.service)}</b><span>${ddmmyy(x.at)} · ${fmt(x.counter)} ${unitA(m)}${x.part ? " · " + esc(x.part) : ""}</span></span>${ico("chev")}</button>`).join("")}</div>` : none("Nenhum ainda.")}
+  </main></div>`;
+}
+function aTips(){
+  const m = mach(ui.op.mid); if (!m) { ui.op.scr = "home"; return aHome(); }
+  return `<div class="a-app">${aTop("Dicas", "machine")}<main class="a-main">
+    ${(TIPS[m.type] || []).map(([t, d]) => `<div class="a-tip"><b>${esc(t)}</b><p>${esc(d)}</p>${sayBtn(t + ". " + d)}</div>`).join("")}
+    <div class="a-alert info"><span class="a-ic">${ico("play")}</span><div><b>Vídeos explicativos</b><span>Em breve.</span></div></div></main></div>`;
+}
+function aScan(){
+  return `<div class="a-app">${aTop("Ler o QR", "home")}<main class="a-main">
+    <div class="scanner"><div class="frame"><i></i><i></i><i></i><i></i></div><div class="laser"></div><p class="a-scan-t">Aponte para a etiqueta da máquina</p></div>
+    <h2 class="a-h3">Ou toque na máquina</h2>
+    <div class="a-stack">${MACHINES.map(m => `<button class="a-card slim" data-act="open-m" data-mid="${m.id}"><span class="a-ic">${tsvg(m.type)}</span><span class="a-txt"><b>${esc(m.name)}</b></span>${ico("chev")}</button>`).join("")}</div>
+  </main>${aNav("scan")}</div>`;
 }
 
-let lastOpKey = "";
+/* ---------- desenhar a tela ---------- */
+let aKey = "";
 function renderOp(){
-  const el = $("#op"), o = ui.op, key = o.scr + (o.mid || ""), same = key === lastOpKey, top = el.scrollTop, y = window.scrollY;
-  if (!opUser()) { el.innerHTML = loginHtml("op"); lastOpKey = "login"; return; }
-  const screens = {home:opHome, acts:opActs, scan:opScan, machine:opMachine, check:opCheck, done:opDone, tips:opTips, hist:opHist};
-  const nav = o.scr === "home" || o.scr === "acts" ? navHtml(o.scr) : "";
-  el.innerHTML = `<div class="o-wrap"><div class="o-screen">${(screens[o.scr] || opHome)()}</div>${nav}</div>`;
+  const el = $("#op"), o = ui.op, logged = !!opUser();
+  let html;
+  if (!logged) html = aLogin();
+  else if (o.scr === "check" && o.ck) html = aCheck();
+  else html = ({home:aHome, acts:aActs, scan:aScan, machine:aMachine, done:aDone, tips:aTips, hist:aHist}[o.scr] || aHome)();
+  const key = logged ? o.scr + (o.mid || "") + (o.scr === "check" && o.ck ? ":" + o.ck.step + (o.ck.detail ? "d" : "") + (o.ck.askExit ? "x" : "") : "") : "login:" + ui.al.step;
+  const same = key === aKey, top = el.scrollTop, y = window.scrollY;
+  el.innerHTML = html;
   el.scrollTop = same ? top : 0;
   if (ui.view === "op") window.scrollTo(0, same ? y : 0);
-  lastOpKey = key;
-  if (o.scr === "tips") updateCalc();
+  aKey = key;
 }
+
+/* ---------- toques e teclado ---------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-act]"); if (!t) return;
+  const d = t.dataset, ck = ui.op.ck;
+  switch (d.act) {
+    case "a-key": aKeyPress(d.k); break;
+    case "a-demo": Object.assign(ui.al, {cpf:DEMO_OP, err:""}); renderOp(); break;
+    case "a-forgot": ui.al.err = ""; ui.al.info = "Peça ao gerente para liberar uma nova senha. Ele faz isso no painel, em Equipe."; renderOp(); break;
+    case "a-relogin": resetLogin(); renderOp(); break;
+    case "a-terms-full": ui.al.full = !ui.al.full; renderOp(); break;
+    case "a-terms-ok": { const u = userById(ui.al.uid); if (!u) break; u.termsAt = new Date().toISOString(); save(); resetLogin(); loginDone("op", u); break; }
+    case "a-start": aStart(d.kind); break;
+    case "a-ans": if (ck) aAnswer(d.v); break;
+    case "a-next": if (ck) aNext(); break;
+    case "a-prev": if (ck) aPrev(); break;
+    case "a-exit": if (ck) { ck.askExit = true; renderOp(); } break;
+    case "a-exit-no": if (ck) { ck.askExit = false; renderOp(); } break;
+    case "a-exit-yes": ui.op.ck = null; ui.op.scr = "machine"; renderOp(); break;
+    case "a-goto": if (ck) { ck.step = +d.i; ck.detail = false; ck.fromReview = true; renderOp(); } break;
+    case "a-tosign": if (ck) { ck.step = "sign"; ck.ok = false; ck.pin = ""; renderOp(); } break;
+    case "a-confirm": if (ck) { ck.ok = true; buzz(); renderOp(); } break;
+    case "a-say": speak(d.say); break;
+    case "a-dictate": aDictate(d.id, t); break;
+  }
+});
+document.addEventListener("keydown", e => {
+  if (ui.view !== "op" || !$("#op .a-kp") || !$("#sheet").hidden || (e.target.closest && e.target.closest("input, textarea, select"))) return;
+  if (/^\d$/.test(e.key)) { e.preventDefault(); aKeyPress(e.key); }
+  else if (e.key === "Backspace") { e.preventDefault(); aKeyPress("del"); }
+  else if (e.key === "Enter") { const ok = $("#op .k-ok"); if (ok && !ok.disabled) { e.preventDefault(); aKeyPress("ok"); } }
+});
 </script>
 <script>
 /* ================= PAINEL DO GERENTE ================= */
@@ -1480,9 +1943,9 @@ function loginHtml(who){
   let body;
   if (L.step === "first" && u) body = `${brand}<h2>Primeiro acesso</h2>
     <p>Olá, ${esc(firstName(u.name))}. Crie a sua senha. Ela também é a sua assinatura nos diários e checklists.</p>
-    <div class="field"><label for="lg-p1-${k}">Nova senha</label><input id="lg-p1-${k}" type="password" autocomplete="new-password"></div>
-    <div class="field"><label for="lg-p2-${k}">Repita a senha</label><input id="lg-p2-${k}" type="password" autocomplete="new-password"></div>
-    <small class="muted">Mínimo de 4 caracteres.</small>${err}
+    <div class="field"><label for="lg-p1-${k}">Nova senha</label><input id="lg-p1-${k}" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>
+    <div class="field"><label for="lg-p2-${k}">Repita a senha</label><input id="lg-p2-${k}" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>
+    <small class="muted">4 números. É a mesma senha usada no celular.</small>${err}
     <button class="btn primary big" data-act="lg-create" data-who="${k}">Criar senha</button>
     <button class="btn ghost" data-act="lg-back" data-who="${k}">Voltar</button>`;
   else if (L.step === "terms" && u) body = `${brand}<h2>Termos de uso</h2>
@@ -1492,7 +1955,7 @@ function loginHtml(who){
     <button class="btn primary big" data-act="lg-terms" data-who="${k}">Aceitar e entrar</button>`;
   else body = `${brand}<h2>Entrar</h2><p>${who === "panel" ? "Painel do gerente." : "Use o seu CPF e a sua senha."}</p>
     <div class="field"><label for="lg-cpf-${k}">CPF</label><input id="lg-cpf-${k}" data-cpf="${k}" inputmode="numeric" autocomplete="username" placeholder="000.000.000-00" value="${esc(fmtCpf(L.cpf))}"></div>
-    <div class="field"><label for="lg-pass-${k}">Senha</label><input id="lg-pass-${k}" type="password" autocomplete="current-password"></div>
+    <div class="field"><label for="lg-pass-${k}">Senha</label><input id="lg-pass-${k}" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password"></div>
     <small class="muted">Primeiro acesso? Digite só o CPF e toque em Entrar.</small>${err}
     <button class="btn primary big" data-act="lg-enter" data-who="${k}">Entrar</button>
     <div class="lg-demo"><b>Para testar</b>${(S.users || []).filter(x => who === "op" || x.role === "gerente").slice(0, 4).map(x =>
@@ -1515,7 +1978,7 @@ async function loginEnter(who){
 }
 async function loginCreate(who){
   const L = ui.login[who], u = userById(L.uid), p1 = $("#lg-p1-" + who).value, p2 = $("#lg-p2-" + who).value;
-  if (p1.length < 4) L.err = "A senha precisa ter pelo menos 4 caracteres.";
+  if (!/^\d{4}$/.test(p1)) L.err = "A senha precisa ter 4 números.";
   else if (p1 !== p2) L.err = "As duas senhas não são iguais.";
   else { u.pass = await sha(p1 + u.cpf); save(); L.err = ""; if (u.termsAt) return loginDone(who, u); L.step = "terms"; }
   rerender(who);
@@ -1592,10 +2055,10 @@ function maintForm(mid, from, preset){
     <div class="field"><label for="mt-svc">Serviço</label><input id="mt-svc" value="${esc(preset || "")}" placeholder="Ex.: Troca do pneu dianteiro esquerdo"></div>
     <div class="form-grid">
       <div class="field"><label for="mt-part">Peça ou produto (modelo)</label><input id="mt-part" placeholder="Ex.: Pneu 18.4-34"></div>
-      <div class="field"><label for="mt-code">Código da peça</label><input id="mt-code" placeholder="Código do fabricante"></div>
+      <div class="field"><label for="mt-code">Código da peça (se souber)</label><input id="mt-code" placeholder="Código do fabricante"></div>
       <div class="field"><label for="mt-qty">Quantidade</label><input id="mt-qty" inputmode="numeric" value="1"></div>
-      <div class="field"><label for="mt-sup">Fornecedor</label><input id="mt-sup" list="mt-sups" placeholder="Onde comprou"><datalist id="mt-sups">${suppliers().map(s => `<option value="${esc(s)}">`).join("")}</datalist></div>
-      <div class="field"><label for="mt-val">Valor total (R$)</label><input id="mt-val" inputmode="decimal" placeholder="0,00"></div>
+      <div class="field"><label for="mt-sup">Fornecedor (se souber)</label><input id="mt-sup" list="mt-sups" placeholder="Onde comprou"><datalist id="mt-sups">${suppliers().map(s => `<option value="${esc(s)}">`).join("")}</datalist></div>
+      <div class="field"><label for="mt-val">Valor total em R$ (se souber)</label><input id="mt-val" inputmode="decimal" placeholder="0,00"></div>
       <div class="field"><label for="mt-ctr" id="mt-ctr-l">${counterName(m)} (${U(m)})</label><input id="mt-ctr" inputmode="numeric" value="${current(m, scope)}"></div>
       <div class="field"><label for="mt-date">Data</label><input id="mt-date" type="date" value="${isoDate(new Date())}"></div>
     </div>
@@ -1626,13 +2089,6 @@ function maintDetail(id){
   openSheet("Manutenção · " + (m ? m.name : ""), `<div class="list"><div class="row"><span class="o-av sm">${ico("tire")}</span><span class="t"><b>${esc(x.service)}</b>
       <small>${ddmmyy(x.at)} · ${fmt(x.counter)} ${m ? U(m) : ""} · por ${esc(x.by)}${x.synced ? "" : " · ainda no aparelho"}</small></span></div></div>
     <dl class="kv" style="font-size:14px">${row("Peça", x.part)}${row("Código", x.code)}${row("Quantidade", x.qty > 1 ? String(x.qty) : "")}${row("Fornecedor", x.supplier)}${row("Valor", x.value ? brl(x.value) : "")}${row("Observação", x.notes)}</dl>`);
-}
-function opHistMaint(m){
-  const list = (S.maint || []).filter(x => x.mid === m.id).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 5);
-  return `<div class="o-sec"><h3>Manutenções fora de hora</h3></div>` + (list.length ? list.map(x => `<button class="o-card o-hist" data-act="mt-open" data-id="${x.id}">
-    <div class="o-hist-h"><b>${ddmmyy(x.at)}</b><span>${fmt(x.counter)} ${U(m)}</span></div><p>${esc(x.service)}${x.part ? " · " + esc(x.part) : ""}</p>
-    <dl class="kv">${x.code ? `<dt>Código</dt><dd>${esc(x.code)}</dd>` : ""}${x.supplier ? `<dt>Fornecedor</dt><dd>${esc(x.supplier)}</dd>` : ""}${x.value ? `<dt>Valor</dt><dd>${brl(x.value)}</dd>` : ""}</dl></button>`).join("")
-    : `<p class="muted">Nenhuma manutenção registrada.</p>`);
 }
 
 /* ---------- agenda do gerente ---------- */
@@ -1673,22 +2129,6 @@ function schedRow(s){
   return `<button class="pd-r" data-act="sc-open" data-sid="${s.id}"><span class="sev ${st}">${ico("calendar")}</span>
     <span class="o-txt"><b>${esc(schedTitle(s))}</b><small>${esc(m.name)} · ${esc(whenDay(s.date))}${s.time ? " às " + s.time : ""}${s.detail && s.tasks.length ? " · " + esc(s.tasks.join(", ")) : ""}${s.msg ? " · “" + esc(s.msg) + "”" : ""}</small></span>
     ${s.status === "feito" ? `<span class="o-badge ok">Feito</span>` : s.stop ? `<span class="o-badge bad">Parada</span>` : s.seen ? `<span class="o-badge">Visto</span>` : `<span class="o-badge q">Não visto</span>`}</button>`;
-}
-function opSchedCell(s){
-  const m = mach(s.mid); if (!m) return "";
-  return `<button class="o-cell" data-act="sc-open" data-sid="${s.id}"><span class="o-av ${s.stop || daysTo(s.date) < 0 ? "bad" : "warn"}">${ico("calendar")}</span>
-    <span class="o-txt"><b>${esc(schedTitle(s))}</b><small>${esc(m.name)} · ${esc(whenDay(s.date))}${s.time ? " às " + s.time : ""}</small></span>
-    ${!s.seen ? `<span class="o-badge q">Novo</span>` : s.stop ? `<span class="o-badge bad">Parada</span>` : ""}</button>`;
-}
-function opAgendaHome(){
-  const list = openSched(); if (!list.length) return "";
-  return `<div class="o-sec"><h3>Agenda do gerente</h3><span>${list.length}</span></div><div class="o-group">${list.slice(0, 3).map(opSchedCell).join("")}</div>`;
-}
-function machAgenda(m){
-  const list = openSched(m.id); if (!list.length) return "";
-  const stop = list.find(s => s.stop);
-  return (stop ? `<div class="o-stop">${ico("warn")}<span><b>Máquina parada</b> · ${esc(schedTitle(stop))}. Não use até o conserto.</span></div>` : "") +
-    `<div class="o-group">${list.map(opSchedCell).join("")}</div>`;
 }
 function schedDetail(sid){
   const s = (S.sched || []).find(x => x.id === sid); if (!s) return; const m = mach(s.mid);
