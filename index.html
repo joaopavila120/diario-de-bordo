@@ -16,7 +16,7 @@
 <meta name="claude:search" content="Protótipo de aplicativo de checklist de máquinas agrícolas. O operador entra com CPF, faz o diário da máquina uma pergunta por vez, com botões grandes, desenhos e leitura em voz alta, e assina com uma senha de 4 números. O gerente vê um painel com revisões, agenda e manutenções. Parecido com apps de inspeção de frota.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@500;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 /* Layout: uma tela por vez. Operador = celular centralizado; Gerente = painel */
 :root{
@@ -754,6 +754,185 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
 .type-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
 .type-btn[aria-pressed="true"] .tico{color:#FFFFFF}
 .sticker .band{background:#1F5F2A;color:#FFFFFF}
+
+/* ================= IDENTIDADE "PÁTIO" =================
+   As máquinas são o rosto do app: desenhadas grandes, paradas na terra roxa.
+   Verde-lataria, amarelo-colheita e terra, chapados. Título condensado como adesivo de máquina. */
+:root{
+  --paper:#F3F6EC; --surface:#FFFFFF; --sunk:#E3EADA; --ink:#12291B; --ink-2:#435446; --line:#BCC9B5;
+  --brand:#0B5A2D; --accent:#0B5A2D; --accent-soft:#DCEBD8; --accent-text:#0B5A2D;
+  --gold:#FFC917; --gold-ink:#12291B; --warn-fill:#FFC917; --on-warn:#12291B; --ok:#147A3B;
+  --earth:#6A2C1B; --bezel:#12291B; --r:5px; --shadow:none;
+  --m:#0B5A2D; --mk:#1C2A20; --mg:#C4DEDF; --mh:#FFC917; --mw:#F3F6EC;
+  --f-decal:"Saira Condensed","Arial Narrow",system-ui,sans-serif;
+}
+.i-art{display:block;width:100%;height:auto;overflow:visible}
+.i-hero,.i-gate,.i-yard,.a-done.warn{--mh:#FFF6D2;--mw:#FFFFFF}
+.i-off .i-art{--m:#8C958D;--mh:#C9CFC6}
+.i-meter{display:inline-flex;align-items:stretch;gap:2px;padding:4px;background:var(--ink);border-radius:4px;font-family:var(--f-decal);font-variant-numeric:tabular-nums}
+.i-meter b{min-width:1.05em;padding:0 .12em;text-align:center;font-size:30px;line-height:1.3;font-weight:700;color:#FFFFFF;background:linear-gradient(#33483A 49%,#0A1A10 49%,#0A1A10 52%,#2A3E31 52%)}
+.i-meter i{align-self:center;padding:0 8px;font-style:normal;font-size:18px;font-weight:600;color:var(--gold)}
+.a-app h1,.a-app h2,.sheet-head h3,.panel h2,.panel h3,.brand h1{font-family:var(--f-decal);font-weight:800;letter-spacing:0;line-height:1.05}
+.a-app .a-h3,.label,.sheet .label,.pd-grp,.pd-th,th,.o-sec h3{text-transform:none;letter-spacing:0}
+
+/* moldura */
+.topbar{background:var(--ink)}
+.brand-mark{border-radius:4px}
+.brand h1{font-size:25px}
+.tabs,.tabs button,.pd-filter,.pd-filter button{border-radius:5px}
+.phone{border-radius:34px}
+@media (min-width:700px){.op{border-radius:24px}}
+
+/* celular: início */
+.a-hello{padding:16px 16px 20px}
+.a-hello h1{font-size:50px}
+.a-hello + .a-main{margin-top:0;padding-top:0}
+.a-me{border-radius:5px;font-family:var(--f-decal);font-weight:800;font-size:30px}
+.a-net,.a-back,.a-say,.a-new,.a-ctx{border-radius:5px}
+.a-qr{width:auto;margin:0 -16px;border-radius:0;box-shadow:none;min-height:112px;padding:16px}
+.a-qr .a-ic{border-radius:5px}
+.a-qr b{font-family:var(--f-decal);font-weight:800;font-size:30px}
+.a-app .a-h3{font-size:26px;color:var(--ink);margin:12px 0 -2px}
+.i-park{margin:0 -16px}
+.i-mach{display:grid;grid-template-columns:minmax(0,1fr) 46%;align-items:end;gap:6px;width:100%;min-height:132px;padding:14px 12px 0 16px;border:0;border-bottom:9px solid var(--earth);background:var(--paper);color:var(--ink);text-align:left}
+.i-mach:nth-child(even){background:var(--sunk)}
+.i-mach .a-txt{align-self:center;padding-bottom:10px;gap:4px}
+.i-mach .a-txt b{font-family:var(--f-decal);font-weight:800;font-size:28px;line-height:1}
+.i-mach .a-st{align-items:flex-start;line-height:1.2}
+.i-mach .a-st .ico{flex:none}
+.i-mach:active{background:var(--gold)}
+
+/* celular: máquina */
+.i-hero{margin:-16px -16px 0;padding:14px 16px 0;background:var(--gold);color:var(--ink);border-bottom:16px solid var(--earth)}
+.i-hero h2{font-size:46px}
+.i-hero p{margin:2px 0 10px;font-size:17px}
+.i-hero .i-art{width:86%;margin:4px auto 0}
+.a-card,.a-note,.a-alert,.a-big,.a-list,.a-tip,.a-btn,.a-photo,.a-decl,.a-okline,.a-disp,.a-err,.a-sum div,.a-terms li,.a-terms-full,.a-field textarea,.a-kp button{border-radius:6px}
+.a-list,.a-tip,.a-note,.a-alert{border-width:0}
+.a-alert.bad{background:var(--bad);color:#FFFFFF}.a-alert.bad .a-ic{background:#FFFFFF;color:var(--bad)}
+.a-alert.warn,.a-note{background:var(--gold)}.a-alert.warn .a-ic,.a-note .a-ic{background:var(--ink);color:var(--gold)}
+.a-note > .a-txt > span{color:var(--ink)}
+.a-note.bad{background:var(--bad);color:#FFFFFF}.a-note.bad .a-ic{background:#FFFFFF;color:var(--bad)}
+.a-note.bad > .a-txt > span,.a-note.bad .a-msg{color:#FFFFFF!important}
+.a-row .a-ic,.a-big .a-ic,.a-alert .a-ic,.a-note .a-ic,.a-terms .a-ic,.a-logo .a-ic{border-radius:5px}
+.a-big{font-family:var(--f-decal);font-weight:800;font-size:31px}
+.a-big small{font-family:var(--f-app);font-size:17px}
+.a-btn{font-family:var(--f-decal);font-weight:700;font-size:25px}
+
+/* celular: pergunta. As respostas são três blocos de cor na altura do polegar */
+.a-bar,.a-bar i{border-radius:0}
+.a-bar i{background:var(--gold)}
+.a-bar{background:var(--ink)}
+.a-q h2{font-size:36px}
+.a-q.compact h2{font-size:30px}
+.a-pic{border-radius:6px;background:var(--gold);color:var(--ink)}
+.a-ans{margin:auto -16px -16px;gap:0}
+.a-opt{min-height:90px;border:0;border-radius:0;padding:12px 20px;font-family:var(--f-decal);font-weight:800;font-size:33px}
+.a-opt.ok,.a-opt.ok[aria-pressed="true"]{background:var(--ok);color:#FFFFFF}
+.a-opt.warn,.a-opt.warn[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+.a-opt.bad,.a-opt.bad[aria-pressed="true"]{background:var(--bad);color:#FFFFFF}
+.a-opt.na,.a-opt.na[aria-pressed="true"]{background:var(--na);color:#FFFFFF}
+.a-opt .a-ic,.a-opt.ok .a-ic,.a-opt.bad .a-ic,.a-opt.na .a-ic{background:none;color:inherit;width:44px}
+.a-opt.warn .a-ic{background:none;color:var(--ink)}
+.a-opt .a-ic .ico{width:40px;height:40px}
+.a-opt[aria-pressed="true"]{box-shadow:inset 0 0 0 6px var(--ink)}
+.a-opt[aria-pressed="true"] .a-ic{background:none!important;color:inherit!important}
+.a-opt:focus-visible{outline:4px solid var(--ink);outline-offset:-8px}
+.a-kp button{font-family:var(--f-decal);font-size:34px;box-shadow:none;border-color:var(--ink-2)}
+.a-disp{font-family:var(--f-decal)}
+.a-disp.i-dial{display:grid;place-items:center;border:0;background:none;padding:0}
+.i-dial .i-meter b{font-size:42px}
+.a-sum div{border-width:0}.a-sum .ok{background:var(--ok);color:#FFFFFF}.a-sum .warn{background:var(--gold);color:var(--ink)}.a-sum .bad{background:var(--bad);color:#FFFFFF}
+.a-sum b{font-family:var(--f-decal);font-size:40px}
+
+/* celular: entrar, pronto, menu */
+.i-gate{display:grid;grid-template-columns:minmax(0,1fr) 44%;align-items:end;padding:16px 16px 0;background:var(--gold);border-bottom:12px solid var(--earth)}
+.i-gate b{align-self:center;padding-bottom:12px;font-family:var(--f-decal);font-weight:800;font-size:36px;line-height:.95}
+.a-h1{font-size:38px}
+.a-done{margin:-16px -16px 0;padding:22px 16px 0;border-bottom:16px solid var(--earth)}
+.a-done.ok{background:var(--ok);color:#FFFFFF;--m:var(--gold);--mh:#FFFFFF}
+.a-done.warn{background:var(--gold)}
+.a-done.bad{background:var(--bad);color:#FFFFFF;--m:var(--gold);--mh:#FFFFFF}
+.a-done h2{font-size:64px}
+.a-done .i-art{width:84%;margin-top:8px}
+.a-fab-ic{border-radius:6px;box-shadow:none}
+
+/* gerente: menu preso à barra, sem caixa lateral */
+.stage[data-view="panel"]{padding-top:0;max-width:1280px}
+.pd{display:block}
+.pd-side{position:sticky;top:0;z-index:9;display:flex;flex-direction:row;align-items:center;gap:16px;background:var(--brand);border-radius:0;padding:0;box-shadow:0 0 0 100vmax var(--brand);clip-path:inset(0 -100vmax)}
+.pd-nav{flex:1;min-width:0;display:flex;flex-direction:row;gap:0;padding:0;overflow-x:auto;scrollbar-width:none}
+.pd-nav button,.pd-nav button:hover{width:auto;flex:none;white-space:nowrap;gap:8px;min-height:56px;padding:0 13px;border:0;border-radius:0;background:none;color:#FFFFFF;font-size:15.5px}
+.pd-nav button:hover{background:rgba(0,0,0,.18)}
+.pd-nav button > .ico{display:none}
+.pd-nav button[aria-current="true"]{background:var(--gold);color:var(--ink)}
+.pd-nav .n,.pd-nav button[aria-current="true"] .n{margin:0;border-radius:3px;background:rgba(0,0,0,.28);color:#FFFFFF}
+.pd-nav .n.warn{background:var(--gold);color:var(--ink)}.pd-nav .n.bad{background:var(--bad);color:#FFFFFF}
+.pd-side .pd-user{flex:none;padding:0;color:#FFFFFF}
+.pd-side .pd-reset{display:none}
+.pd-main{padding-top:22px}
+.pd-main > .pd-reset{display:block;align-self:flex-start;padding-left:0}
+.pd-head h2{font-size:44px}
+.pd-card{border-radius:0;border:0;border-top:4px solid var(--ink);background:var(--surface)}
+.pd-card-h{border-bottom-color:var(--line)}
+.pd-card-h h3{font-size:25px}
+.pd-btn,.btn,.sheet .btn,.add-row,.o-badge,.chip,.chip-btn,.o-av,.sev,.type-btn,.pd-item .sev,.svc label,.sig-decl,.sig-box,.row,.field input,.field select,.field textarea{border-radius:5px}
+.pd-btn{border-color:var(--ink)}
+.bar,.bar i{border-radius:0}
+.sheet-in{border-radius:8px 8px 0 0}
+.sheet-head h3{font-size:28px}
+.sheet-head .x{border-radius:5px}
+@media (min-width:700px){.sheet-in{border-radius:8px}}
+@media (max-width:899px){.pd-side .pd-user span{display:none}}
+
+/* gerente: o pátio */
+.i-yard{margin-top:-22px;padding-top:26px;background:var(--gold);color:var(--ink);box-shadow:0 0 0 100vmax var(--gold);clip-path:inset(0 -100vmax)}
+.i-yard-h{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.i-yard h2{font-size:clamp(44px,6vw,76px);line-height:.92}
+.i-yard-h p{margin:8px 0 0;font-size:18px}
+.i-facts{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px}
+.i-facts button{border:0;padding:8px 0;background:none;font-size:17px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.i-row{display:grid;grid-template-columns:repeat(var(--n),minmax(150px,1fr));margin-top:14px;overflow-x:auto;scroll-snap-type:x proximity;}
+.i-yard{background:linear-gradient(transparent calc(100% - 78px),var(--earth) 0) var(--gold)}
+.i-yard::after{content:"";position:absolute;left:50%;bottom:0;width:100vw;height:78px;transform:translateX(-50%);background:var(--earth);z-index:0}
+.i-yard{position:relative}.i-yard > *{position:relative;z-index:1}
+.i-bay{scroll-snap-align:start;display:grid;grid-template-rows:1fr 78px;align-items:end;padding:0;border:0;background:none;text-align:left;color:var(--ink)}
+.i-bay .i-art{width:calc(100% - 14px);margin:0 auto}
+.i-bay > span{align-self:stretch;display:flex;flex-direction:column;gap:3px;padding:12px 10px 0;color:#FFFFFF}
+.i-bay b{font-family:var(--f-decal);font-weight:700;font-size:21px;line-height:1.05}
+.i-bay small{display:flex;gap:5px;align-items:flex-start;font-size:14.5px;line-height:1.2;font-weight:700}
+.i-bay small .ico{width:17px;height:17px;flex:none;stroke-width:3}
+.i-bay small.todo{color:#FFE48A}
+.i-bay:hover b{text-decoration:underline}
+.i-bay:focus-visible{outline:4px solid var(--ink);outline-offset:-4px}
+
+/* gerente: máquinas */
+.pd-name > .i-art{width:104px;flex:none}
+.pd-title > .i-art{width:210px;flex:none}
+.pd-title{align-items:flex-end}
+.pd-stats b,.pd-tr .c-hm{font-family:var(--f-decal);font-weight:700;font-size:23px}
+.pd-stats .i-meter{align-self:flex-start}
+.pd-stats .i-meter b{font-size:23px}
+.pd-stats .i-meter i{font-size:15px}
+@media (max-width:760px){.pd-name > .i-art{width:78px}.pd-title > .i-art{width:130px}}
+
+body{overflow-x:clip}
+@media (max-width:899px){
+  .i-row{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-inline:-16px;overflow:visible}
+  .i-yard{background:var(--gold)}
+  .i-yard::after{display:none}
+  .i-bay{padding-top:12px}
+  .i-bay > span{background:var(--earth);padding:10px 12px 12px 16px}
+  .pd-title{flex-direction:column;align-items:flex-start;gap:4px}
+}
+@media (max-width:699px){
+  .topbar{flex-wrap:nowrap;gap:8px;padding-block:6px}
+  .brand h1{font-size:21px;white-space:nowrap}
+  .tabs button{padding:10px 11px;font-size:15px}
+  .stage[data-view="op"]{padding:0}
+  .phone{max-width:none}
+  .op{border-radius:0}
+}
 </style>
 
 <header class="topbar">
@@ -1277,6 +1456,20 @@ function picOf(it){
 }
 const splitHint = t => { const m = String(t).match(/^(.*?)\s*\(([^)]*)\)\s*$/); return m ? [m[1], m[2]] : [t, ""]; };
 
+/* ---------- desenhos das máquinas: identidade do app (240x134, chão em y=130) ---------- */
+const wh = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--mk)"/><circle cx="${x}" cy="${y}" r="${r * .52}" fill="var(--mw)"/><circle cx="${x}" cy="${y}" r="${r * .17}" fill="var(--mk)"/>`;
+const ART = {
+  tra:`<path fill="var(--mk)" d="M90 98h92v10H90zM150 30h6v34h-6z"/><path fill="var(--mg)" d="M56 28h53l7 40H56z"/><path fill="var(--m)" d="M48 20h68v9H48zM52 28h7v40h-7zM104 62h84q12 0 12 14v26H104zM24 82a46 46 0 0 1 88-14v32H60z"/><path fill="var(--mk)" d="M190 72h5v22h-5z"/><path fill="var(--mh)" d="M122 74h56v6h-56z"/>${wh(68, 92, 38)}${wh(180, 108, 22)}`,
+  ret:`<path fill="none" stroke="var(--m)" stroke-width="9" stroke-linejoin="round" d="M74 80L42 24 15 62"/><path fill="var(--m)" d="M3 58h24l-3 26q-15 4-23-9z"/><path stroke="var(--mk)" stroke-width="7" d="M64 92L46 127"/><path fill="var(--mg)" d="M82 26h53v42H82z"/><path fill="var(--m)" d="M76 17h66v9H76zM80 26h6v42h-6zM131 26h6v42h-6zM68 66h88q10 0 10 11v28H64z"/><path fill="var(--mh)" d="M104 76h44v6h-44z"/><path fill="none" stroke="var(--m)" stroke-width="9" stroke-linejoin="round" d="M122 90L188 74l18 28"/><path fill="var(--mk)" d="M200 94h34l-9 36h-27z"/>${wh(86, 102, 28)}${wh(158, 108, 22)}`,
+  col:`<path stroke="var(--m)" stroke-width="9" d="M122 24L12 12"/><path fill="var(--mh)" d="M44 14h72l10 20H34z"/><path fill="var(--mg)" d="M146 36h36l8 46h-44z"/><path fill="var(--m)" d="M140 27h48v9h-48zM22 34h114q9 0 9 9v60H40L22 82zM144 80h48v14h-48zM176 86l26 20-8 12-32-20z"/><path fill="var(--mk)" d="M36 50h40v5H36zM36 60h40v5H36z"/><path fill="var(--mh)" d="M90 48h44v7H90z"/><g fill="none" stroke="var(--mh)" stroke-width="4"><circle cx="214" cy="94" r="17"/><path d="M197 94h34M214 77v34M202 82l24 24M226 82l-24 24"/></g><path fill="var(--m)" d="M190 100h10l36 24v6h-46z"/>${wh(150, 98, 32)}${wh(52, 110, 20)}`,
+  pul:`<path fill="var(--mk)" d="M24 82h170v8H24z"/><path fill="var(--mh)" d="M34 38h80q11 0 11 11v33H34z"/><path fill="var(--mg)" d="M141 28h37l11 44h-48z"/><path fill="var(--m)" d="M135 19h49v9h-49zM138 70h55v14h-55zM47 88h12v20H47zM165 88h12v20h-12z"/><path fill="none" stroke="var(--m)" stroke-width="4" d="M8 54h122M8 68h122M8 54l14 14 14-14 14 14 14-14 14 14 14-14 14 14 14-14 14 14M8 46v44"/>${wh(53, 102, 28)}${wh(171, 102, 28)}`,
+  cam:`<path fill="var(--mh)" d="M14 42q66-32 130 0z"/><path fill="var(--mk)" d="M8 94h206v9H8z"/><path fill="var(--m)" d="M8 40h140v54H8zM156 42h32l27 28v30h-59z"/><path fill="var(--mg)" d="M166 51h19l18 20h-37z"/><path stroke="var(--mk)" stroke-opacity=".35" stroke-width="4" d="M36 40v54M64 40v54M92 40v54M120 40v54"/><path fill="var(--mh)" d="M207 80h8v9h-8z"/>${wh(38, 110, 20)}${wh(84, 110, 20)}${wh(186, 110, 20)}`,
+  emp:`<path fill="none" stroke="var(--mk)" stroke-width="7" stroke-linejoin="round" d="M64 74l9-52h58l12 58"/><path fill="var(--mk)" d="M84 74V50h9v14h20v10z"/><path fill="var(--m)" d="M58 72h70l18 11v28H46V86q0-14 12-14z"/><path fill="var(--mh)" d="M62 86h40v7H62z"/><path fill="var(--mk)" d="M150 10h10v116h-10zM160 82h7v44h-7zM160 119h62v7h-62z"/><path fill="var(--mh)" d="M172 76h44v42h-44z"/><path fill="none" stroke="var(--mk)" stroke-width="4" d="M178 76q16-22 32 0"/>${wh(76, 111, 19)}${wh(132, 111, 19)}`
+};
+const art = type => `<svg class="i-art" viewBox="0 0 240 134" aria-hidden="true">${ART[type]}</svg>`;
+/* relógio de horas: os números rodam como no painel da máquina */
+const meter = (v, unit) => `<span class="i-meter" role="img" aria-label="${fmt(v)} ${unit}">${[...String(v)].map(d => `<b>${d}</b>`).join("")}<i>${unit}</i></span>`;
+
 /* --- voz, vibração e pequenos pedaços de tela --- */
 function speak(text){
   const s = window.speechSynthesis;
@@ -1287,7 +1480,6 @@ function speak(text){
 const buzz = () => { try { navigator.vibrate && navigator.vibrate(30); } catch(e){} };
 const hasMic = () => !!(window.SpeechRecognition || window.webkitSpeechRecognition);
 const sayBtn = t => `<button type="button" class="a-say" data-act="a-say" data-say="${esc(t)}">${ico("sound")}Ouvir</button>`;
-const tsvg = type => `<svg viewBox="0 0 32 32" class="ico" aria-hidden="true">${TICO[type]}</svg>`;
 const unitW = m => m.unit === "h" ? "horas" : "km";
 const artigo = m => ({ret:"a", col:"a", emp:"a"})[m.type] || "o";
 const unitA = m => m.unit === "h" ? "h" : "km";
@@ -1325,7 +1517,7 @@ const TERMS_SHORT = [
   ["users", "Seu nome, CPF e fotos ficam guardados só para estes registros."]];
 function aLogin(){
   const A = ui.al, u = A.uid ? userById(A.uid) : null, fn = u ? firstName(u.name) : "";
-  const logo = `<div class="a-logo"><span class="a-ic">${ico("check")}</span><b>Diário de Bordo</b></div>`;
+  const logo = `<div class="i-gate"><b>Diário de Bordo</b>${art("tra")}</div>`;
   const info = A.info ? `<div class="a-alert info"><span class="a-ic">${ico("users")}</span><div><span>${esc(A.info)}</span></div></div>` : "";
   let body, foot = "";
   if (A.step === "terms" && u) {
@@ -1393,7 +1585,7 @@ function aMachCard(m){
   const {done, stop, p} = machState(m);
   const l1 = stop ? stLine("bad", "x", "Parada: não use") : done ? stLine("ok", "check", `Diário feito às ${hhmm(done.at)}`) : stLine("none", "clock", "Falta fazer o diário de hoje");
   const l2 = p && p.st !== "ok" ? stLine(p.st, "wrench", revPlain(m, p)) : "";
-  return `<button class="a-card" data-act="open-m" data-mid="${m.id}"><span class="a-ic">${tsvg(m.type)}</span><span class="a-txt"><b>${esc(m.name)}</b>${l1}${l2}</span>${ico("chev")}</button>`;
+  return `<button class="i-mach ${stop ? "i-off" : ""}" data-act="open-m" data-mid="${m.id}"><span class="a-txt"><b>${esc(m.name)}</b>${l1}${l2}</span>${art(m.type)}</button>`;
 }
 function aRecados(mid){
   const list = openSched(mid); if (!list.length) return "";
@@ -1410,7 +1602,7 @@ function aHome(){
       <button class="a-qr" data-act="go" data-scr="scan"><span class="a-ic">${ico("qr")}</span><span><b>Ler o QR da máquina</b><small>Aponte o celular para a etiqueta</small></span></button>
       ${offlineBar()}
       <h2 class="a-h3">Suas máquinas</h2>
-      ${MACHINES.length ? `<div class="a-stack">${MACHINES.map(aMachCard).join("")}</div>` : `<div class="a-alert info"><span class="a-ic">${ico("truck")}</span><div><b>Nenhuma máquina cadastrada</b><span>O gerente cadastra as máquinas no painel.</span></div></div>`}
+      ${MACHINES.length ? `<div class="i-park">${MACHINES.map(aMachCard).join("")}</div>` : `<div class="a-alert info"><span class="a-ic">${ico("truck")}</span><div><b>Nenhuma máquina cadastrada</b><span>O gerente cadastra as máquinas no painel.</span></div></div>`}
       ${aRecados()}
     </main>${aNav("home")}</div>`;
 }
@@ -1420,12 +1612,11 @@ function aMachine(){
   const m = mach(ui.op.mid); if (!m) { ui.op.scr = "home"; return aHome(); }
   const {done, stop, p} = machState(m), oper = TYPES[m.type].oper ? lastCheck(m, "oper", "device") : null;
   const row = (act, icon, label, extra) => `<button class="a-row" data-act="${act}" ${extra}><span class="a-ic">${ico(icon)}</span><span class="a-txt"><b>${label}</b></span>${ico("chev")}</button>`;
-  return `<div class="a-app">${aTop(m.name, "home")}<main class="a-main">
+  return `<div class="a-app"><header class="a-top"><button class="a-back" data-act="go" data-scr="home">${ico("back")}Voltar</button><span style="flex:1"></span>${netPill()}</header><main class="a-main">
+    <div class="i-hero ${stop ? "i-off" : ""}"><h2>${esc(m.name)}</h2><p>${esc(m.model)}, ${esc(m.ident)}</p>${meter(current(m, "device"), unitW(m))}${art(m.type)}</div>
     ${offlineBar()}
-    <div class="a-mach"><span class="a-ic">${tsvg(m.type)}</span><div class="a-txt"><b>${esc(m.name)}</b><span>${esc(m.model)} · ${esc(m.ident)}</span>
-      <span>${m.unit === "h" ? "Relógio de horas" : "Quilômetros"}: <b>${fmt(current(m, "device"))} ${unitA(m)}</b></span></div></div>
     ${stop ? `<div class="a-alert bad" role="alert"><span class="a-ic">${ico("x")}</span><div><b>Não use esta máquina</b><span>${esc(schedTitle(stop))}. Espere o conserto.</span></div></div>` : ""}
-    ${p && p.st !== "ok" ? `<div class="a-alert ${p.st}"><span class="a-ic">${ico("wrench")}</span><div><b>${esc(revPlain(m, p))}</b><span>${esc(p.label)}. ${esc(leftText(m, p))}.</span></div></div>` : ""}
+    ${p && p.st !== "ok" ? `<div class="a-alert ${p.st}"><span class="a-ic">${ico("wrench")}</span><div><b>${esc(revPlain(m, p))}</b><span>${esc(p.label)}: ${esc(leftText(m, p))}.</span></div></div>` : ""}
     ${done ? `<button class="a-big done" data-act="a-start" data-kind="diario"><span class="a-ic">${ico("check")}</span><span>Diário feito hoje às ${hhmm(done.at)}<small>Toque para fazer de novo</small></span></button>`
       : `<button class="a-big" data-act="a-start" data-kind="diario"><span class="a-ic">${ico("list")}</span><span>Fazer o diário<small>Antes de ligar · ${itemsFor(m, "diario").length} perguntas</small></span></button>`}
     ${TYPES[m.type].oper ? `<button class="a-big sec" data-act="a-start" data-kind="oper"><span class="a-ic">${ico("clipboard")}</span><span>Checklist pré-safra<small>${oper ? "Feito em " + ddmm(oper.at) : itemsFor(m, "oper").length + " perguntas · antes da colheita"}</small></span></button>` : ""}
@@ -1467,7 +1658,7 @@ function aCheck(){
     const q = m.unit === "h" ? "Quantas horas o relógio da máquina mostra?" : "Quantos quilômetros o painel mostra?";
     body = `<div class="a-q compact"><span class="a-pic">${pic("hour")}</span><h2>${q}</h2>
         <p class="a-hint">${m.unit === "h" ? "É o horímetro, no painel" : "É o hodômetro, no painel"}. Da última vez: ${fmt(cur)} ${unitW(m)}.</p>${sayBtn(q)}</div>
-      <div class="a-disp ${ck.counter ? "" : "empty"}" aria-live="polite">${ck.counter ? fmt(+ck.counter) + " " + unitA(m) : "Digite o número"}</div>
+      <div class="a-disp ${ck.counter ? "i-dial" : "empty"}" aria-live="polite">${ck.counter ? meter(ck.counter, unitW(m)) : "Digite o número"}</div>
       ${errBox(ck.err)}${keypad(!!ck.counter)}`;
   } else if (typeof ck.step === "number") {
     const it = items[ck.step], a = ck.answers[it[0]] || {}, [q, hint] = splitHint(it[1]), ctx = it[5] ? `<span class="a-ctx">${esc(it[5])}</span>` : "";
@@ -1594,9 +1785,9 @@ function aDone(){
   const c = S.checklists.find(x => x.id === ui.op.done); if (!c) { ui.op.scr = "home"; return aHome(); }
   const m = mach(c.mid), w = worstOf(c), n = issues(c).length, p = m ? planState(m, "device")[0] : null, name = TEMPLATES[c.tpl].title;
   return `<div class="a-app">${aTop("Pronto", null)}<main class="a-main">
-    <div class="a-done"><span class="a-ic ${w}">${ico(w === "ok" ? "check" : w === "bad" ? "x" : "warn")}</span><h2>Pronto!</h2>
+    <div class="a-done ${w}"><h2>Pronto!</h2>
       <p>${c.synced ? `O ${name.toLowerCase()} foi enviado para o gerente.` : ui.syncing ? "Enviando para o gerente…" : `O ${name.toLowerCase()} ficou guardado no celular. Vai sozinho quando tiver sinal.`}</p>
-      <p class="a-big-t">${w === "ok" ? "Tudo bom para trabalhar." : `${n} ${n > 1 ? "problemas marcados" : "problema marcado"}. ${c.synced ? "O gerente já foi avisado." : "O gerente vai ser avisado."}`}</p></div>
+      <p class="a-big-t">${w === "ok" ? "Tudo bom para trabalhar." : `${n} ${n > 1 ? "problemas marcados" : "problema marcado"}. ${c.synced ? "O gerente já foi avisado." : "O gerente vai ser avisado."}`}</p>${m ? art(m.type) : ""}</div>
     ${p && p.st !== "ok" ? `<div class="a-alert ${p.st}"><span class="a-ic">${ico("wrench")}</span><div><b>${esc(revPlain(m, p))}</b><span>${esc(p.label)}</span></div></div>` : ""}
     </main><div class="a-foot"><button class="a-btn" data-act="go" data-scr="home">${ico("home")}Voltar para o início</button></div></div>`;
 }
@@ -1654,7 +1845,7 @@ function aScan(){
   return `<div class="a-app">${aTop("Ler o QR", "home")}<main class="a-main">
     <div class="scanner"><div class="frame"><i></i><i></i><i></i><i></i></div><div class="laser"></div><p class="a-scan-t">Aponte para a etiqueta da máquina</p></div>
     <h2 class="a-h3">Ou toque na máquina</h2>
-    <div class="a-stack">${MACHINES.map(m => `<button class="a-card slim" data-act="open-m" data-mid="${m.id}"><span class="a-ic">${tsvg(m.type)}</span><span class="a-txt"><b>${esc(m.name)}</b></span>${ico("chev")}</button>`).join("")}</div>
+    <div class="i-park">${MACHINES.map(m => `<button class="i-mach" data-act="open-m" data-mid="${m.id}"><span class="a-txt"><b>${esc(m.name)}</b></span>${art(m.type)}</button>`).join("")}</div>
   </main>${aNav("scan")}</div>`;
 }
 
@@ -1708,7 +1899,7 @@ document.addEventListener("keydown", e => {
 </script>
 <script>
 /* ================= PAINEL DO GERENTE ================= */
-const SECS = [["overview", "grid", "Visão geral"], ["machines", "truck", "Máquinas"], ["checks", "list", "Diários e checklists"], ["services", "wrench", "Revisões"], ["maint", "tire", "Manutenções"], ["agenda", "calendar", "Agenda"], ["team", "users", "Equipe"]];
+const SECS = [["overview", "grid", "Pátio"], ["machines", "truck", "Máquinas"], ["checks", "list", "Diários e checklists"], ["services", "wrench", "Revisões"], ["maint", "tire", "Manutenções"], ["agenda", "calendar", "Agenda"], ["team", "users", "Equipe"]];
 const longToday = () => new Date().toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long"});
 const addBtns = () => `<button class="pd-btn" data-act="qr-all">${ico("qr")}Etiquetas QR</button><button class="pd-btn primary" data-act="add-form">${ico("plus")}Adicionar veículo</button>`;
 const pdHead = (title, sub, acts) => `<div class="pd-head"><div><h2>${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ""}</div>${acts ? `<div class="pd-acts">${acts}</div>` : ""}</div>`;
@@ -1738,11 +1929,21 @@ function pdSide(st){
     <div class="pd-user"><span>${esc((gerUser() || {}).name || "")}</span><button data-act="logout" data-who="ger">Sair</button></div>
     <button class="pd-reset" data-act="reset">${ui.resetArm ? "Toque de novo para confirmar" : "Reiniciar demonstração"}</button></aside>`;
 }
-const kpi = (sec, ic, cls, label, val, sub) => `<button class="pd-card pd-kpi" data-act="p-nav" data-sec="${sec}"><span class="pd-kpi-ico ${cls}">${ico(ic)}</span><span><small>${label}</small><b>${val}</b><em>${sub}</em></span></button>`;
 function ckRow(c){
   const m = mach(c.mid); if (!m) return "";
   return `<button class="pd-r" data-act="ck-detail" data-cid="${c.id}"><span class="o-av ${worstOf(c)}">${sevIco(worstOf(c))}</span>
     <span class="o-txt"><b>${esc(m.name)}</b><small>${esc(TEMPLATES[c.tpl].title)} · ${esc(c.op)} · ${whenLabel(c.at)}</small></span>${resultBadge(c)}</button>`;
+}
+
+/* ---------- o pátio: cada máquina e a situação dela hoje ---------- */
+function yard(st){
+  const n = MACHINES.length, fact = (sec, t) => `<button data-act="p-nav" data-sec="${sec}">${t}</button>`, rev = st.pBad + st.pWarn;
+  return `<section class="i-yard"><div class="i-yard-h"><div><h2>O pátio hoje</h2><p>${esc(longToday().replace(/^./, c => c.toUpperCase()))}. ${n ? `${st.done} de ${n} máquinas com o diário feito.` : "Cadastre a primeira máquina para começar."}</p>
+      <div class="i-facts">${fact("checks", st.bad ? `${st.bad} ${st.bad > 1 ? "problemas" : "problema"} hoje` : "Nenhum problema hoje")}${fact("services", rev ? `${rev} ${rev > 1 ? "revisões" : "revisão"} a fazer` : "Revisões em dia")}${st.operN ? fact("checks", `Pré-safra em ${st.oper} de ${st.operN}`) : ""}</div></div>
+      <div class="pd-acts">${addBtns()}</div></div>
+    <div class="i-row" style="--n:${n || 1}">${MACHINES.map(m => { const t = todayCheck(m, "server"), stop = openSched(m.id).find(x => x.stop), w = t ? worstOf(t) : "", k = t ? issues(t).length : 0;
+      const [ic, tx, cl] = stop ? ["x", "Parada para conserto", ""] : !t ? ["clock", "Falta o diário", "todo"] : w === "ok" ? ["check", "Boa para trabalhar", ""] : ["warn", `${k} ${k > 1 ? "problemas" : "problema"}`, "todo"];
+      return `<button class="i-bay ${stop ? "i-off" : ""}" data-act="p-open" data-mid="${m.id}">${art(m.type)}<span><b>${esc(m.name)}</b><small class="${cl}">${ico(ic)}${tx}</small></span></button>`; }).join("")}</div></section>`;
 }
 
 /* ---------- visão geral ---------- */
@@ -1755,14 +1956,7 @@ function pdOverview(st){
   });
   att.sort((a, b) => sevRank(b.s) - sevRank(a.s));
   const recent = scoped(S.checklists, "server").slice().sort((a, b) => b.at.localeCompare(a.at)).slice(0, 6);
-  const pend = MACHINES.length - st.done;
-  return pdHead("Visão geral", longToday(), addBtns()) + `
-    <div class="pd-kpis">
-      ${kpi("checks", "list", st.done === MACHINES.length ? "ok" : "", "Diários hoje", `${st.done}<span>/${MACHINES.length}</span>`, pend ? `${pend} pendente${pend > 1 ? "s" : ""}` : "todos feitos")}
-      ${kpi("checks", "x", st.bad ? "bad" : st.warn ? "warn" : "ok", "Problemas hoje", st.bad, `${st.warn} ponto${st.warn === 1 ? "" : "s"} de atenção`)}
-      ${kpi("checks", "clipboard", st.operN && st.oper === st.operN ? "ok" : "", "Checklist pré-safra", `${st.oper}<span>/${st.operN}</span>`, "máquinas conferidas")}
-      ${kpi("services", "wrench", st.pBad ? "bad" : st.pWarn ? "warn" : "ok", "Revisões a fazer", st.pBad + st.pWarn, `${st.pBad} vencida${st.pBad === 1 ? "" : "s"}`)}
-    </div>
+  return yard(st) + `
     <div class="pd-two">
       <div class="pd-card"><div class="pd-card-h"><h3>Precisa de atenção</h3><span class="muted">${att.length}</span></div>
         ${att.length ? att.map(r => `<button class="pd-r" ${r.act}><span class="sev ${r.s}">${sevIco(r.s)}</span><span class="o-txt"><b>${esc(r.title)}</b><small>${esc(r.sub)}</small></span>${ico("chev")}</button>`).join("")
@@ -1779,7 +1973,7 @@ function pdMachines(){
     ${MACHINES.length ? "" : `<div class="pd-empty"><b>Nenhum veículo cadastrado</b><span>Use “Adicionar veículo” para cadastrar.</span></div>`}
     ${MACHINES.map(m => { const t = todayCheck(m, "server"), p = planState(m, "server")[0];
       return `<button class="pd-tr g-m" data-act="p-open" data-mid="${m.id}">
-        <span class="pd-name">${oAv(m.type)}<span class="o-txt"><b>${esc(m.name)}</b><small>${esc(m.model)} · ${esc(m.ident)}</small></span></span>
+        <span class="pd-name">${art(m.type)}<span class="o-txt"><b>${esc(m.name)}</b><small>${esc(m.model)}, ${esc(m.ident)}</small></span></span>
         <span class="c-hm mono">${fmt(current(m, "server"))} ${U(m)}</span>
         <span>${t ? resultBadge(t, true) : `<span class="o-badge">Pendente</span>`}</span>
         <span class="c-rev"><span><span>${esc(p.label)}</span><b class="c-${p.st === "ok" ? "ok" : p.st}">${leftShort(m, p)}</b></span><span class="bar ${p.st}"><i style="width:${Math.round(p.pct * 100)}%"></i></span></span>
@@ -1848,9 +2042,9 @@ function pdDetail(){
   const cs = scoped(S.checklists, "server").filter(c => c.mid === m.id).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 8);
   const from = SECS.find(s => s[0] === (ui.panel.from || "machines")) || SECS[1];
   return `<button class="pd-crumb" data-act="p-back">${ico("back")}${from[2]}</button>
-    <div class="pd-head"><div class="pd-title">${oAv(m.type, "lg")}<div><h2>${esc(m.name)}</h2><p>${esc(m.model)} · ${esc(m.ident)}</p></div></div>
+    <div class="pd-head"><div class="pd-title">${art(m.type)}<div><h2>${esc(m.name)}</h2><p>${esc(m.model)}, ${esc(m.ident)}</p></div></div>
       <div class="pd-acts"><button class="pd-btn" data-act="sched-form" data-mid="${m.id}">${ico("calendar")}Agendar</button><button class="pd-btn" data-act="open-op" data-mid="${m.id}">${ico("phone")}Abrir no celular</button><button class="pd-btn primary" data-act="rev-form" data-mid="${m.id}" data-from="panel">${ico("wrench")}Registrar revisão</button></div></div>
-    <div class="pd-card pd-stats"><div><small>${counterName(m)}</small><b>${fmt(current(m, "server"))} ${U(m)}</b></div><div><small>Último diário</small><b>${last ? whenLabel(last.at) : "—"}</b></div>
+    <div class="pd-card pd-stats"><div><small>${counterName(m)}</small>${meter(current(m, "server"), U(m))}</div><div><small>Último diário</small><b>${last ? whenLabel(last.at) : "—"}</b></div>
       ${TYPES[m.type].oper ? `<div><small>Checklist pré-safra</small><b>${operLast ? "Feito em " + ddmm(operLast.at) : "Não feito"}</b></div>` : `<div><small>Próxima revisão</small><b>${esc(ps[0].label.replace("Revisão de ", ""))} · ${leftShort(m, ps[0])}</b></div>`}<div><small>Revisões a fazer</small><b class="${todo ? (ps[0].st === "bad" ? "c-bad" : "c-warn") : "c-ok"}">${todo}</b></div></div>
     <div class="pd-detail"><div class="pd-col"><div class="pd-pair">${itemsCard(m, "diario")}${TYPES[m.type].oper ? itemsCard(m, "oper") : ""}</div>
       ${detAgenda(m)}
