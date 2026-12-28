@@ -1042,9 +1042,9 @@ html[data-tema="escuro"] .a-done:is(.ok,.bad){--m:var(--gold)}
 .hp-bar button{min-height:50px;padding:0 20px;border:0;border-radius:5px;background:#FFFFFF;color:#26382C;font-weight:700;font-size:1.0625rem}
 .hp-bar + .i-yard{margin-top:-18px}
 .pd-user button{display:flex;align-items:center;gap:6px;min-height:40px}
-.hp-ic{display:grid;place-items:center;width:58px;height:54px;border-radius:6px;background:var(--bad);color:#FFFFFF}
+.hp-ic{display:grid;place-items:center;width:58px;height:54px;color:var(--ink-2)}
 .a-nav .hp-ic .ico{width:36px;height:36px;stroke-width:2.4}
-.a-top h2.hp-h{white-space:normal;font-size:1.25rem}
+.a-top h2.hp-h{white-space:normal;font-size:1.1rem}
 .a-big.help{font-size:1.65rem}
 .pd-nav button.alerta,.pd-nav button.alerta:hover,.pd-nav button.alerta[aria-current="true"]{background:var(--bad);color:#FFFFFF}
 .pd-nav button.alerta > .ico{display:block;width:22px;height:22px;stroke-width:2.6}
@@ -2626,6 +2626,14 @@ const helpState = h => h.status === "resolvido" ? ["ok", "check", "Resolvido"] :
 
 /* ---------- operador ---------- */
 function helpStart(mid){ ui.op.hp = {mid:mid || null, step: mid ? "kind" : "mach", kind:"", urg:"", part:"", note:"", photo:"", err:""}; ui.op.scr = "help"; if (mid) ui.op.mid = mid; renderOp(); }
+/* últimas máquinas em que este operador mexeu: diário, revisão, conserto ou problema relatado */
+function recentMachines(){
+  const u = opUser(), last = {}, add = (mid, at) => { if (mach(mid) && (!last[mid] || at > last[mid])) last[mid] = at; };
+  S.checklists.forEach(c => { if (c.uid === u.id) add(c.mid, c.at); });
+  S.revisions.concat(S.maint || []).forEach(r => { if (r.user && r.by === S.operator) add(r.mid, r.at); });
+  (S.helps || []).forEach(h => { if (h.uid === u.id) add(h.mid, h.at); });
+  return Object.entries(last).sort((a, b) => b[1].localeCompare(a[1])).slice(0, 3).map(([mid, at]) => ({m:mach(mid), at}));
+}
 function aHelp(){
   const h = ui.op.hp; if (!h) { ui.op.scr = "home"; return aHome(); }
   const m = h.mid ? mach(h.mid) : null, steps = ["kind", "urg", "what"], i = steps.indexOf(h.step);
@@ -2633,7 +2641,16 @@ function aHelp(){
     ${i < 0 ? "" : `<div class="a-prog"><div class="a-prog-t"><b>Pergunta ${i + 1} de 3</b><span>${esc(m.name)}</span></div><div class="a-bar"><i style="width:${Math.round((i + 1) / 3 * 100)}%"></i></div></div>`}`;
   const opts = (key, list) => `<div class="a-ans" role="group" aria-label="Resposta">${list.map(([v, cls, ic, l]) => `<button class="a-opt hp ${cls}" data-act="hp-set" data-k="${key}" data-v="${v}" aria-pressed="${h[key] === v}"><span class="a-ic">${ic}</span>${l}</button>`).join("")}</div>`;
   let body, foot = "";
-  if (h.step === "mach") body = `<h2 class="a-h3">Qual máquina está com problema?</h2><div class="i-park">${MACHINES.map(x => `<button class="i-mach" data-act="hp-mach" data-mid="${x.id}"><span class="a-txt"><b>${esc(x.name)}</b></span>${ico("chev")}</button>`).join("")}</div>`;
+  const machRow = x => `<button class="i-mach" data-act="hp-mach" data-mid="${x.id}"><span class="a-txt"><b>${esc(x.name)}</b></span>${ico("chev")}</button>`;
+  if (h.step === "mach") {
+    const rec = recentMachines(), rest = MACHINES.filter(x => !rec.some(r => r.m.id === x.id));
+    body = `<button class="a-qr" data-act="hp-scan"><span class="a-ic">${ico("qr")}</span><span><b>Ler o QR da máquina</b><small>Aponte o celular para a etiqueta</small></span></button>
+      <h2 class="a-h3">Qual máquina está com problema?</h2>
+      ${rec.length ? `<p class="a-none">As últimas em que você mexeu</p><div class="i-park">${rec.map(({m, at}) => `<button class="i-mach" data-act="hp-mach" data-mid="${m.id}"><span class="a-txt"><b>${esc(m.name)}</b>${stLine("none", "clock", "Você mexeu " + whenLabel(at))}</span>${ico("chev")}</button>`).join("")}</div>` : ""}
+      ${rest.length ? `${rec.length ? `<h2 class="a-h3">Outras máquinas</h2>` : ""}<div class="i-park">${rest.map(machRow).join("")}</div>` : ""}`;
+  }
+  else if (h.step === "scan") body = `<div class="scanner"><div class="frame"><i></i><i></i><i></i><i></i></div><div class="laser"></div><p class="a-scan-t">Aponte para a etiqueta da máquina</p></div>
+    <h2 class="a-h3">Ou toque na máquina</h2><div class="i-park">${MACHINES.map(machRow).join("")}</div>`;
   else if (h.step === "kind") body = `<div class="a-q"><span class="a-pic">${ico("wrench")}</span><h2>Do que você precisa?</h2>${sayBtn("Do que você precisa? De uma peça, do mecânico, ou dos dois?")}</div>
     ${opts("kind", Object.entries(HP_KIND).map(([v, [ic, l]]) => [v, "k", v === "peca" ? pic(ic) : ico(ic), l]))}`;
   else if (h.step === "urg") body = `<div class="a-q"><span class="a-pic">${ico("warn")}</span><h2>Dá para continuar trabalhando?</h2>${sayBtn("Dá para continuar trabalhando? A máquina parou, funciona mas é urgente, ou pode esperar?")}</div>
@@ -2649,7 +2666,7 @@ function aHelp(){
   return `<div class="a-app">${top}<main class="a-main">${body}</main>${foot}</div>`;
 }
 function helpPrev(){
-  const h = ui.op.hp, o = {kind:"mach", urg:"kind", what:"urg"}; h.err = "";
+  const h = ui.op.hp, o = {scan:"mach", kind:"mach", urg:"kind", what:"urg"}; h.err = "";
   if (h.step === "mach" || (h.step === "kind" && h.fixed)) { ui.op.scr = h.fixed ? "machine" : "home"; ui.op.hp = null; }
   else h.step = o[h.step];
   renderOp();
@@ -2744,6 +2761,7 @@ document.addEventListener("click", e => {
   const d = t.dataset, h = ui.op.hp, r = d.id ? helpById(d.id) : null;
   switch (d.act) {
     case "hp-start": helpStart(d.mid); if (d.mid) ui.op.hp.fixed = true; break;
+    case "hp-scan": if (h) { h.step = "scan"; renderOp(); } break;
     case "hp-mach": if (h) { h.mid = d.mid; ui.op.mid = d.mid; h.step = "kind"; renderOp(); } break;
     case "hp-set": if (h) { h[d.k] = d.v; h.step = d.k === "kind" ? "urg" : "what"; buzz(); renderOp(); } break;
     case "hp-part": if (h) { h.part = h.part === d.v ? "" : d.v; h.err = ""; renderOp(); } break;
