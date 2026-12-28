@@ -916,7 +916,7 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
 .pd-stats .i-meter i{font-size:0.9375rem}
 @media (max-width:760px){.pd-name > .i-art{width:78px}.pd-title > .i-art{width:130px}}
 
-body{overflow-x:clip}
+html,body{overflow-x:clip}
 @media (max-width:899px){
   .i-row{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-inline:-16px;overflow:visible}
   .i-yard{background:var(--gold)}
@@ -1042,6 +1042,14 @@ html[data-tema="escuro"] .a-done:is(.ok,.bad){--m:var(--gold)}
 .hp-bar button{min-height:50px;padding:0 20px;border:0;border-radius:5px;background:#FFFFFF;color:#26382C;font-weight:700;font-size:1.0625rem}
 .hp-bar + .i-yard{margin-top:-18px}
 .pd-user button{display:flex;align-items:center;gap:6px;min-height:40px}
+.hp-ic{display:grid;place-items:center;width:58px;height:54px;border-radius:6px;background:var(--bad);color:#FFFFFF}
+.a-nav .hp-ic .ico{width:36px;height:36px;stroke-width:2.4}
+.a-top h2.hp-h{white-space:normal;font-size:1.25rem}
+.a-big.help{font-size:1.65rem}
+.pd-nav button.alerta,.pd-nav button.alerta:hover,.pd-nav button.alerta[aria-current="true"]{background:var(--bad);color:#FFFFFF}
+.pd-nav button.alerta > .ico{display:block;width:22px;height:22px;stroke-width:2.6}
+.pd-nav button.alerta .n,.pd-nav button.alerta[aria-current="true"] .n{background:#FFFFFF;color:#8E2F29}
+.pd-nav button.alerta[aria-current="true"]{box-shadow:inset 0 -5px 0 #FFFFFF}
 </style>
 
 <header class="topbar">
@@ -1600,7 +1608,7 @@ const aTop = (title, back) => `<header class="a-top">${back ? `<button class="a-
 const aNav = tab => `<nav class="a-nav" aria-label="Menu">
   <button data-act="go" data-scr="home" aria-current="${tab === "home"}">${ico("home")}<span>Início</span></button>
   <button data-act="go" data-scr="scan" aria-current="${tab === "scan"}" class="a-fab"><span class="a-fab-ic">${ico("qr")}</span><span>Ler QR</span></button>
-  <button data-act="hp-start" class="hp-nav">${ico("warn")}<span>Ajuda</span></button>
+  <button data-act="hp-start" class="hp-nav" aria-label="Relatar problema/urgência" title="Relatar problema/urgência"><span class="hp-ic">${ico("warn")}</span></button>
   <button data-act="go" data-scr="acts" aria-current="${tab === "acts"}">${ico("clock")}<span>O que fiz</span></button></nav>`;
 function keypad(ok){
   const k = n => `<button type="button" data-act="a-key" data-k="${n}">${n}</button>`;
@@ -1731,7 +1739,7 @@ function aMachine(){
     ${done ? `<button class="a-big done" data-act="a-start" data-kind="diario"><span class="a-ic">${ico("check")}</span><span>Diário feito hoje às ${hhmm(done.at)}<small>Toque para fazer de novo</small></span></button>`
       : `<button class="a-big" data-act="a-start" data-kind="diario"><span class="a-ic">${ico("list")}</span><span>Fazer o diário<small>Antes de ligar · ${itemsFor(m, "diario").length} perguntas</small></span></button>`}
     ${TYPES[m.type].oper ? `<button class="a-big sec" data-act="a-start" data-kind="oper"><span class="a-ic">${ico("clipboard")}</span><span>Checklist pré-safra<small>${oper ? "Feito em " + ddmm(oper.at) : itemsFor(m, "oper").length + " perguntas · antes da colheita"}</small></span></button>` : ""}
-    <button class="a-big help" data-act="hp-start" data-mid="${m.id}"><span class="a-ic">${ico("warn")}</span><span>Quebrou? Peça ajuda<small>Peça ou mecânico. O gerente é avisado.</small></span></button>
+    <button class="a-big help" data-act="hp-start" data-mid="${m.id}"><span class="a-ic">${ico("warn")}</span><span>Relatar problema/urgência<small>Peça quebrada ou mecânico. O gerente é avisado.</small></span></button>
     ${aHelpCards(m.id)}
     ${aRecados(m.id)}
     <h2 class="a-h3">Outras opções</h2>
@@ -2022,7 +2030,7 @@ document.addEventListener("keydown", e => {
 </script>
 <script>
 /* ================= PAINEL DO GERENTE ================= */
-const SECS = [["overview", "grid", "Pátio"], ["help", "warn", "Pedidos"], ["machines", "truck", "Máquinas"], ["checks", "list", "Diários e checklists"], ["services", "wrench", "Revisões"], ["maint", "tire", "Manutenções"], ["agenda", "calendar", "Agenda"], ["team", "users", "Equipe"]];
+const SECS = [["overview", "grid", "Pátio"], ["help", "warn", "Notificações"], ["machines", "truck", "Máquinas"], ["checks", "list", "Diários e checklists"], ["services", "wrench", "Revisões"], ["maint", "tire", "Manutenções"], ["agenda", "calendar", "Agenda"], ["team", "users", "Equipe"]];
 const longToday = () => new Date().toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long"});
 const addBtns = () => `<button class="pd-btn" data-act="qr-all">${ico("qr")}Etiquetas QR</button><button class="pd-btn primary" data-act="add-form">${ico("plus")}Adicionar veículo</button>`;
 const pdHead = (title, sub, acts) => `<div class="pd-head"><div><h2>${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ""}</div>${acts ? `<div class="pd-acts">${acts}</div>` : ""}</div>`;
@@ -2045,11 +2053,11 @@ function fleetStats(){
 function pdSide(st){
   const cur = ui.panel.mid ? (ui.panel.from || "machines") : ui.panel.sec, todo = st.pBad + st.pWarn;
   const hs = openHelps(null, "server");
-  const n = {overview:"", help: hs.length ? `<span class="n ${hs.some(h => h.urg === "parada") ? "bad" : "warn"}">${hs.length}</span>` : "", machines:`<span class="n">${MACHINES.length}</span>`,
+  const n = {overview:"", help: hs.length ? `<span class="n">${hs.length}</span>` : "", machines:`<span class="n">${MACHINES.length}</span>`,
     checks: st.todays.length ? `<span class="n">${st.todays.length}</span>` : "",
     services: todo ? `<span class="n ${st.pBad ? "bad" : "warn"}">${todo}</span>` : "",
     agenda: openSched().length ? `<span class="n warn">${openSched().length}</span>` : ""};
-  return `<aside class="pd-side"><nav class="pd-nav" aria-label="Seções do painel">${SECS.map(([k, ic, l]) => `<button data-act="p-nav" data-sec="${k}" aria-current="${cur === k}">${ico(ic)}<span>${l}</span>${n[k] || ""}</button>`).join("")}</nav>
+  return `<aside class="pd-side"><nav class="pd-nav" aria-label="Seções do painel">${SECS.map(([k, ic, l]) => `<button class="${k === "help" && hs.length ? "alerta" : ""}" data-act="p-nav" data-sec="${k}" aria-current="${cur === k}">${ico(ic)}<span>${l}</span>${n[k] || ""}</button>`).join("")}</nav>
     <div class="pd-user"><button data-act="account">${ico("user")}${esc(firstName((gerUser() || {}).name))}</button></div>
     <button class="pd-reset" data-act="reset">${ui.resetArm ? "Toque de novo para confirmar" : "Reiniciar demonstração"}</button></aside>`;
 }
@@ -2061,9 +2069,9 @@ function ckRow(c){
 
 /* ---------- o pátio: cada máquina e a situação dela hoje ---------- */
 function yard(st){
-  const n = MACHINES.length, fact = (sec, t) => `<button data-act="p-nav" data-sec="${sec}">${t}</button>`, rev = st.pBad + st.pWarn;
+  const helps = openHelps(null, "server").length, n = MACHINES.length, fact = (sec, t) => `<button data-act="p-nav" data-sec="${sec}">${t}</button>`, rev = st.pBad + st.pWarn;
   return `<section class="i-yard"><div class="i-yard-h"><div><h2>O pátio hoje</h2><p>${esc(longToday().replace(/^./, c => c.toUpperCase()))}. ${n ? `${st.done} de ${n} máquinas com o diário feito.` : "Cadastre a primeira máquina para começar."}</p>
-      <div class="i-facts">${fact("checks", st.bad ? `${st.bad} ${st.bad > 1 ? "problemas" : "problema"} hoje` : "Nenhum problema hoje")}${fact("services", rev ? `${rev} ${rev > 1 ? "revisões" : "revisão"} a fazer` : "Revisões em dia")}${st.operN ? fact("checks", `Pré-safra em ${st.oper} de ${st.operN}`) : ""}</div></div>
+      <div class="i-facts">${fact(helps ? "help" : "checks", st.bad + helps ? `${st.bad + helps} ${st.bad + helps > 1 ? "problemas" : "problema"} em aberto` : "Nenhum problema hoje")}${fact("services", rev ? `${rev} ${rev > 1 ? "revisões" : "revisão"} a fazer` : "Revisões em dia")}${st.operN ? fact("checks", `Pré-safra em ${st.oper} de ${st.operN}`) : ""}</div></div>
       <div class="pd-acts">${addBtns()}</div></div>
     <div class="i-row" style="--n:${n || 1}">${MACHINES.map(m => { const t = todayCheck(m, "server"), stop = stopOf(m.id, "server"), w = t ? worstOf(t) : "", k = t ? issues(t).length : 0;
       const [ic, tx, cl] = stop ? ["x", "Parada para conserto", ""] : !t ? ["clock", "Falta o diário", "todo"] : w === "ok" ? ["check", "Boa para trabalhar", ""] : ["warn", `${k} ${k > 1 ? "problemas" : "problema"}`, "todo"];
@@ -2621,11 +2629,11 @@ function helpStart(mid){ ui.op.hp = {mid:mid || null, step: mid ? "kind" : "mach
 function aHelp(){
   const h = ui.op.hp; if (!h) { ui.op.scr = "home"; return aHome(); }
   const m = h.mid ? mach(h.mid) : null, steps = ["kind", "urg", "what"], i = steps.indexOf(h.step);
-  const top = `<header class="a-top"><button class="a-back" data-act="hp-prev">${ico("back")}Voltar</button><h2>Pedir ajuda</h2><button class="a-back light" data-act="hp-exit">${ico("x")}Sair</button></header>
+  const top = `<header class="a-top"><button class="a-back" data-act="hp-prev">${ico("back")}Voltar</button><h2 class="hp-h">Relatar problema/urgência</h2><button class="a-back light" data-act="hp-exit">${ico("x")}Sair</button></header>
     ${i < 0 ? "" : `<div class="a-prog"><div class="a-prog-t"><b>Pergunta ${i + 1} de 3</b><span>${esc(m.name)}</span></div><div class="a-bar"><i style="width:${Math.round((i + 1) / 3 * 100)}%"></i></div></div>`}`;
   const opts = (key, list) => `<div class="a-ans" role="group" aria-label="Resposta">${list.map(([v, cls, ic, l]) => `<button class="a-opt hp ${cls}" data-act="hp-set" data-k="${key}" data-v="${v}" aria-pressed="${h[key] === v}"><span class="a-ic">${ic}</span>${l}</button>`).join("")}</div>`;
   let body, foot = "";
-  if (h.step === "mach") body = `<h2 class="a-h3">Qual máquina precisa de ajuda?</h2><div class="i-park">${MACHINES.map(x => `<button class="i-mach" data-act="hp-mach" data-mid="${x.id}"><span class="a-txt"><b>${esc(x.name)}</b></span>${ico("chev")}</button>`).join("")}</div>`;
+  if (h.step === "mach") body = `<h2 class="a-h3">Qual máquina está com problema?</h2><div class="i-park">${MACHINES.map(x => `<button class="i-mach" data-act="hp-mach" data-mid="${x.id}"><span class="a-txt"><b>${esc(x.name)}</b></span>${ico("chev")}</button>`).join("")}</div>`;
   else if (h.step === "kind") body = `<div class="a-q"><span class="a-pic">${ico("wrench")}</span><h2>Do que você precisa?</h2>${sayBtn("Do que você precisa? De uma peça, do mecânico, ou dos dois?")}</div>
     ${opts("kind", Object.entries(HP_KIND).map(([v, [ic, l]]) => [v, "k", v === "peca" ? pic(ic) : ico(ic), l]))}`;
   else if (h.step === "urg") body = `<div class="a-q"><span class="a-pic">${ico("warn")}</span><h2>Dá para continuar trabalhando?</h2>${sayBtn("Dá para continuar trabalhando? A máquina parou, funciona mas é urgente, ou pode esperar?")}</div>
@@ -2656,7 +2664,7 @@ function helpSend(){
 function aHelpOk(){
   const h = helpById(ui.op.hpDone); if (!h) { ui.op.scr = "home"; return aHome(); }
   const m = mach(h.mid), sent = h.synced;
-  return `<div class="a-app">${aTop("Pedir ajuda", null)}<main class="a-main">
+  return `<div class="a-app">${aTop("Problema relatado", null)}<main class="a-main">
     <div class="a-done ${sent ? "ok" : "warn"}"><h2>${sent ? "Pedido enviado!" : ui.online ? "Enviando…" : "Guardado"}</h2>
       <p>${sent ? "O gerente já recebeu. A resposta aparece na tela de início." : ui.online ? "Só um instante." : "Sem sinal: o pedido vai sozinho quando o sinal voltar."}</p>${m ? art(m.type) : ""}</div>
     ${!sent && !ui.online && h.urg !== "espera" ? `<div class="a-alert bad" role="alert"><span class="a-ic">${ico("phone")}</span><div><b>É urgente?</b><span>O gerente ainda não sabe. Ligue ou avise pelo rádio.</span></div></div>` : ""}
@@ -2666,7 +2674,7 @@ function aHelpOk(){
 function aHelpCards(mid){
   const list = openHelps(mid).concat((S.helps || []).filter(h => h.status === "resolvido" && h.fresh && mach(h.mid) && (!mid || h.mid === mid)));
   if (!list.length) return "";
-  return `<h2 class="a-h3">${list.length > 1 ? "Seus pedidos de ajuda" : "Seu pedido de ajuda"}</h2><div class="a-stack">${list.map(h => { const [c, ic, t] = helpState(h);
+  return `<h2 class="a-h3">${list.length > 1 ? "Problemas relatados" : "Problema relatado"}</h2><div class="a-stack">${list.map(h => { const [c, ic, t] = helpState(h);
     return `<button class="hp-card ${h.urg}" data-act="hp-open" data-id="${h.id}"><span class="a-txt"><b>${esc(helpTitle(h))}</b><span>${esc(mach(h.mid).name)}, ${whenLabel(h.at)}</span>${stLine(c, ic, t)}${h.reply ? `<span class="hp-reply">“${esc(h.reply)}”</span>` : ""}</span>${h.fresh ? `<span class="a-new">Novo</span>` : ico("chev")}</button>`; }).join("")}</div>`;
 }
 
@@ -2676,7 +2684,7 @@ function helpDetail(id){
   const h = helpById(id); if (!h) return; const m = mach(h.mid), g = ui.view === "panel", open = h.status !== "resolvido", [c, ic, l] = HP_URG[h.urg];
   if (g && !h.seenG) { h.seenG = new Date().toISOString(); save(); renderAll(); }
   if (!g && h.fresh) { h.fresh = false; save(); renderOp(); }
-  openSheet("Pedido de ajuda", `
+  openSheet("Problema relatado", `
     <div class="hp-urg ${c}">${ico(ic)}<b>${l}</b></div>
     <div class="list"><div class="row"><span class="t"><b>${esc(helpTitle(h))}</b><small>${esc(m.name)}, ${fmt(current(m, "device"))} ${unitW(m)}. ${esc(h.op)} pediu ${whenLabel(h.at)}.</small></span></div>
       ${h.note ? `<div class="row"><span class="t"><b>O que aconteceu</b><small>“${esc(h.note)}”</small></span></div>` : ""}
@@ -2695,7 +2703,7 @@ function helpDetail(id){
 function helpAnswer(h, text){ Object.assign(h, {reply:text, by:(gerUser() || {}).name || "Gerente", status:"andamento", fresh:true}); }
 function helpDone(h, by, quiet){
   Object.assign(h, {status:"resolvido", doneAt:new Date().toISOString(), doneBy:by, fresh: ui.view === "panel"});
-  if (!quiet) { closeSheet(); save(); renderAll(); toast("Pedido resolvido"); }
+  if (!quiet) { closeSheet(); save(); renderAll(); toast("Problema resolvido"); }
 }
 /* conserto agendado a partir do pedido: ao concluir, o pedido também fecha */
 function helpBySched(sid, by){ const h = (S.helps || []).find(x => x.schedId === sid && x.status !== "resolvido"); if (h) helpDone(h, by, true); }
@@ -2710,14 +2718,14 @@ function helpBar(){
   if (ui.panel.sec === "help" && !ui.panel.mid) return "";
   const list = openHelps(null, "server").filter(h => !h.reply); if (!list.length) return "";
   const h = list[0], n = list.length - 1;
-  return `<div class="hp-bar ${HP_URG[h.urg][0]}" role="alert"><div>${ico(HP_URG[h.urg][1])}<span><b>${esc(h.op)} pediu ajuda: ${esc(mach(h.mid).name)}</b><small>${HP_URG[h.urg][2]}. ${esc(helpTitle(h))}, ${whenLabel(h.at)}.${n ? ` Mais ${n} ${n > 1 ? "pedidos esperam" : "pedido espera"} resposta.` : ""}</small></span></div>
+  return `<div class="hp-bar ${HP_URG[h.urg][0]}" role="alert"><div>${ico(HP_URG[h.urg][1])}<span><b>${esc(h.op)} relatou um problema: ${esc(mach(h.mid).name)}</b><small>${HP_URG[h.urg][2]}. ${esc(helpTitle(h))}, ${whenLabel(h.at)}.${n ? ` Mais ${n} ${n > 1 ? "problemas esperam" : "problema espera"} resposta.` : ""}</small></span></div>
     <button data-act="hp-open" data-id="${h.id}">Ver e responder</button></div>`;
 }
 function pdHelp(){
   const open = openHelps(null, "server"), done = (S.helps || []).filter(h => h.status === "resolvido" && h.synced && mach(h.mid)).sort((a, b) => b.doneAt.localeCompare(a.doneAt)).slice(0, 15);
   const card = (t, l) => `<div class="pd-card"><div class="pd-card-h"><h3>${t}</h3><span class="muted">${l.length}</span></div>${l.map(helpRow).join("")}</div>`;
-  return pdHead("Pedidos de ajuda", "O que os operadores pedem quando algo quebra. Máquina parada vem primeiro.") +
-    (open.length ? card("Abertos", open) : `<div class="pd-card"><div class="pd-empty"><b>Nenhum pedido aberto</b><span>Quando um operador pedir peça ou mecânico, aparece aqui.</span></div></div>`) + (done.length ? card("Resolvidos", done) : "");
+  return pdHead("Notificações", "Problemas e urgências que os operadores relatam. Máquina parada vem primeiro.") +
+    (open.length ? card("Abertos", open) : `<div class="pd-card"><div class="pd-empty"><b>Nenhuma notificação</b><span>Quando um operador relatar um problema ou urgência, aparece aqui.</span></div></div>`) + (done.length ? card("Resolvidos", done) : "");
 }
 
 /* ---------- aparência: cada pessoa escolhe a sua ---------- */
