@@ -2644,8 +2644,8 @@ function aHelp(){
   const machRow = x => `<button class="i-mach" data-act="hp-mach" data-mid="${x.id}"><span class="a-txt"><b>${esc(x.name)}</b></span>${ico("chev")}</button>`;
   if (h.step === "mach") {
     const rec = recentMachines(), rest = MACHINES.filter(x => !rec.some(r => r.m.id === x.id));
-    body = `<button class="a-qr" data-act="hp-scan"><span class="a-ic">${ico("qr")}</span><span><b>Ler o QR da máquina</b><small>Aponte o celular para a etiqueta</small></span></button>
-      <h2 class="a-h3">Qual máquina está com problema?</h2>
+    body = `<h2 class="a-h3">Qual máquina está com problema?</h2>
+      <button class="a-qr" data-act="hp-scan"><span class="a-ic">${ico("qr")}</span><span><b>Ler o QR da máquina</b><small>Aponte o celular para a etiqueta</small></span></button>
       ${rec.length ? `<p class="a-none">As últimas em que você mexeu</p><div class="i-park">${rec.map(({m, at}) => `<button class="i-mach" data-act="hp-mach" data-mid="${m.id}"><span class="a-txt"><b>${esc(m.name)}</b>${stLine("none", "clock", "Você mexeu " + whenLabel(at))}</span>${ico("chev")}</button>`).join("")}</div>` : ""}
       ${rest.length ? `${rec.length ? `<h2 class="a-h3">Outras máquinas</h2>` : ""}<div class="i-park">${rest.map(machRow).join("")}</div>` : ""}`;
   }
